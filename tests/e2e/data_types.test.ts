@@ -1,4 +1,4 @@
-import { assert, assertTypeSafe, Equals } from "../test_deps.ts";
+import { assert, assertTypeSafe, type Equals } from "../test_deps.ts";
 
 import { initStore, x } from "../test_utils.ts";
 
