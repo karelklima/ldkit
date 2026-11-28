@@ -1,3 +1,5 @@
+import { test } from "vite-plus/test";
+
 import { assertEquals, assertThrows } from "./test_deps.ts";
 import { createGraph, x } from "./test_utils.ts";
 
@@ -20,7 +22,7 @@ const evaluate = (
   options: Options = {},
 ) => assertEquals(decodeGraph(turtle, schema, options), result);
 
-Deno.test("Decoder / Minimal resource", () => {
+test("Decoder / Minimal resource", () => {
   const input = `
       x:A a ldkit:Resource .
     `;
@@ -36,7 +38,7 @@ Deno.test("Decoder / Minimal resource", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Multiple minimal resources", () => {
+test("Decoder / Multiple minimal resources", () => {
   const input = `
       x:A a ldkit:Resource .
       x:B a ldkit:Resource .
@@ -60,7 +62,7 @@ Deno.test("Decoder / Multiple minimal resources", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Query without RDF type", () => {
+test("Decoder / Query without RDF type", () => {
   const input = `
       x:A a ldkit:Resource;
         x:property "value" .
@@ -83,7 +85,7 @@ Deno.test("Decoder / Query without RDF type", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Query for RDF types", () => {
+test("Decoder / Query for RDF types", () => {
   const input = `
       x:A a ldkit:Resource, x:TypeA, x:TypeB, x:TypeC .
     `;
@@ -106,7 +108,7 @@ Deno.test("Decoder / Query for RDF types", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Query with multiple RDF types for RDF types", () => {
+test("Decoder / Query with multiple RDF types for RDF types", () => {
   const input = `
     x:A a ldkit:Resource, x:TypeA, x:TypeB, x:TypeC .
   `;
@@ -129,7 +131,7 @@ Deno.test("Decoder / Query with multiple RDF types for RDF types", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Basic types", () => {
+test("Decoder / Basic types", () => {
   const input = `
       x:A
         a ldkit:Resource, x:Item ;
@@ -184,7 +186,7 @@ Deno.test("Decoder / Basic types", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Required property missing", () => {
+test("Decoder / Required property missing", () => {
   const input = `
       x:A a ldkit:Resource .
     `;
@@ -199,7 +201,7 @@ Deno.test("Decoder / Required property missing", () => {
   assertThrows(() => decodeGraph(input, schema));
 });
 
-Deno.test("Decoder / Optional property missing", () => {
+test("Decoder / Optional property missing", () => {
   const input = `
       x:A a ldkit:Resource .
     `;
@@ -222,7 +224,7 @@ Deno.test("Decoder / Optional property missing", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Optional array property missing", () => {
+test("Decoder / Optional array property missing", () => {
   const input = `
       x:A a ldkit:Resource .
     `;
@@ -246,7 +248,7 @@ Deno.test("Decoder / Optional array property missing", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Array simple property", () => {
+test("Decoder / Array simple property", () => {
   const input = `
       x:A
         a ldkit:Resource ;
@@ -271,7 +273,7 @@ Deno.test("Decoder / Array simple property", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Array subschema property", () => {
+test("Decoder / Array subschema property", () => {
   const input = `
       x:A
         a ldkit:Resource ;
@@ -313,7 +315,7 @@ Deno.test("Decoder / Array subschema property", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Multilang property", () => {
+test("Decoder / Multilang property", () => {
   const input = `
       x:A
         a ldkit:Resource ;
@@ -342,7 +344,7 @@ Deno.test("Decoder / Multilang property", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Multilang array property", () => {
+test("Decoder / Multilang array property", () => {
   const input = `
       x:A
         a ldkit:Resource;
@@ -372,7 +374,7 @@ Deno.test("Decoder / Multilang array property", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Preferred language property", () => {
+test("Decoder / Preferred language property", () => {
   const input = `
       x:A
         a ldkit:Resource ;
@@ -396,7 +398,7 @@ Deno.test("Decoder / Preferred language property", () => {
   evaluate(input, schema, output, { language: "cs", sources: ["dummy"] });
 });
 
-Deno.test("Decoder / Preferred first property", () => {
+test("Decoder / Preferred first property", () => {
   const input = `
       x:A
         a ldkit:Resource ;
@@ -420,7 +422,7 @@ Deno.test("Decoder / Preferred first property", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / One resource multiple schemas", () => {
+test("Decoder / One resource multiple schemas", () => {
   const input = `
       x:A
         a ldkit:Resource ;
@@ -459,7 +461,7 @@ Deno.test("Decoder / One resource multiple schemas", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Decoder / Caching", () => {
+test("Decoder / Caching", () => {
   const input = `
       x:A
         a ldkit:Resource ;

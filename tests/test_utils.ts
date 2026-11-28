@@ -1,7 +1,8 @@
 import { assertEquals, Comunica } from "./test_deps.ts";
 
-const NOLOG = Deno.args.includes("--nolog");
-export const logQuery = NOLOG ? () => {} : console.log;
+// Set LDKIT_TEST_LOG=1 to print the SPARQL queries the tests generate.
+const LOG = Boolean(process.env.LDKIT_TEST_LOG);
+export const logQuery = LOG ? console.log : () => {};
 
 import { DataFactory, N3, type RDF } from "ldkit/rdf";
 import { ldkit, schema, xsd } from "ldkit/namespaces";

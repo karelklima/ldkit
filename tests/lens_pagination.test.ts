@@ -1,3 +1,5 @@
+import { test } from "vite-plus/test";
+
 import { assertEquals } from "./test_deps.ts";
 
 import { initStore, x } from "./test_utils.ts";
@@ -38,7 +40,7 @@ const init = () => {
   return { items, assertStore, empty };
 };
 
-Deno.test("Lens / Pagination / Take", async () => {
+test("Lens / Pagination / Take", async () => {
   const { items } = init();
 
   const result1 = await items.find({ take: 1 });
@@ -54,7 +56,7 @@ Deno.test("Lens / Pagination / Take", async () => {
   assertContainsRange(result1000, 0, 99); // extra items should be ignored
 });
 
-Deno.test("Lens / Pagination / Skip", async () => {
+test("Lens / Pagination / Skip", async () => {
   const { items } = init();
 
   const result0 = await items.find({ take: 10, skip: 0 });

@@ -1,6 +1,12 @@
 import { readableFromWeb } from "../utils.ts";
 
-import { BindingsFactory, N3, QuadFactory, type RDF, type RDFJSON } from "../rdf.ts";
+import {
+  BindingsFactory,
+  N3,
+  QuadFactory,
+  type RDF,
+  type RDFJSON,
+} from "../rdf.ts";
 import {
   ArrayIterator,
   MappingIterator,

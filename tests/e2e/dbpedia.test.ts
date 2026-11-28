@@ -1,3 +1,5 @@
+import { test } from "vite-plus/test";
+
 import { assert } from "../test_deps.ts";
 import { logQuery } from "../test_utils.ts";
 
@@ -37,7 +39,7 @@ const favouriteActors = [
   "http://dbpedia.org/resource/Gal_Gadot",
 ];
 
-Deno.test.ignore("E2E / DBpedia / Query single remote entity", async () => {
+test.skip("E2E / DBpedia / Query single remote entity", async () => {
   const BradId = "http://dbpedia.org/resource/Brad_Pitt";
   const BradName = "Brad Pitt";
   const actor = await Actors.findByIri(favouriteActors[0]);
@@ -46,7 +48,7 @@ Deno.test.ignore("E2E / DBpedia / Query single remote entity", async () => {
   assert(actor.name === BradName);
 });
 
-Deno.test.ignore(
+test.skip(
   "E2E / DBpedia / Query multiple specific remote entities",
   async () => {
     const actors = await Actors.findByIris(favouriteActors);
@@ -55,7 +57,7 @@ Deno.test.ignore(
   },
 );
 
-Deno.test.ignore(
+test.skip(
   "E2E / DBpedia / Query multiple random remote entities",
   async () => {
     const actors = await Actors.find({ take: 7 });
@@ -63,7 +65,7 @@ Deno.test.ignore(
   },
 );
 
-Deno.test.ignore("E2E / DBpedia / Query count", async () => {
+test.skip("E2E / DBpedia / Query count", async () => {
   const count = await Actors.count({ max: 100 });
   assert(count > 0);
 });

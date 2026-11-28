@@ -1,3 +1,5 @@
+import { test } from "vite-plus/test";
+
 import { assertEquals, assertThrows } from "../test_deps.ts";
 import { shaclToSchema } from "../../scripts/shacl_to_schema.ts";
 import {
@@ -22,7 +24,7 @@ const PREFIXES = `
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 `;
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Mixed HTTP and HTTPS schema.org IRIs: user HTTPS wins; HTTP IRIs left raw in IR",
   () => {
     // Real-world case: a SHACL file declares schema: as HTTPS schema.org
@@ -74,7 +76,7 @@ Deno.test(
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Project namespaces emitted as createNamespace specs",
   () => {
     // User-declared @prefix declarations whose IRI is not an LDkit built-in
@@ -133,7 +135,7 @@ ex:ItemShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Malformed Turtle wraps the parser error with context",
   () => {
     // Without the wrapper, n3's error lands as an unstructured stack trace.
@@ -149,7 +151,7 @@ ex:PersonShape a sh:NodeShape  // <- missing terminating dot
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Non-node sh:property values are skipped, others convert",
   () => {
     // Some real-world SHACL files have malformed sh:property values (typos,
@@ -176,7 +178,7 @@ ex:PersonShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Missing sh:path error names the enclosing shape",
   () => {
     // When a property shape has no sh:path, the error message must identify
@@ -192,7 +194,7 @@ ex:PersonShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Complex sh:path error names the enclosing shape",
   () => {
     // Same context-in-error rule for the unsupported-path case.
@@ -209,7 +211,7 @@ ex:PersonShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Single property with default datatype",
   () => {
     const input = `${PREFIXES}
@@ -235,7 +237,7 @@ ex:PersonShape a sh:NodeShape ;
   },
 );
 
-Deno.test("Scripts / SHACL to Schema / Datatype mapping", () => {
+test("Scripts / SHACL to Schema / Datatype mapping", () => {
   const input = `${PREFIXES}
 ex:ThingShape a sh:NodeShape ;
   sh:targetClass ex:Thing ;
@@ -276,7 +278,7 @@ ex:ThingShape a sh:NodeShape ;
   testSchema(input, schema);
 });
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Optional property when minCount is missing",
   () => {
     const input = `${PREFIXES}
@@ -300,7 +302,7 @@ ex:PersonShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Array when maxCount is unbounded",
   () => {
     const input = `${PREFIXES}
@@ -330,7 +332,7 @@ ex:PersonShape a sh:NodeShape ;
   },
 );
 
-Deno.test("Scripts / SHACL to Schema / IRI reference via sh:nodeKind", () => {
+test("Scripts / SHACL to Schema / IRI reference via sh:nodeKind", () => {
   const input = `${PREFIXES}
 ex:PersonShape a sh:NodeShape ;
   sh:targetClass ex:Person ;
@@ -351,7 +353,7 @@ ex:PersonShape a sh:NodeShape ;
   testSchema(input, schema);
 });
 
-Deno.test("Scripts / SHACL to Schema / Multilang via rdf:langString", () => {
+test("Scripts / SHACL to Schema / Multilang via rdf:langString", () => {
   const input = `${PREFIXES}
 ex:PersonShape a sh:NodeShape ;
   sh:targetClass ex:Person ;
@@ -372,7 +374,7 @@ ex:PersonShape a sh:NodeShape ;
   testSchema(input, schema);
 });
 
-Deno.test("Scripts / SHACL to Schema / Nested shape via sh:node", () => {
+test("Scripts / SHACL to Schema / Nested shape via sh:node", () => {
   const input = `${PREFIXES}
 ex:PersonShape a sh:NodeShape ;
   sh:targetClass ex:Person ;
@@ -410,7 +412,7 @@ ex:AddressShape a sh:NodeShape ;
   testSchemas(input, [personSchema, addressSchema]);
 });
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Shape without targetClass uses shape IRI as type",
   () => {
     const input = `${PREFIXES}
@@ -430,7 +432,7 @@ ex:Memory a rdfs:Class, sh:NodeShape ;
   },
 );
 
-Deno.test("Scripts / SHACL to Schema / Multiple shapes in one file", () => {
+test("Scripts / SHACL to Schema / Multiple shapes in one file", () => {
   const input = `${PREFIXES}
 ex:PersonShape a sh:NodeShape ;
   sh:targetClass ex:Person ;
@@ -460,7 +462,7 @@ ex:CompanyShape a sh:NodeShape ;
   testSchemas(input, [personSchema, companySchema]);
 });
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Realistic shape with mixed property kinds",
   () => {
     // Exercises a single shape combining: an rdfs:label literal property with
@@ -544,7 +546,7 @@ ex:CategoryShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / sh:or of numeric datatypes picks widest",
   () => {
     const input = `${PREFIXES}
@@ -578,7 +580,7 @@ ex:ProductShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / sh:or of sh:node refs reduces to untyped IRI",
   () => {
     const input = `${PREFIXES}
@@ -631,7 +633,7 @@ ex:VideoShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / sh:or of validation-only branches drops to plain default",
   () => {
     const input = `${PREFIXES}
@@ -663,7 +665,7 @@ ex:LinkShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / sh:and merges branch constraints",
   () => {
     const input = `${PREFIXES}
@@ -698,7 +700,7 @@ ex:PersonShape a sh:NodeShape ;
   },
 );
 
-Deno.test("Scripts / SHACL to Schema / sh:not is silently ignored", () => {
+test("Scripts / SHACL to Schema / sh:not is silently ignored", () => {
   const input = `${PREFIXES}
 ex:PersonShape a sh:NodeShape ;
   sh:targetClass ex:Person ;
@@ -725,7 +727,7 @@ ex:PersonShape a sh:NodeShape ;
   testSchema(input, schema);
 });
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / sh:in with string values yields default string type and enumValues",
   () => {
     const input = `${PREFIXES}
@@ -754,7 +756,7 @@ ex:TaskShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / sh:in with IRI values yields IRI reference",
   () => {
     const input = `${PREFIXES}
@@ -783,7 +785,7 @@ ex:TaskShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / sh:in with non-string or language-tagged values yields no enumValues",
   () => {
     const input = `${PREFIXES}
@@ -816,7 +818,7 @@ ex:TaskShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Self-referential sh:node falls back to untyped IRI",
   () => {
     // A Person shape with a `friend` property that points back at PersonShape
@@ -849,7 +851,7 @@ ex:PersonShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Schema names with hyphens are sanitized for TS",
   () => {
     // SHACL local parts with hyphens (or other non-identifier chars) must not
@@ -872,7 +874,7 @@ ex:FacebookCarouselCard-InputShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Merging sh:nodeKind sh:IRI with sh:node yields type: @id",
   () => {
     // Some SHACL files declare multiple sh:property shapes on the same path,
@@ -913,7 +915,7 @@ ex:CampaignShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Multiple property shapes on same path are merged",
   () => {
     // SHACL semantics: each sh:property is independently applied (AND).
@@ -948,7 +950,7 @@ ex:ReportShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / sh:inversePath sets inverse flag",
   () => {
     const input = `${PREFIXES}
@@ -978,7 +980,7 @@ ex:PersonShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / prefixAliases option renames matching prefix in generated names",
   () => {
     const input = `
@@ -1010,7 +1012,7 @@ m:CampaignShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / prefixAliases empty/unset preserves capitalize-prefix default",
   () => {
     const input = `
@@ -1034,7 +1036,7 @@ m:CampaignShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / prefixAliases only applies to matching prefix; others unchanged",
   () => {
     const input = `
@@ -1059,7 +1061,7 @@ ex:GadgetShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / sh:node never emits schemaRef by default; emits type: @id",
   () => {
     const input = `${PREFIXES}
@@ -1107,7 +1109,7 @@ ex:CustomerShape a sh:NodeShape ;
   },
 );
 
-Deno.test(
+test(
   "Scripts / SHACL to Schema / Properties emitted in deterministic (alphabetical) order regardless of source order",
   () => {
     // Re-running the codegen against the same SHACL input must produce zero

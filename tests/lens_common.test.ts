@@ -1,3 +1,5 @@
+import { test } from "vite-plus/test";
+
 import { assert, assertEquals, equal } from "./test_deps.ts";
 
 import { initStore, ttl, x } from "./test_utils.ts";
@@ -97,7 +99,7 @@ export const init = () => {
   return { directors, movies, assertStore, empty, options };
 };
 
-Deno.test("Lens / Common / Get many resources", async () => {
+test("Lens / Common / Get many resources", async () => {
   const { directors } = init();
   const result = await directors.find();
 
@@ -106,14 +108,14 @@ Deno.test("Lens / Common / Get many resources", async () => {
   assertContainsEqual(result, Kubrick);
 });
 
-Deno.test("Lens / Common / Get resource by IRI", async () => {
+test("Lens / Common / Get resource by IRI", async () => {
   const { directors } = init();
   const result = await directors.findByIri(Tarantino.$id);
 
   assertEquals(result, Tarantino);
 });
 
-Deno.test("Lens / Common / Get multiple resources by IRI", async () => {
+test("Lens / Common / Get multiple resources by IRI", async () => {
   const { directors } = init();
   const result = await directors.findByIris([Tarantino.$id, Kubrick.$id]);
 
@@ -121,7 +123,7 @@ Deno.test("Lens / Common / Get multiple resources by IRI", async () => {
   assertContainsEqual(result, Kubrick);
 });
 
-Deno.test("Lens / Common / Get resource by string condition", async () => {
+test("Lens / Common / Get resource by string condition", async () => {
   const { directors } = init();
   const condition = `?iri <${x.name}> "Quentin Tarantino" .`;
   const result = await directors.find({ where: condition });
@@ -130,7 +132,7 @@ Deno.test("Lens / Common / Get resource by string condition", async () => {
   assertEquals(result[0], Tarantino);
 });
 
-Deno.test("Lens / Common / Get resource by quad condition", async () => {
+test("Lens / Common / Get resource by quad condition", async () => {
   const { directors } = init();
   const condition = _.quad(
     _.variable("iri"),
@@ -143,26 +145,26 @@ Deno.test("Lens / Common / Get resource by quad condition", async () => {
   assertEquals(result[0], Tarantino);
 });
 
-Deno.test("Lens / Common / Get one resource", async () => {
+test("Lens / Common / Get one resource", async () => {
   const { directors } = init();
   const result = await directors.findOne();
 
   assertEquals(result, Kubrick);
 });
 
-Deno.test("Lens / Common / Count resources", async () => {
+test("Lens / Common / Count resources", async () => {
   const { directors } = init();
   const count = await directors.count();
   assertEquals(count, 2);
 });
 
-Deno.test("Lens / Common / Count resources max", async () => {
+test("Lens / Common / Count resources max", async () => {
   const { directors } = init();
   const count = await directors.count({ max: 1 });
   assertEquals(count, 1);
 });
 
-Deno.test("Lens / Common / Count resources where", async () => {
+test("Lens / Common / Count resources where", async () => {
   const { directors } = init();
   const count = await directors.count({
     where: { name: { $strStarts: "Stanley" } },
@@ -170,7 +172,7 @@ Deno.test("Lens / Common / Count resources where", async () => {
   assertEquals(count, 1);
 });
 
-Deno.test("Lens / Common / Count resources where nested", async () => {
+test("Lens / Common / Count resources where nested", async () => {
   const { movies } = init();
   const count = await movies.count({
     where: { director: { name: "Stanley Kubrick" } },
@@ -178,7 +180,7 @@ Deno.test("Lens / Common / Count resources where nested", async () => {
   assertEquals(count, 2);
 });
 
-Deno.test("Lens / Common / Count resources max where nested", async () => {
+test("Lens / Common / Count resources max where nested", async () => {
   const { movies } = init();
   const count = await movies.count({
     where: { director: { name: "Stanley Kubrick" } },
@@ -187,7 +189,7 @@ Deno.test("Lens / Common / Count resources max where nested", async () => {
   assertEquals(count, 1);
 });
 
-Deno.test("Lens / Common / Count resources by ID", async () => {
+test("Lens / Common / Count resources by ID", async () => {
   const { directors } = init();
 
   assertEquals(await directors.count({ where: { $id: Kubrick.$id } }), 1);
@@ -203,7 +205,7 @@ Deno.test("Lens / Common / Count resources by ID", async () => {
   assertEquals(await directors.count({ where: { $id: [] } }), 0);
 });
 
-Deno.test("Lens / Common / Count by ID still requires the schema shape", async () => {
+test("Lens / Common / Count by ID still requires the schema shape", async () => {
   const { store, options } = initStore();
   store.addQuads(defaultStoreContent);
   store.addQuads(ttl("x:IncompleteMovie a x:Movie ."));
@@ -218,14 +220,14 @@ Deno.test("Lens / Common / Count by ID still requires the schema shape", async (
   );
 });
 
-Deno.test("Lens / Common / Count with omitted or undefined ID", async () => {
+test("Lens / Common / Count with omitted or undefined ID", async () => {
   const { directors } = init();
 
   assertEquals(await directors.count(), 2);
   assertEquals(await directors.count({ where: { $id: undefined } }), 2);
 });
 
-Deno.test("Lens / Common / Count resources by ID with other criteria", async () => {
+test("Lens / Common / Count resources by ID with other criteria", async () => {
   const { directors, movies } = init();
 
   assertEquals(
@@ -260,7 +262,7 @@ Deno.test("Lens / Common / Count resources by ID with other criteria", async () 
   );
 });
 
-Deno.test("Lens / Common / Count max selects distinct resources", async () => {
+test("Lens / Common / Count max selects distinct resources", async () => {
   const { options } = init();
   // The default Director schema has optional movies, which count() leaves out
   // of the selection, so each director yields a single row. Required movies
@@ -276,14 +278,14 @@ Deno.test("Lens / Common / Count max selects distinct resources", async () => {
   assertEquals(await directors.count({ max: 2 }), 2);
 });
 
-Deno.test("Lens / Common / Count with non-positive max", async () => {
+test("Lens / Common / Count with non-positive max", async () => {
   const { directors } = init();
 
   assertEquals(await directors.count({ max: 0 }), 0);
   assertEquals(await directors.count({ max: -1 }), 0);
 });
 
-Deno.test("Lens / Common / Insert multiple resources", async () => {
+test("Lens / Common / Insert multiple resources", async () => {
   const { directors, empty, assertStore } = init();
   await empty();
   await directors.insert(Kubrick, Tarantino);
@@ -300,7 +302,7 @@ Deno.test("Lens / Common / Insert multiple resources", async () => {
     `);
 });
 
-Deno.test("Lens / Common / Insert complex resource", async () => {
+test("Lens / Common / Insert complex resource", async () => {
   const { movies } = init();
   await movies.insert({
     $id: x.IngloriousBasterds,
@@ -315,7 +317,7 @@ Deno.test("Lens / Common / Insert complex resource", async () => {
   assertEquals(result?.released?.date, new Date("2008-01-01"));
 });
 
-Deno.test("Lens / Common / Update multiple resources", async () => {
+test("Lens / Common / Update multiple resources", async () => {
   const { directors } = init();
   await directors.update(
     {
@@ -333,14 +335,14 @@ Deno.test("Lens / Common / Update multiple resources", async () => {
   assertContainsEqual(result, { ...Kubrick, name: "Kubrick Stanley" });
 });
 
-Deno.test("Lens / Common / Delete multiple resources", async () => {
+test("Lens / Common / Delete multiple resources", async () => {
   const { directors } = init();
   await directors.delete(Tarantino, Kubrick);
   const dirs = await directors.find();
   assertEquals(dirs.length, 0);
 });
 
-Deno.test("Lens / Common / Insert data", async () => {
+test("Lens / Common / Insert data", async () => {
   const { directors } = init();
   await directors.insert({
     $id: x.ChristopherNolan,
@@ -360,7 +362,7 @@ Deno.test("Lens / Common / Insert data", async () => {
   });
 });
 
-Deno.test("Lens / Common / Delete data", async () => {
+test("Lens / Common / Delete data", async () => {
   const { directors } = init();
   await directors.insert({
     $id: x.ChristopherNolan,

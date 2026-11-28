@@ -1,3 +1,5 @@
+import { test } from "vite-plus/test";
+
 import { assertEquals } from "../test_deps.ts";
 import {
   contextToSchema,
@@ -25,7 +27,7 @@ const testProperties = async (
   });
 };
 
-Deno.test("Scripts / Context to Schema / Default schema name", async () => {
+test("Scripts / Context to Schema / Default schema name", async () => {
   const input = {
     "schema": "http://schema.org/",
   };
@@ -39,7 +41,7 @@ Deno.test("Scripts / Context to Schema / Default schema name", async () => {
   await testSchema(input, schema);
 });
 
-Deno.test("Scripts / Context to Schema / Schema type", async () => {
+test("Scripts / Context to Schema / Schema type", async () => {
   const input = {
     "schema": "http://schema.org/",
     "@type": "schema:Person",
@@ -54,7 +56,7 @@ Deno.test("Scripts / Context to Schema / Schema type", async () => {
   await testSchema(input, schema);
 });
 
-Deno.test("Scripts / Context to Schema / Property basics", async () => {
+test("Scripts / Context to Schema / Property basics", async () => {
   const input = {
     "name": "http://schema.org/name",
     "age": "http://schema.org/age",
@@ -72,7 +74,7 @@ Deno.test("Scripts / Context to Schema / Property basics", async () => {
   await testProperties(input, properties);
 });
 
-Deno.test("Scripts / Context to Schema / Namespace resolution", async () => {
+test("Scripts / Context to Schema / Namespace resolution", async () => {
   const input = {
     "schema": "http://schema.org/",
     "name": "schema:name",
@@ -91,7 +93,7 @@ Deno.test("Scripts / Context to Schema / Namespace resolution", async () => {
   await testProperties(input, properties);
 });
 
-Deno.test("Scripts / Context to Schema / Property types", async () => {
+test("Scripts / Context to Schema / Property types", async () => {
   const input = {
     "schema": "http://schema.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
@@ -119,7 +121,7 @@ Deno.test("Scripts / Context to Schema / Property types", async () => {
   await testProperties(input, properties);
 });
 
-Deno.test("Scripts / Context to Schema / Array", async () => {
+test("Scripts / Context to Schema / Array", async () => {
   const input = {
     "schema": "http://schema.org/",
     "name": {
@@ -146,7 +148,7 @@ Deno.test("Scripts / Context to Schema / Array", async () => {
   await testProperties(input, properties);
 });
 
-Deno.test("Scripts / Context to Schema / Multilang", async () => {
+test("Scripts / Context to Schema / Multilang", async () => {
   const input = {
     "schema": "http://schema.org/",
     "name": {
@@ -174,7 +176,7 @@ Deno.test("Scripts / Context to Schema / Multilang", async () => {
   await testProperties(input, properties);
 });
 
-Deno.test("Scripts / Context to Schema / Inverse", async () => {
+test("Scripts / Context to Schema / Inverse", async () => {
   const input = {
     "children": { "@reverse": "http://example.com/vocab#parent" },
   };
@@ -189,7 +191,7 @@ Deno.test("Scripts / Context to Schema / Inverse", async () => {
   await testProperties(input, properties);
 });
 
-Deno.test("Scripts / Context to Schema / Nested schema", async () => {
+test("Scripts / Context to Schema / Nested schema", async () => {
   const input = {
     "foaf": "http://xmlns.com/foaf/0.1/",
     "@type": "foaf:Person",
@@ -255,7 +257,7 @@ Deno.test("Scripts / Context to Schema / Nested schema", async () => {
   await testSchemas(input, [schema1, schema2, schema3]);
 });
 
-Deno.test("Scripts / Context to Schema / Complex context", async () => {
+test("Scripts / Context to Schema / Complex context", async () => {
   const input = {
     "schema": "http://schema.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",

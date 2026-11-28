@@ -1,3 +1,5 @@
+import { test } from "vite-plus/test";
+
 import { assertEquals } from "./test_deps.ts";
 
 import { DataFactory } from "ldkit/rdf";
@@ -6,12 +8,12 @@ import { xsd } from "ldkit/namespaces";
 
 const df = new DataFactory();
 
-Deno.test("SPARQL / Sparql tags simple strings", () => {
+test("SPARQL / Sparql tags simple strings", () => {
   assertEquals(sparql``, "");
   assertEquals(sparql`abc`, "abc");
 });
 
-Deno.test("SPARQL / Sparql tag basic types", () => {
+test("SPARQL / Sparql tag basic types", () => {
   assertEquals(sparql`${df.blankNode("x")}`, "_:x");
   assertEquals(sparql`${df.namedNode("x")}`, "<x>");
   assertEquals(sparql`${df.variable("x")}`, "?x");
@@ -34,7 +36,7 @@ Deno.test("SPARQL / Sparql tag basic types", () => {
   );
 });
 
-Deno.test("SPARQL / Sparql tag numbers", () => {
+test("SPARQL / Sparql tag numbers", () => {
   const typed = (lexical: string, dataType: string) =>
     `"${lexical}"^^<${dataType}>`;
 
@@ -70,7 +72,7 @@ Deno.test("SPARQL / Sparql tag numbers", () => {
   );
 });
 
-Deno.test("SPARQL / Sparql tag literals", () => {
+test("SPARQL / Sparql tag literals", () => {
   // known types
   assertEquals(
     sparql`${df.literal("true", df.namedNode(xsd.boolean))}`,
@@ -109,14 +111,14 @@ Deno.test("SPARQL / Sparql tag literals", () => {
   assertEquals(sparql`${df.literal("thing", "en")}`, `"thing"@en`);
 });
 
-Deno.test("SPARQL / Sparql tag escape", () => {
+test("SPARQL / Sparql tag escape", () => {
   assertEquals(sparql`${df.literal(`"thing"`)}`, `"\\"thing\\""`);
   assertEquals(sparql`${df.literal(`th\\ing`)}`, `"th\\\\ing"`);
 
   assertEquals(sparql`${df.literal(`th\ning\r\n`)}`, `"th\\ning\\r\\n"`);
 });
 
-Deno.test("SPARQL / Sparql tag iterable terms", () => {
+test("SPARQL / Sparql tag iterable terms", () => {
   const quad = df.quad(df.namedNode("s"), df.namedNode("p"), df.namedNode("o"));
   const graphedQuad = df.quad(
     df.namedNode("s"),
@@ -131,7 +133,7 @@ Deno.test("SPARQL / Sparql tag iterable terms", () => {
   assertEquals(sparql`${quads}`, result);
 });
 
-Deno.test("SPARQL / Sparql tag complex test", () => {
+test("SPARQL / Sparql tag complex test", () => {
   const quad = df.quad(df.variable("s"), df.variable("p"), df.variable("o"));
   const input = sparql`SELECT ${df.variable("s")} WHERE { ${quad} }`;
   const expected = "SELECT ?s WHERE { ?s ?p ?o . }";

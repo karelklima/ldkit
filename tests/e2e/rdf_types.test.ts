@@ -1,3 +1,5 @@
+import { test } from "vite-plus/test";
+
 import { assertEquals } from "../test_deps.ts";
 
 import { initStore, ttl, x } from "../test_utils.ts";
@@ -38,7 +40,7 @@ const init = () => {
   return { Directors, assertStore, empty, store, options };
 };
 
-Deno.test("E2E / RDF types / Query one type", async () => {
+test("E2E / RDF types / Query one type", async () => {
   const { options } = init();
 
   const SchemaPrototype = {
@@ -53,7 +55,7 @@ Deno.test("E2E / RDF types / Query one type", async () => {
   });
 });
 
-Deno.test("E2E / RDF types / Query multiple types", async () => {
+test("E2E / RDF types / Query multiple types", async () => {
   const { options } = init();
 
   const SchemaPrototype = {
@@ -68,7 +70,7 @@ Deno.test("E2E / RDF types / Query multiple types", async () => {
   });
 });
 
-Deno.test("E2E / RDF types / Query types using search", async () => {
+test("E2E / RDF types / Query types using search", async () => {
   const { options } = init();
 
   const SchemaPrototype = {

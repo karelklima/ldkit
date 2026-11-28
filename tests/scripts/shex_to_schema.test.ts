@@ -1,3 +1,5 @@
+import { test } from "vite-plus/test";
+
 import { assertEquals } from "../test_deps.ts";
 import type { SchemaSpec } from "../../scripts/schema_to_script.ts";
 import { shexcToSchema } from "../../scripts/shex_to_schema.ts";
@@ -24,7 +26,7 @@ const ex = createNamespace(
   } as const,
 );
 
-const test = (shexc: string, schemas: SchemaSpec | SchemaSpec[]) => {
+const check = (shexc: string, schemas: SchemaSpec | SchemaSpec[]) => {
   schemas = Array.isArray(schemas) ? schemas : [schemas];
 
   const prefixedShexc = `
@@ -40,7 +42,7 @@ const test = (shexc: string, schemas: SchemaSpec | SchemaSpec[]) => {
   assertEquals(result, Array.isArray(schemas) ? schemas : [schemas]);
 };
 
-Deno.test("Scripts / Shex to Schema / Default schema name", () => {
+test("Scripts / Shex to Schema / Default schema name", () => {
   const input = `
     ex:ThingShape {
     }
@@ -52,10 +54,10 @@ Deno.test("Scripts / Shex to Schema / Default schema name", () => {
     properties: {},
   };
 
-  test(input, schema);
+  check(input, schema);
 });
 
-Deno.test("Scripts / Shex to Schema / Multiple schemas", () => {
+test("Scripts / Shex to Schema / Multiple schemas", () => {
   const input = `
     ex:ThingShape {
     }
@@ -79,10 +81,10 @@ Deno.test("Scripts / Shex to Schema / Multiple schemas", () => {
     properties: {},
   }];
 
-  test(input, schemas);
+  check(input, schemas);
 });
 
-Deno.test("Scripts / Shex to Schema / Schema with type", () => {
+test("Scripts / Shex to Schema / Schema with type", () => {
   const input = `
     ex:AgentShape {
       a [foaf:Agent]
@@ -103,10 +105,10 @@ Deno.test("Scripts / Shex to Schema / Schema with type", () => {
     properties: {},
   }];
 
-  test(input, schema);
+  check(input, schema);
 });
 
-Deno.test("Scripts / Shex to Schema / Property datatypes", () => {
+test("Scripts / Shex to Schema / Property datatypes", () => {
   const input = `
     ex:PersonShape {
       foaf:firstName xsd:string;
@@ -144,10 +146,10 @@ Deno.test("Scripts / Shex to Schema / Property datatypes", () => {
     },
   };
 
-  test(input, schema);
+  check(input, schema);
 });
 
-Deno.test("Scripts / Shex to Schema / Property flags", () => {
+test("Scripts / Shex to Schema / Property flags", () => {
   const input = `
     ex:PersonShape {
       foaf:firstName xsd:string+;
@@ -201,10 +203,10 @@ Deno.test("Scripts / Shex to Schema / Property flags", () => {
     },
   };
 
-  test(input, schema);
+  check(input, schema);
 });
 
-Deno.test("Scripts / Shex to Schema / Inverse property", () => {
+test("Scripts / Shex to Schema / Inverse property", () => {
   const input = `
     ex:PersonShape {
       ^foaf:member IRI+
@@ -224,10 +226,10 @@ Deno.test("Scripts / Shex to Schema / Inverse property", () => {
     },
   };
 
-  test(input, schema);
+  check(input, schema);
 });
 
-Deno.test("Scripts / Shex to Schema / Property enumeration values", () => {
+test("Scripts / Shex to Schema / Property enumeration values", () => {
   const input = `
     ex:IssueShape {
       ex:state [ex:unassigned ex:assigned];
@@ -259,10 +261,10 @@ Deno.test("Scripts / Shex to Schema / Property enumeration values", () => {
     },
   };
 
-  test(input, schema);
+  check(input, schema);
 });
 
-Deno.test("Scripts / Shex to Schema / Expression reuse", () => {
+test("Scripts / Shex to Schema / Expression reuse", () => {
   const input = `
     ex:UserShape {
       $ex:entity (
@@ -311,10 +313,10 @@ Deno.test("Scripts / Shex to Schema / Expression reuse", () => {
     },
   }];
 
-  test(input, schemas);
+  check(input, schemas);
 });
 
-Deno.test("Scripts / Shex to Schema / Expression with choices", () => {
+test("Scripts / Shex to Schema / Expression with choices", () => {
   const input = `
     ex:UserShape {
       (                              
@@ -369,10 +371,10 @@ Deno.test("Scripts / Shex to Schema / Expression with choices", () => {
     },
   }];
 
-  test(input, schemas);
+  check(input, schemas);
 });
 
-Deno.test("Scripts / Shex to Schema / Nested explicit shapes", () => {
+test("Scripts / Shex to Schema / Nested explicit shapes", () => {
   const input = `
     ex:GroupShape {
       foaf:member @ex:PersonShape;
@@ -408,10 +410,10 @@ Deno.test("Scripts / Shex to Schema / Nested explicit shapes", () => {
     properties: {},
   }];
 
-  test(input, schemas);
+  check(input, schemas);
 });
 
-Deno.test("Scripts / Shex to Schema / Nested implicit shapes", () => {
+test("Scripts / Shex to Schema / Nested implicit shapes", () => {
   const input = `
     ex:GroupShape {
       foaf:member {
@@ -450,10 +452,10 @@ Deno.test("Scripts / Shex to Schema / Nested implicit shapes", () => {
     },
   }];
 
-  test(input, schemas);
+  check(input, schemas);
 });
 
-Deno.test("Scripts / Shex to Schema / Shape AND", () => {
+test("Scripts / Shex to Schema / Shape AND", () => {
   const input = `
     ex:TheShape {
       foaf:member (
@@ -533,10 +535,10 @@ Deno.test("Scripts / Shex to Schema / Shape AND", () => {
     },
   }];
 
-  test(input, schemas);
+  check(input, schemas);
 });
 
-Deno.test("Scripts / Shex to Schema / Shape OR", () => {
+test("Scripts / Shex to Schema / Shape OR", () => {
   const input = `
     ex:TheShape {
       foaf:member (
@@ -620,5 +622,5 @@ Deno.test("Scripts / Shex to Schema / Shape OR", () => {
     },
   }];
 
-  test(input, schemas);
+  check(input, schemas);
 });

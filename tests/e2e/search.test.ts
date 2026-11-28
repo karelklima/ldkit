@@ -1,3 +1,5 @@
+import { test } from "vite-plus/test";
+
 import { assertEquals } from "../test_deps.ts";
 
 import { initStore, ttl, x } from "../test_utils.ts";
@@ -39,7 +41,7 @@ const init = () => {
   return { Directors, assertStore, empty, store };
 };
 
-Deno.test("E2E / Search / $equals", async () => {
+test("E2E / Search / $equals", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -60,7 +62,7 @@ Deno.test("E2E / Search / $equals", async () => {
   assertEquals(results[0], resultsFull[0]);
 });
 
-Deno.test("E2E / Search / $not", async () => {
+test("E2E / Search / $not", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -76,7 +78,7 @@ Deno.test("E2E / Search / $not", async () => {
   assertEquals(results[1].name, "Steven Spielberg");
 });
 
-Deno.test("E2E / Search / $contains", async () => {
+test("E2E / Search / $contains", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -91,7 +93,7 @@ Deno.test("E2E / Search / $contains", async () => {
   assertEquals(results[0].name, "Quentin Tarantino");
 });
 
-Deno.test("E2E / Search / $strStarts", async () => {
+test("E2E / Search / $strStarts", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -106,7 +108,7 @@ Deno.test("E2E / Search / $strStarts", async () => {
   assertEquals(results[0].name, "Quentin Tarantino");
 });
 
-Deno.test("E2E / Search / $strEnds", async () => {
+test("E2E / Search / $strEnds", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -121,7 +123,7 @@ Deno.test("E2E / Search / $strEnds", async () => {
   assertEquals(results[0].name, "Quentin Tarantino");
 });
 
-Deno.test("E2E / Search / $gt $lt", async () => {
+test("E2E / Search / $gt $lt", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -137,7 +139,7 @@ Deno.test("E2E / Search / $gt $lt", async () => {
   assertEquals(results[0].name, "Steven Spielberg");
 });
 
-Deno.test("E2E / Search / $gte $lte", async () => {
+test("E2E / Search / $gte $lte", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -152,7 +154,7 @@ Deno.test("E2E / Search / $gte $lte", async () => {
   assertEquals(results.length, 3);
 });
 
-Deno.test("E2E / Search / $regex", async () => {
+test("E2E / Search / $regex", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -167,7 +169,7 @@ Deno.test("E2E / Search / $regex", async () => {
   assertEquals(results[0].name, "Quentin Tarantino");
 });
 
-Deno.test("E2E / Search / $langMatches", async () => {
+test("E2E / Search / $langMatches", async () => {
   const { Directors, store, empty } = init();
 
   await empty();
@@ -203,7 +205,7 @@ Deno.test("E2E / Search / $langMatches", async () => {
   assertEquals(results[2].name, "スティーヴン・スピルバーグ");
 });
 
-Deno.test("E2E / Search / $filter", async () => {
+test("E2E / Search / $filter", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -218,7 +220,7 @@ Deno.test("E2E / Search / $filter", async () => {
   assertEquals(results[0].name, "Quentin Tarantino");
 });
 
-Deno.test("E2E / Search / $in", async () => {
+test("E2E / Search / $in", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -234,7 +236,7 @@ Deno.test("E2E / Search / $in", async () => {
   assertEquals(results[1].name, "Steven Spielberg");
 });
 
-Deno.test("E2E / Search / $notIn", async () => {
+test("E2E / Search / $notIn", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -249,7 +251,7 @@ Deno.test("E2E / Search / $notIn", async () => {
   assertEquals(results[0].name, "Stanley Kubrick");
 });
 
-Deno.test("E2E / Search / $id", async () => {
+test("E2E / Search / $id", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -262,7 +264,7 @@ Deno.test("E2E / Search / $id", async () => {
   assertEquals(results[0].name, "Steven Spielberg");
 });
 
-Deno.test("E2E / Search / $id and property", async () => {
+test("E2E / Search / $id and property", async () => {
   const { Directors } = init();
 
   const results = await Directors.find({
@@ -304,7 +306,7 @@ const initNickname = () => {
   return { Directors: createLens(NicknamedDirector, options) };
 };
 
-Deno.test("E2E / Search / $equals on @optional property", async () => {
+test("E2E / Search / $equals on @optional property", async () => {
   const { Directors } = initNickname();
 
   const results = await Directors.find({
@@ -316,7 +318,7 @@ Deno.test("E2E / Search / $equals on @optional property", async () => {
   assertEquals(results[0].name, "Quentin Tarantino");
 });
 
-Deno.test("E2E / Search / $equals on @optional property excludes unbound", async () => {
+test("E2E / Search / $equals on @optional property excludes unbound", async () => {
   const { Directors } = initNickname();
 
   // No resource has this nickname; Steven (no nickname) must not leak through.
@@ -327,7 +329,7 @@ Deno.test("E2E / Search / $equals on @optional property excludes unbound", async
   assertEquals(results.length, 0);
 });
 
-Deno.test("E2E / Search / $not on @optional property keeps unbound", async () => {
+test("E2E / Search / $not on @optional property keeps unbound", async () => {
   const { Directors } = initNickname();
 
   const results = await Directors.find({
@@ -341,7 +343,7 @@ Deno.test("E2E / Search / $not on @optional property keeps unbound", async () =>
   assertEquals(results[1].name, "Steven Spielberg");
 });
 
-Deno.test("E2E / Search / $notIn on @optional property keeps unbound", async () => {
+test("E2E / Search / $notIn on @optional property keeps unbound", async () => {
   const { Directors } = initNickname();
 
   const results = await Directors.find({

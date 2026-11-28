@@ -22,7 +22,6 @@
     "node": ">=20.19"
   },
   "scripts": {
-    "check": "vp check",
     "test": "vp test",
     "typecheck": "tsc -p tsconfig.json"
   },

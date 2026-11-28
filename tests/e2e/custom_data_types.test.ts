@@ -1,3 +1,5 @@
+import { test } from "vite-plus/test";
+
 import { assert, assertTypeSafe, type Equals } from "../test_deps.ts";
 
 import { initStore, x } from "../test_utils.ts";
@@ -44,7 +46,7 @@ declare module "ldkit" {
   }
 }
 
-Deno.test("Custom Data Type / Point / geo:wktLiteral", async () => {
+test("Custom Data Type / Point / geo:wktLiteral", async () => {
   registerDataHandler(
     geo.wktLiteral,
     (literalValue: string) => Point.fromWKT(literalValue),

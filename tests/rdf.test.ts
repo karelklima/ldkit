@@ -1,10 +1,12 @@
+import { test } from "vite-plus/test";
+
 import { assert, assertEquals } from "./test_deps.ts";
 
 import { DataFactory, type RDF } from "ldkit/rdf";
 
 import { BindingsFactory, QuadFactory, type RDFJSON } from "../library/rdf.ts";
 
-Deno.test("RDF / Quad Factory", () => {
+test("RDF / Quad Factory", () => {
   const df = new DataFactory();
   const quadFactory = new QuadFactory(df);
 
@@ -28,7 +30,7 @@ Deno.test("RDF / Quad Factory", () => {
   );
 });
 
-Deno.test("RDF / Bindings Factory", () => {
+test("RDF / Bindings Factory", () => {
   const df = new DataFactory();
   const bindingsFactory = new BindingsFactory(df);
 

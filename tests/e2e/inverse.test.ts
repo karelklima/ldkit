@@ -1,10 +1,12 @@
+import { test } from "vite-plus/test";
+
 import { assertEquals } from "../test_deps.ts";
 
 import { initStore, x } from "../test_utils.ts";
 
 import { createLens } from "ldkit";
 
-Deno.test("E2E / Inverse / Read simple inverse property", async () => {
+test("E2E / Inverse / Read simple inverse property", async () => {
   const { setStore, options } = initStore();
 
   const EntitySchema = {
@@ -34,7 +36,7 @@ Deno.test("E2E / Inverse / Read simple inverse property", async () => {
   assertEquals(entityByIri, expected);
 });
 
-Deno.test("E2E / Inverse / Read complex inverse property", async () => {
+test("E2E / Inverse / Read complex inverse property", async () => {
   const { setStore, options } = initStore();
 
   const SubEntitySchema = {
@@ -78,7 +80,7 @@ Deno.test("E2E / Inverse / Read complex inverse property", async () => {
   assertEquals(entityByIri, expected);
 });
 
-Deno.test("E2E / Inverse / Read missing optional inverse property", async () => {
+test("E2E / Inverse / Read missing optional inverse property", async () => {
   const { setStore, options } = initStore();
 
   const EntitySchema = {

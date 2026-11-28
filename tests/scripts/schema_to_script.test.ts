@@ -1,3 +1,5 @@
+import { test } from "vite-plus/test";
+
 import { assertEquals } from "../test_deps.ts";
 import {
   type ExtraNamespace,
@@ -12,7 +14,7 @@ function s(strings: TemplateStringsArray) {
   return lines.map((line) => line.substring(space).trimEnd()).join("\n");
 }
 
-const test = (schemas: SchemaSpec[], script: string) => {
+const check = (schemas: SchemaSpec[], script: string) => {
   const result = schemaToScript(schemas);
   assertEquals(result, script);
 };
@@ -26,7 +28,7 @@ const testWithExtras = (
   assertEquals(result, script);
 };
 
-Deno.test("Scripts / Schema To Script / Empty schema", () => {
+test("Scripts / Schema To Script / Empty schema", () => {
   const schema = {
     name: "TheSchema",
     type: [],
@@ -38,10 +40,10 @@ Deno.test("Scripts / Schema To Script / Empty schema", () => {
     } as const;
   `;
 
-  test([schema], script);
+  check([schema], script);
 });
 
-Deno.test("Scripts / Schema To Script / One schema type", () => {
+test("Scripts / Schema To Script / One schema type", () => {
   const schema = {
     name: "TheSchema",
     type: ["http://schema.org/Person"],
@@ -56,10 +58,10 @@ Deno.test("Scripts / Schema To Script / One schema type", () => {
     } as const;
   `;
 
-  test([schema], script);
+  check([schema], script);
 });
 
-Deno.test("Scripts / Schema To Script / Multiple schema types", () => {
+test("Scripts / Schema To Script / Multiple schema types", () => {
   const schema = {
     name: "TheSchema",
     type: ["http://schema.org/Person", "http://schema.org/Thing"],
@@ -77,10 +79,10 @@ Deno.test("Scripts / Schema To Script / Multiple schema types", () => {
     } as const;
   `;
 
-  test([schema], script);
+  check([schema], script);
 });
 
-Deno.test("Scripts / Schema To Script / Schema ordering of explicit subschemas", () => {
+test("Scripts / Schema To Script / Schema ordering of explicit subschemas", () => {
   const schema1 = {
     name: "PersonSchema",
     type: ["http://schema.org/Person"],
@@ -133,13 +135,13 @@ Deno.test("Scripts / Schema To Script / Schema ordering of explicit subschemas",
     } as const;
   `;
 
-  test([schema1, schema2, schema3], script);
-  test([schema1, schema3, schema2], script);
-  test([schema3, schema1, schema2], script);
-  test([schema3, schema2, schema1], script);
+  check([schema1, schema2, schema3], script);
+  check([schema1, schema3, schema2], script);
+  check([schema3, schema1, schema2], script);
+  check([schema3, schema2, schema1], script);
 });
 
-Deno.test("Scripts / Schema To Script / Schema with implicit subschemas", () => {
+test("Scripts / Schema To Script / Schema with implicit subschemas", () => {
   const schema = {
     name: "PersonSchema",
     type: ["http://schema.org/Person"],
@@ -184,10 +186,10 @@ Deno.test("Scripts / Schema To Script / Schema with implicit subschemas", () => 
     } as const;
   `;
 
-  test([schema], script);
+  check([schema], script);
 });
 
-Deno.test("Scripts / Schema To Script / Property name escaping", () => {
+test("Scripts / Schema To Script / Property name escaping", () => {
   const schema = {
     name: "TheSchema",
     type: [],
@@ -222,10 +224,10 @@ Deno.test("Scripts / Schema To Script / Property name escaping", () => {
     } as const;
   `;
 
-  test([schema], script);
+  check([schema], script);
 });
 
-Deno.test("Scripts / Schema To Script / Property basics", () => {
+test("Scripts / Schema To Script / Property basics", () => {
   const schema = {
     name: "TheSchema",
     type: [],
@@ -273,10 +275,10 @@ Deno.test("Scripts / Schema To Script / Property basics", () => {
     } as const;
   `;
 
-  test([schema], script);
+  check([schema], script);
 });
 
-Deno.test("Scripts / Schema To Script / Property flags", () => {
+test("Scripts / Schema To Script / Property flags", () => {
   const schema = {
     name: "TheSchema",
     type: [],
@@ -313,10 +315,10 @@ Deno.test("Scripts / Schema To Script / Property flags", () => {
     } as const;
   `;
 
-  test([schema], script);
+  check([schema], script);
 });
 
-Deno.test("Scripts / Schema To Script / Extra namespace emits createNamespace block", () => {
+test("Scripts / Schema To Script / Extra namespace emits createNamespace block", () => {
   const schema: SchemaSpec = {
     name: "PersonSchema",
     type: ["http://example.org/vocab#Person"],
@@ -362,7 +364,7 @@ Deno.test("Scripts / Schema To Script / Extra namespace emits createNamespace bl
   testWithExtras([schema], extras, script);
 });
 
-Deno.test("Scripts / Schema To Script / Extra namespace bracket access for non-identifier local parts", () => {
+test("Scripts / Schema To Script / Extra namespace bracket access for non-identifier local parts", () => {
   // Hyphens, dots, etc. are valid in IRI local parts but invalid in TS dot
   // access. The printer must use bracket access for those.
   const schema: SchemaSpec = {
@@ -400,7 +402,7 @@ Deno.test("Scripts / Schema To Script / Extra namespace bracket access for non-i
   testWithExtras([schema], extras, script);
 });
 
-Deno.test("Scripts / Schema To Script / Extra namespaces sorted by IRI length descending", () => {
+test("Scripts / Schema To Script / Extra namespaces sorted by IRI length descending", () => {
   // When multiple extras share a base IRI prefix, the longest must match
   // first so that `https://ex.org/sub/foo` resolves to `exsub.foo`, not
   // `ex.sub/foo` (which would be a lexer error).
@@ -450,7 +452,7 @@ Deno.test("Scripts / Schema To Script / Extra namespaces sorted by IRI length de
   testWithExtras([schema], extras, script);
 });
 
-Deno.test("Scripts / Schema To Script / Unused extra namespaces are dropped", () => {
+test("Scripts / Schema To Script / Unused extra namespaces are dropped", () => {
   // An extra namespace passed in but unreferenced by any schema should NOT
   // produce a createNamespace block (would be dead code in the output).
   const schema: SchemaSpec = {
@@ -476,7 +478,7 @@ Deno.test("Scripts / Schema To Script / Unused extra namespaces are dropped", ()
   testWithExtras([schema], extras, script);
 });
 
-Deno.test("Scripts / Schema To Script / Extra namespace shadowing a built-in: built-in import dropped, IRIs under it fall back to literal", () => {
+test("Scripts / Schema To Script / Extra namespace shadowing a built-in: built-in import dropped, IRIs under it fall back to literal", () => {
   // When a user-defined extra namespace shares its prefix name with an
   // LDkit built-in (e.g. user `schema:` for HTTPS schema.org vs LDkit's
   // built-in `schema` for HTTP schema.org), the user's prefix wins the
@@ -519,7 +521,7 @@ Deno.test("Scripts / Schema To Script / Extra namespace shadowing a built-in: bu
   testWithExtras([schema], extras, script);
 });
 
-Deno.test("Scripts / Schema To Script / IRI not under any namespace falls back to literal", () => {
+test("Scripts / Schema To Script / IRI not under any namespace falls back to literal", () => {
   // If no extra or built-in namespace matches, the IRI is emitted as a raw
   // string literal. Confirms existing behavior survives extra-namespace
   // handling.
@@ -544,7 +546,7 @@ Deno.test("Scripts / Schema To Script / IRI not under any namespace falls back t
   testWithExtras([schema], extras, script);
 });
 
-Deno.test("Scripts / Schema To Script / Property with enumValues emits @enum", () => {
+test("Scripts / Schema To Script / Property with enumValues emits @enum", () => {
   const schema: SchemaSpec = {
     name: "TaskSchema",
     type: [],
@@ -567,10 +569,10 @@ Deno.test("Scripts / Schema To Script / Property with enumValues emits @enum", (
     } as const;
   `;
 
-  test([schema], script);
+  check([schema], script);
 });
 
-Deno.test("Scripts / Schema To Script / Enum with optional flag", () => {
+test("Scripts / Schema To Script / Enum with optional flag", () => {
   const schema: SchemaSpec = {
     name: "TaskSchema",
     type: [],
@@ -595,10 +597,10 @@ Deno.test("Scripts / Schema To Script / Enum with optional flag", () => {
     } as const;
   `;
 
-  test([schema], script);
+  check([schema], script);
 });
 
-Deno.test("Scripts / Schema To Script / Empty enumValues emits no @enum", () => {
+test("Scripts / Schema To Script / Empty enumValues emits no @enum", () => {
   const schema: SchemaSpec = {
     name: "TaskSchema",
     type: [],
@@ -618,5 +620,5 @@ Deno.test("Scripts / Schema To Script / Empty enumValues emits no @enum", () => 
     } as const;
   `;
 
-  test([schema], script);
+  check([schema], script);
 });

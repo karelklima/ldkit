@@ -1,8 +1,10 @@
+import { test } from "vite-plus/test";
+
 import { assertEquals } from "../test_deps.ts";
 import { shaclToSchema } from "../../scripts/shacl_to_schema.ts";
 import { schemaToPackage } from "../../scripts/schema_to_package.ts";
 
-Deno.test("Scripts / SHACL to Package / Two namespaces split into two files", () => {
+test("Scripts / SHACL to Package / Two namespaces split into two files", () => {
   const input = `
 @prefix ex: <http://example.org/widget#> .
 @prefix gad: <http://example.org/gadget#> .
@@ -67,7 +69,7 @@ gad:GadgetShape a sh:NodeShape ;
   );
 });
 
-Deno.test("Scripts / SHACL to Package / Schemas without source prefix land in fallback file", () => {
+test("Scripts / SHACL to Package / Schemas without source prefix land in fallback file", () => {
   const input = `
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
