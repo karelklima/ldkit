@@ -5,9 +5,9 @@ export const logQuery = NOLOG ? () => {} : console.log;
 
 import { DataFactory, N3, type RDF } from "ldkit/rdf";
 import { ldkit, schema, xsd } from "ldkit/namespaces";
-import { Options, type QueryContext } from "ldkit";
+import { type Options, type QueryContext } from "ldkit";
 
-import { Graph } from "../library/rdf.ts";
+import type { Graph } from "../library/rdf.ts";
 
 export type Equals<A, B> = A extends B ? (B extends A ? true : false) : false;
 

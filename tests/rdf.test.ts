@@ -2,7 +2,7 @@ import { assert, assertEquals } from "./test_deps.ts";
 
 import { DataFactory, type RDF } from "ldkit/rdf";
 
-import { BindingsFactory, QuadFactory, RDFJSON } from "../library/rdf.ts";
+import { BindingsFactory, QuadFactory, type RDFJSON } from "../library/rdf.ts";
 
 Deno.test("RDF / Quad Factory", () => {
   const df = new DataFactory();

@@ -1,4 +1,4 @@
-import { ContextParser } from "npm:jsonld-context-parser@^3";
+import { ContextParser } from "jsonld-context-parser";
 
 import { type PropertySpec, type SchemaSpec } from "./schema_to_script.ts";
 

@@ -1,4 +1,4 @@
-import { IRI } from "../rdf.ts";
+import type { IRI } from "../rdf.ts";
 import type { SupportedDataTypes } from "./data_types.ts";
 import type { Property, Schema } from "./schema.ts";
 import type { SearchFilters } from "./search.ts";

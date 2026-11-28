@@ -1,1 +1,1 @@
-export { readableFromWeb } from "npm:readable-from-web@^1";
+export { readableFromWeb } from "readable-from-web";

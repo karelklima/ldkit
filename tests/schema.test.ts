@@ -17,11 +17,11 @@ import { rdf, xsd } from "ldkit/namespaces";
 import { type SparqlValue } from "ldkit/sparql";
 
 import {
-  ExpandedProperty,
+  type ExpandedProperty,
   type ExpandedSchema,
   expandSchema,
 } from "../library/schema/mod.ts";
-import { IRI } from "../library/rdf.ts";
+import type { IRI } from "../library/rdf.ts";
 
 const ex = createNamespace(
   {

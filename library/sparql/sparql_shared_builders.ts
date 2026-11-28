@@ -1,4 +1,4 @@
-import { DataFactory, RDF } from "../rdf.ts";
+import { DataFactory, type RDF } from "../rdf.ts";
 import { sparql, type SparqlValue } from "./sparql_tag.ts";
 
 type Wrap = (keyword: string, value: string) => string;

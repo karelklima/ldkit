@@ -1,10 +1,10 @@
-import { AsyncIterator } from "npm:asynciterator@^3";
+import { AsyncIterator } from "asynciterator";
 
 export {
   ArrayIterator,
   type AsyncIterator,
   MappingIterator,
-} from "npm:asynciterator@^3";
+} from "asynciterator";
 
 type TreeNode<T> = {
   [property: string]: T[] | TreeNode<T>;

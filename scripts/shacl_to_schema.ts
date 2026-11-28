@@ -1,4 +1,4 @@
-import { Parser, Store, type Term } from "npm:n3@^1";
+import { Parser, Store, type Term } from "n3";
 
 import {
   type ExtraNamespace,

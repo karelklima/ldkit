@@ -2,7 +2,7 @@ import { argv } from "node:process";
 import { styleText } from "node:util";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { Argument, Command } from "npm:commander@^13.1.0";
+import { Argument, Command } from "commander";
 
 import { contextToSchema } from "./scripts/context_to_schema.ts";
 import { shexcToSchema, shexjToSchema } from "./scripts/shex_to_schema.ts";

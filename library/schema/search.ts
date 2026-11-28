@@ -1,4 +1,4 @@
-import { SparqlValue } from "../sparql/mod.ts";
+import type { SparqlValue } from "../sparql/mod.ts";
 
 export type SearchFilters<T> = T | {
   $equals?: T;

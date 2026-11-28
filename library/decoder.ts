@@ -1,5 +1,5 @@
 import type { Options } from "./options.ts";
-import { Graph, IRI, Node, type RDF } from "./rdf.ts";
+import { type Graph, type IRI, type Node, type RDF } from "./rdf.ts";
 import type { ExpandedProperty, ExpandedSchema } from "./schema/mod.ts";
 import { ldkit } from "../namespaces/ldkit.ts";
 import { rdf } from "../namespaces/rdf.ts";

@@ -19,6 +19,9 @@ await build({
     },
   ],
   outDir: "./npm",
+  // Maps the bare npm specifiers used in the sources to `npm:` specifiers,
+  // so that dnt treats them as npm dependencies.
+  importMap: "./scripts/dnt_import_map.json",
   compilerOptions: {
     lib: ["ESNext", "DOM"],
     //target: "ES5",
@@ -41,6 +44,10 @@ await build({
     author: "Karel Klima <karelklima@gmail.com> (https://karelklima.com)",
     keywords: ["linked data", "rdf", "sparql", "deno"],
     license: "MIT",
+    dependencies: {
+      // Types of n3, which `ldkit/rdf` re-exports
+      "@types/n3": "^1",
+    },
     repository: {
       type: "git",
       url: "git+https://github.com/karelklima/ldkit.git",

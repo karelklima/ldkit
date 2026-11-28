@@ -1,5 +1,5 @@
-import { DataFactory, fromRdf, RDF, toRdf } from "./rdf.ts";
-import { SupportedDataTypes } from "./schema/mod.ts";
+import { DataFactory, fromRdf, type RDF, toRdf } from "./rdf.ts";
+import type { SupportedDataTypes } from "./schema/mod.ts";
 
 const df = new DataFactory();
 

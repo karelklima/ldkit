@@ -1,5 +1,5 @@
 import { assertEquals } from "../test_deps.ts";
-import { SchemaSpec } from "../../scripts/schema_to_script.ts";
+import type { SchemaSpec } from "../../scripts/schema_to_script.ts";
 import { shexcToSchema } from "../../scripts/shex_to_schema.ts";
 import { createNamespace, foaf, ldkit, schema, xsd } from "ldkit/namespaces";
 

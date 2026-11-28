@@ -1,9 +1,9 @@
 import type {
   IQueryContextCommon,
   QuerySourceUnidentified,
-} from "npm:@comunica/types@^5";
+} from "@comunica/types";
 
-import { RDF } from "../rdf.ts";
+import type { RDF } from "../rdf.ts";
 
 /**
  * A set of context entries that can be passed to a query engine,
