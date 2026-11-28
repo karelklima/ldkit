@@ -21,5 +21,6 @@ export default defineConfig({
   fmt: {
     // Vendored from deno.land/x/gfm; kept byte-for-byte.
     ignorePatterns: ["styles/gfm.css"],
+    printWidth: 80,
   },
 });

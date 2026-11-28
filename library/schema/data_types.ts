@@ -45,7 +45,6 @@ type DefaultDataTypes = {
 };
 
 /** Custom data types definition. Keys are type IRIs, values are JavaScript native types */
-// deno-lint-ignore no-empty-interface
 export interface CustomDataTypes {}
 
 /**
