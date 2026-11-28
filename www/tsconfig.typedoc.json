@@ -1,16 +1,13 @@
 {
-  // Used by TypeDoc to read the LDkit sources in ../library, which are outside
-  // www/. The `paths` map their npm imports to the packages installed
-  // in www/node_modules so that external types resolve.
+  // Used by TypeDoc to read the LDkit sources, with the library config. The
+  // sources are outside www/, so `paths` maps their npm imports to the packages
+  // installed in www/node_modules so that external types resolve.
+  "extends": "../tsconfig.json",
   "compilerOptions": {
-    "target": "ESNext",
+    // Bundler resolution, because Node resolution does not resolve `paths`
+    // that point to package directories.
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "strict": true,
-    "noEmit": true,
-    "skipLibCheck": true,
-    "allowImportingTsExtensions": true,
     "types": [],
     "paths": {
       "@rdfjs/types": ["./node_modules/@rdfjs/types"],

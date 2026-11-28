@@ -1,16 +1,13 @@
 {
+  // Extends the library config. The website is bundled by Vite, so it uses
+  // bundler module resolution, and it is rendered on Node, so no DOM types.
+  "extends": "../tsconfig.json",
   "compilerOptions": {
-    "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "lib": ["ESNext"],
-    "types": ["node"],
     "jsx": "react-jsx",
-    "jsxImportSource": "preact",
-    "strict": true,
-    "noEmit": true,
-    "skipLibCheck": true,
-    "allowImportingTsExtensions": true
+    "jsxImportSource": "preact"
   },
   "include": ["*.ts", "*.tsx", "components", "lib", "pages"]
 }
