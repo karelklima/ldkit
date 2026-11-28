@@ -1,5 +1,4 @@
-import { test } from "vite-plus/test";
-
+import { test } from "../test_deps.ts";
 import { initStore, ttl, x } from "../test_utils.ts";
 
 import { createLens } from "ldkit";

@@ -1,6 +1,4 @@
-import { test } from "vite-plus/test";
-
-import { assert } from "../test_deps.ts";
+import { assert, test } from "../test_deps.ts";
 import { logQuery } from "../test_utils.ts";
 
 import { createLens, createNamespace } from "ldkit";

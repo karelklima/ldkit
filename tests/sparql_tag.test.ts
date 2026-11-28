@@ -1,6 +1,4 @@
-import { test } from "vite-plus/test";
-
-import { assertEquals } from "./test_deps.ts";
+import { assertEquals, test } from "./test_deps.ts";
 
 import { DataFactory } from "ldkit/rdf";
 import { sparql } from "ldkit/sparql";

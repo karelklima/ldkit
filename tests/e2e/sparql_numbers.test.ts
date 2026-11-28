@@ -1,6 +1,4 @@
-import { test } from "vite-plus/test";
-
-import { assertEquals, Comunica } from "../test_deps.ts";
+import { assertEquals, Comunica, test } from "../test_deps.ts";
 
 import { createStore } from "../test_utils.ts";
 

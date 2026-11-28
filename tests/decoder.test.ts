@@ -1,6 +1,4 @@
-import { test } from "vite-plus/test";
-
-import { assertEquals, assertThrows } from "./test_deps.ts";
+import { assertEquals, assertThrows, test } from "./test_deps.ts";
 import { createGraph, x } from "./test_utils.ts";
 
 import type { Options } from "ldkit";

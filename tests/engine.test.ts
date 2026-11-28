@@ -1,6 +1,4 @@
-import { test } from "vite-plus/test";
-
-import { assertEquals, assertRejects } from "./test_deps.ts";
+import { assertEquals, assertRejects, test } from "./test_deps.ts";
 
 import { type QueryContext, QueryEngine } from "ldkit";
 

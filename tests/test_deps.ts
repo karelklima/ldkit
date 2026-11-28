@@ -1,22 +1,23 @@
-// Assertions with the same signatures as the Deno standard library ones that
-// the tests were written with, implemented on top of `node:assert`.
-import nodeAssert from "node:assert/strict";
+// Test API used by the tests: Vitest's `test` and `assert`, and assertions
+// with the same signatures as the Deno standard library ones that the tests
+// were written with, implemented with Vitest.
 import { isDeepStrictEqual } from "node:util";
+import { assert, expect } from "vite-plus/test";
 
-/** Deep equality, checking prototypes and own properties. */
+export { assert, test } from "vite-plus/test";
+
+/** Deep equality with the same semantics as `assertEquals`. */
 export const equal = (actual: unknown, expected: unknown): boolean =>
   isDeepStrictEqual(actual, expected);
 
-export function assert(expr: unknown, msg?: string): asserts expr {
-  nodeAssert.ok(expr, msg);
-}
-
+// `toStrictEqual` rather than Chai's `assert.deepStrictEqual`, which does not
+// check that objects are instances of the same class.
 export function assertEquals<T>(
   actual: T,
   expected: T,
   msg?: string,
 ): void {
-  nodeAssert.deepStrictEqual(actual, expected, msg);
+  expect(actual, msg).toStrictEqual(expected);
 }
 
 export function assertStrictEquals<T>(
@@ -24,10 +25,10 @@ export function assertStrictEquals<T>(
   expected: T,
   msg?: string,
 ): asserts actual is T {
-  nodeAssert.strictEqual(actual, expected, msg);
+  expect(actual, msg).toBe(expected);
 }
 
-type ErrorClass = abstract new (...args: never[]) => Error;
+type ErrorClass = new (...args: never[]) => Error;
 
 // Arguments of the `(fn, msg)` and `(fn, ErrorClass, msgIncludes, msg)`
 // overloads of `assertThrows` and `assertRejects`
@@ -44,54 +45,45 @@ const parseErrorArgs = (args: ErrorArgs) =>
       msg: args[2],
     };
 
-const checkError = (
-  error: unknown,
-  ErrorClass?: ErrorClass,
-  msgIncludes?: string,
-) => {
-  if (ErrorClass) {
-    nodeAssert.ok(
-      error instanceof ErrorClass,
-      `Expected error to be instance of "${ErrorClass.name}"`,
-    );
-  }
-  if (msgIncludes !== undefined) {
-    const message = error instanceof Error ? error.message : String(error);
-    nodeAssert.ok(
-      message.includes(msgIncludes),
-      `Expected error message to include "${msgIncludes}", got "${message}"`,
-    );
-  }
-};
-
 export function assertThrows(
   fn: () => unknown,
   ...args: ErrorArgs
-): unknown {
+): void {
   const { ErrorClass, msgIncludes, msg } = parseErrorArgs(args);
-  try {
-    fn();
-  } catch (error) {
-    checkError(error, ErrorClass, msgIncludes);
-    return error;
-  }
-  nodeAssert.fail(msg ?? "Expected function to throw.");
+  // Chai checks any error class, but its types only allow ErrorConstructor
+  assert.throws(
+    fn,
+    ErrorClass as ErrorConstructor | undefined,
+    msgIncludes,
+    msg,
+  );
 }
 
+// Chai's `assert` has no `rejects`
 export async function assertRejects(
   fn: () => PromiseLike<unknown>,
   ...args: ErrorArgs
 ): Promise<unknown> {
   const { ErrorClass, msgIncludes, msg } = parseErrorArgs(args);
-  try {
-    await fn();
-  } catch (error) {
-    checkError(error, ErrorClass, msgIncludes);
-    return error;
+  let error: unknown;
+  await expect(async () => {
+    try {
+      await fn();
+    } catch (e) {
+      error = e;
+      throw e;
+    }
+  }, msg).rejects.toThrow();
+  if (ErrorClass) {
+    expect(error, msg).toBeInstanceOf(ErrorClass);
   }
-  nodeAssert.fail(msg ?? "Expected promise to reject.");
+  if (msgIncludes !== undefined) {
+    assert.include((error as Error).message, msgIncludes, msg);
+  }
+  return error;
 }
 
+// Type-level assertions
 export { assert as assertTypeSafe, type Equals } from "tsafe";
 
 export { QueryEngine as Comunica } from "@comunica/query-sparql-rdfjs-lite";

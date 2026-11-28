@@ -1,6 +1,4 @@
-import { test } from "vite-plus/test";
-
-import { assertEquals } from "../test_deps.ts";
+import { assertEquals, test } from "../test_deps.ts";
 import { shaclToSchema } from "../../scripts/shacl_to_schema.ts";
 import { schemaToPackage } from "../../scripts/schema_to_package.ts";
 

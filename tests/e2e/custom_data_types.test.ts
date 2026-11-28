@@ -1,6 +1,4 @@
-import { test } from "vite-plus/test";
-
-import { assert, assertTypeSafe, type Equals } from "../test_deps.ts";
+import { assert, assertTypeSafe, type Equals, test } from "../test_deps.ts";
 
 import { initStore, x } from "../test_utils.ts";
 

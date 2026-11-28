@@ -1,6 +1,4 @@
-import { test } from "vite-plus/test";
-
-import { assert, assertEquals } from "./test_deps.ts";
+import { assert, assertEquals, test } from "./test_deps.ts";
 
 import { DataFactory, type RDF } from "ldkit/rdf";
 
