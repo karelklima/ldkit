@@ -14,9 +14,9 @@ import {
 } from "../asynciterator.ts";
 
 type ResolveFormat = {
-  "boolean": boolean;
-  "bindings": RDF.ResultStream<RDF.Bindings>;
-  "quads": RDF.ResultStream<RDF.Quad>;
+  boolean: boolean;
+  bindings: RDF.ResultStream<RDF.Bindings>;
+  quads: RDF.ResultStream<RDF.Quad>;
 };
 
 export type ResolverType = keyof ResolveFormat;
@@ -52,9 +52,8 @@ class BindingsJsonResolver extends QueryResolver<"bindings"> {
       json.results!.bindings,
     );
 
-    return new MappingIterator(
-      bindingsIterator,
-      (i) => bindingsFactory.fromJson(i),
+    return new MappingIterator(bindingsIterator, (i) =>
+      bindingsFactory.fromJson(i),
     );
   }
 }
@@ -71,9 +70,8 @@ class QuadsJsonResolver extends QueryResolver<"quads"> {
 
     const treeIterator = new TreeIterator<RDFJSON.Term>(json);
 
-    return new MappingIterator(
-      treeIterator,
-      (i) => quadFactory.fromJson(i as [string, string, RDFJSON.Term]),
+    return new MappingIterator(treeIterator, (i) =>
+      quadFactory.fromJson(i as [string, string, RDFJSON.Term]),
     );
   }
 }
@@ -119,13 +117,13 @@ type ResolversMap = {
 };
 
 const resolvers: ResolversMap = {
-  "boolean": {
+  boolean: {
     "application/sparql-results+json": new BooleanJsonResolver(),
   },
-  "bindings": {
+  bindings: {
     "application/sparql-results+json": new BindingsJsonResolver(),
   },
-  "quads": {
+  quads: {
     "application/rdf+json": new QuadsJsonResolver(),
     "application/n-triples": new QuadsNTriplesResolver(),
     "application/n-quads": new QuadsNQuadsResolver(),
@@ -146,9 +144,10 @@ export const resolve = <T extends ResolverType>(
     throw new Error(`Content-type header was not found in response`);
   }
   const separatorPosition = contentType.indexOf(";");
-  const mime = separatorPosition > 0
-    ? contentType.substring(0, separatorPosition)
-    : contentType;
+  const mime =
+    separatorPosition > 0
+      ? contentType.substring(0, separatorPosition)
+      : contentType;
 
   const resolver = resolvers[resolverType][mime];
 

@@ -24,15 +24,11 @@ import {
 } from "../library/schema/mod.ts";
 import type { IRI } from "../library/rdf.ts";
 
-const ex = createNamespace(
-  {
-    iri: "http://example.org/",
-    prefix: "ex:",
-    terms: [
-      "bigint",
-    ],
-  } as const,
-);
+const ex = createNamespace({
+  iri: "http://example.org/",
+  prefix: "ex:",
+  terms: ["bigint"],
+} as const);
 
 declare module "ldkit" {
   interface CustomDataTypes {
@@ -40,28 +36,32 @@ declare module "ldkit" {
   }
 }
 
-type ArrayUpdate<T> = {
-  $set?: T[];
-  $add?: T[];
-  $remove?: T[];
-} | T[];
+type ArrayUpdate<T> =
+  | {
+      $set?: T[];
+      $add?: T[];
+      $remove?: T[];
+    }
+  | T[];
 
-type PropertySearch<T> = T | {
-  $equals?: T;
-  $not?: T;
-  $contains?: T;
-  $strStarts?: T;
-  $strEnds?: T;
-  $gt?: T;
-  $gte?: T;
-  $lt?: T;
-  $lte?: T;
-  $regex?: string;
-  $langMatches?: string;
-  $in?: T[];
-  $notIn?: T[];
-  $filter?: SparqlValue;
-};
+type PropertySearch<T> =
+  | T
+  | {
+      $equals?: T;
+      $not?: T;
+      $contains?: T;
+      $strStarts?: T;
+      $strEnds?: T;
+      $gt?: T;
+      $gte?: T;
+      $lt?: T;
+      $lte?: T;
+      $regex?: string;
+      $langMatches?: string;
+      $in?: T[];
+      $notIn?: T[];
+      $filter?: SparqlValue;
+    };
 
 test("Schema / Full schema", () => {
   type ThingType = {
@@ -617,7 +617,7 @@ test("Schema / should expand @type shortcut definition", () => {
 
 test("Schema / should expand @type property definition", () => {
   const schema = {
-    "type": { "@id": "@type" },
+    type: { "@id": "@type" },
   } as const;
   const expandedSchema = expandSchema(schema);
   assertEquals((expandedSchema["type"] as ExpandedProperty)["@id"], rdf.type);

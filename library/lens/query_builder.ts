@@ -53,7 +53,7 @@ export class QueryBuilder {
 
   private entitiesToQuads(entities: Entity[]) {
     const quadArrays = entities.map((entity) =>
-      encode(entity, this.schema, this.options)
+      encode(entity, this.schema, this.options),
     );
     return ([] as RDF.Quad[]).concat(...quadArrays);
   }
@@ -75,7 +75,7 @@ export class QueryBuilder {
     return quads.map((quad) =>
       quad.graph.equals(DefaultGraph.INSTANCE)
         ? this.df.quad(quad.subject, quad.predicate, quad.object, graphNode)
-        : quad
+        : quad,
     );
   }
 
@@ -127,7 +127,8 @@ export class QueryBuilder {
       // against each other: the number of solutions is then the product of the
       // number of values of each property, rather than their sum (issue #175).
       const isUnionBranch = (prop: string) =>
-        wrapOptional && properties[prop]["@optional"] === true &&
+        wrapOptional &&
+        properties[prop]["@optional"] === true &&
         search?.[prop] === undefined;
 
       // The branches go last, so that no other pattern ends up between them.
@@ -221,13 +222,13 @@ export class QueryBuilder {
 
   countQuery(where: SearchSchema, max?: number) {
     const patterns = this.getSelectionPatterns(where);
-    const innerQuery = max === undefined
-      ? patterns
-      : SELECT.DISTINCT`?iri`.WHERE`${patterns}`.LIMIT(max);
-    return SELECT`(COUNT(DISTINCT ?iri) as ?count)`.WHERE`${
-      this.inDefaultGraph(innerQuery)
-    }`
-      .build();
+    const innerQuery =
+      max === undefined
+        ? patterns
+        : SELECT.DISTINCT`?iri`.WHERE`${patterns}`.LIMIT(max);
+    return SELECT`(COUNT(DISTINCT ?iri) as ?count)`.WHERE`${this.inDefaultGraph(
+      innerQuery,
+    )}`.build();
   }
 
   private getSelectionPatterns(where: SearchSchema) {
@@ -252,15 +253,19 @@ export class QueryBuilder {
     `.WHERE`
       ${this.getShape(Flags.ExcludeOptional | Flags.IncludeTypes)}
       ${where}
-    `.LIMIT(limit).OFFSET(offset).build();
+    `
+      .LIMIT(limit)
+      .OFFSET(offset)
+      .build();
 
     const query = CONSTRUCT`
       ${this.getResourceSignature()}
       ${this.getShape(Flags.UnwrapOptional | Flags.IgnoreInverse)}
     `.WHERE`
-      ${
-      this.inDefaultGraph($`{\n${selectSubQuery}\n}`, this.getShape(Flags.None))
-    }
+      ${this.inDefaultGraph(
+        $`{\n${selectSubQuery}\n}`,
+        this.getShape(Flags.None),
+      )}
     `.build();
 
     return query;
@@ -276,18 +281,19 @@ export class QueryBuilder {
       ${this.df.variable!("iri")}
     `.WHERE`
       ${this.getShape(Flags.ExcludeOptional | Flags.IncludeTypes, where)}
-    `.LIMIT(limit).OFFSET(offset).build();
+    `
+      .LIMIT(limit)
+      .OFFSET(offset)
+      .build();
 
     const query = CONSTRUCT`
       ${this.getResourceSignature()}
       ${this.getShape(Flags.UnwrapOptional | Flags.IgnoreInverse)}
     `.WHERE`
-      ${
-      this.inDefaultGraph(
+      ${this.inDefaultGraph(
         $`{\n${selectSubQuery}\n}`,
         this.getShape(Flags.None, where),
-      )
-    }
+      )}
     `.build();
 
     return query;
@@ -298,12 +304,10 @@ export class QueryBuilder {
       ${this.getResourceSignature()}
       ${this.getShape(Flags.UnwrapOptional | Flags.IgnoreInverse)}
     `.WHERE`
-      ${
-      this.inDefaultGraph(
+      ${this.inDefaultGraph(
         $`VALUES ?iri {\n${iris.map(this.df.namedNode)}\n}`,
         this.getShape(Flags.IncludeTypes, where),
-      )
-    }
+      )}
     `.build();
 
     return query;
@@ -349,7 +353,6 @@ export class QueryBuilder {
     }
 
     return this.deleteBuilder()`${helper.deleteQuads}`
-      .INSERT`${helper.insertQuads}`
-      .WHERE`${helper.whereQuads}`.build();
+      .INSERT`${helper.insertQuads}`.WHERE`${helper.whereQuads}`.build();
   }
 }

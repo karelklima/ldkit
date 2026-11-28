@@ -103,9 +103,9 @@ export class SearchHelper {
     }
 
     this.addFilter(
-      $`LANGMATCHES(LANG(${
-        this.df.variable(this.varName)
-      }), "${value as string}")`,
+      $`LANGMATCHES(LANG(${this.df.variable(
+        this.varName,
+      )}), "${value as string}")`,
     );
   }
 
@@ -145,9 +145,10 @@ export class SearchHelper {
     // drop resources that simply have no value. Positive operators are left
     // bare: an unbound value makes the comparison an error, which correctly
     // excludes the row (a resource without the value cannot match "equals X").
-    const guarded = this.optional && negatable
-      ? $`!BOUND(${this.df.variable(this.varName)}) || (${filter})`
-      : filter;
+    const guarded =
+      this.optional && negatable
+        ? $`!BOUND(${this.df.variable(this.varName)}) || (${filter})`
+        : filter;
     this.sparqlValues.push($`FILTER (${guarded}) .`);
   }
 
@@ -161,8 +162,12 @@ export class SearchHelper {
     }
 
     const prototype = Object.getPrototypeOf(value);
-    return (prototype === null || prototype === Object.prototype ||
-      Object.getPrototypeOf(prototype) === null) &&
-      !(Symbol.toStringTag in value) && !(Symbol.iterator in value);
+    return (
+      (prototype === null ||
+        prototype === Object.prototype ||
+        Object.getPrototypeOf(prototype) === null) &&
+      !(Symbol.toStringTag in value) &&
+      !(Symbol.iterator in value)
+    );
   }
 }

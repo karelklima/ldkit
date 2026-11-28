@@ -19,8 +19,7 @@ test("SPARQL / Sparql builder SELECT #1", () => {
 
 test("SPARQL / Sparql builder SELECT with numbers in exponent notation", () => {
   const double = "http://www.w3.org/2001/XMLSchema#double";
-  const expected =
-    `SELECT ?s\nWHERE {\n?s ?p ?o .\nFILTER(?o > "1e-7"^^<${double}>)\n}\n`;
+  const expected = `SELECT ?s\nWHERE {\n?s ?p ?o .\nFILTER(?o > "1e-7"^^<${double}>)\n}\n`;
   const query = SELECT`${s}`.WHERE`${spo}\nFILTER(?o > ${1e-7})`.build();
 
   assertEquals(query, expected);
@@ -86,7 +85,9 @@ test("SPARQL / Sparql builder SELECT #9", () => {
 test("SPARQL / Sparql builder SELECT #10", () => {
   const expected =
     "SELECT ?s\nWHERE {\n?s ?p ?o .\n}\nORDER BY ?s\nLIMIT 10\nOFFSET 5\n";
-  const query = SELECT`${s}`.WHERE`${spo}`.ORDER_BY`${s}`.LIMIT(10).OFFSET(5)
+  const query = SELECT`${s}`.WHERE`${spo}`.ORDER_BY`${s}`
+    .LIMIT(10)
+    .OFFSET(5)
     .build();
 
   assertEquals(query, expected);
@@ -94,16 +95,14 @@ test("SPARQL / Sparql builder SELECT #10", () => {
 
 test("SPARQL / Sparql builder SELECT #11", () => {
   const expected = "SELECT ?s\nWHERE {\n?s ?p ?o .\n}\nLIMIT 10\nOFFSET 5\n";
-  const query = SELECT`${s}`.WHERE`${spo}`.LIMIT(10).OFFSET(5)
-    .build();
+  const query = SELECT`${s}`.WHERE`${spo}`.LIMIT(10).OFFSET(5).build();
 
   assertEquals(query, expected);
 });
 
 test("SPARQL / Sparql builder SELECT #12", () => {
   const expected = "SELECT ?s\nWHERE {\n?s ?p ?o .\n}\nGROUP BY ?s\n";
-  const query = SELECT`${s}`.WHERE`${spo}`.GROUP_BY`${s}`
-    .build();
+  const query = SELECT`${s}`.WHERE`${spo}`.GROUP_BY`${s}`.build();
 
   assertEquals(query, expected);
 });
@@ -111,8 +110,8 @@ test("SPARQL / Sparql builder SELECT #12", () => {
 test("SPARQL / Sparql builder SELECT #13", () => {
   const expected =
     "SELECT ?s\nWHERE {\n?s ?p ?o .\n}\nGROUP BY ?s\nHAVING (true)\n";
-  const query = SELECT`${s}`.WHERE`${spo}`.GROUP_BY`${s}`.HAVING`${true}`
-    .build();
+  const query = SELECT`${s}`.WHERE`${spo}`.GROUP_BY`${s}`
+    .HAVING`${true}`.build();
 
   assertEquals(query, expected);
 });
@@ -159,7 +158,8 @@ test("SPARQL / Sparql builder CONSTRUCT #3", () => {
 test("SPARQL / Sparql builder CONSTRUCT #4", () => {
   const expected =
     "CONSTRUCT {\n?s ?p ?o .\n}\nWHERE {\n?s ?p ?o .\n}\nORDER BY ?s\nLIMIT 10\n";
-  const query = CONSTRUCT`${spo}`.WHERE`${spo}`.ORDER_BY`${s}`.LIMIT(10)
+  const query = CONSTRUCT`${spo}`.WHERE`${spo}`.ORDER_BY`${s}`
+    .LIMIT(10)
     .build();
 
   assertEquals(query, expected);
@@ -168,7 +168,8 @@ test("SPARQL / Sparql builder CONSTRUCT #4", () => {
 test("SPARQL / Sparql builder CONSTRUCT #5", () => {
   const expected =
     "CONSTRUCT {\n?s ?p ?o .\n}\nWHERE {\n?s ?p ?o .\n}\nORDER BY ?s\nLIMIT 10\nOFFSET 5\n";
-  const query = CONSTRUCT`${spo}`.WHERE`${spo}`.ORDER_BY`${s}`.LIMIT(10)
+  const query = CONSTRUCT`${spo}`.WHERE`${spo}`.ORDER_BY`${s}`
+    .LIMIT(10)
     .OFFSET(5)
     .build();
 
@@ -178,8 +179,7 @@ test("SPARQL / Sparql builder CONSTRUCT #5", () => {
 test("SPARQL / Sparql builder CONSTRUCT #6", () => {
   const expected =
     "CONSTRUCT {\n?s ?p ?o .\n}\nWHERE {\n?s ?p ?o .\n}\nLIMIT 10\nOFFSET 5\n";
-  const query = CONSTRUCT`${spo}`.WHERE`${spo}`.LIMIT(10).OFFSET(5)
-    .build();
+  const query = CONSTRUCT`${spo}`.WHERE`${spo}`.LIMIT(10).OFFSET(5).build();
 
   assertEquals(query, expected);
 });
@@ -187,8 +187,7 @@ test("SPARQL / Sparql builder CONSTRUCT #6", () => {
 test("SPARQL / Sparql builder CONSTRUCT #7", () => {
   const expected =
     "CONSTRUCT {\n?s ?p ?o .\n}\nWHERE {\n?s ?p ?o .\n}\nGROUP BY ?s\n";
-  const query = CONSTRUCT`${spo}`.WHERE`${spo}`.GROUP_BY`${s}`
-    .build();
+  const query = CONSTRUCT`${spo}`.WHERE`${spo}`.GROUP_BY`${s}`.build();
 
   assertEquals(query, expected);
 });
@@ -196,8 +195,8 @@ test("SPARQL / Sparql builder CONSTRUCT #7", () => {
 test("SPARQL / Sparql builder CONSTRUCT #8", () => {
   const expected =
     "CONSTRUCT {\n?s ?p ?o .\n}\nWHERE {\n?s ?p ?o .\n}\nGROUP BY ?s\nHAVING (true)\n";
-  const query = CONSTRUCT`${spo}`.WHERE`${spo}`.GROUP_BY`${s}`.HAVING`${true}`
-    .build();
+  const query = CONSTRUCT`${spo}`.WHERE`${spo}`.GROUP_BY`${s}`
+    .HAVING`${true}`.build();
 
   assertEquals(query, expected);
 });
@@ -297,8 +296,7 @@ test("SPARQL / Sparql builder DESCRIBE #4", () => {
 test("SPARQL / Sparql builder DESCRIBE #5", () => {
   const expected =
     "DESCRIBE <g>\nFROM <g>\nFROM NAMED <g>\nWHERE {\n?s ?p ?o .\n}\n";
-  const query = DESCRIBE`${g}`.FROM(g).FROM_NAMED(g).WHERE`${spo}`
-    .build();
+  const query = DESCRIBE`${g}`.FROM(g).FROM_NAMED(g).WHERE`${spo}`.build();
 
   assertEquals(query, expected);
 });

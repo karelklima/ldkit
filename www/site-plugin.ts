@@ -22,7 +22,11 @@ import {
 import { type Plugin, runnerImport } from "vite-plus";
 
 import { findBrokenLinks, resolvesTo } from "./lib/links.ts";
-import { type ApiSymbol, formatRedirects, legacyApiRedirects } from "./lib/redirects.ts";
+import {
+  type ApiSymbol,
+  formatRedirects,
+  legacyApiRedirects,
+} from "./lib/redirects.ts";
 
 type RoutesModule = typeof import("./routes.tsx");
 type ApiChrome = ReturnType<RoutesModule["renderApiChrome"]>;
@@ -68,15 +72,20 @@ export function ldkitSite(): Plugin {
         }
       }
       if (!siteFile || !apiFile) {
-        this.error(`Stylesheets ${STYLESHEET} and ${API_STYLESHEET} were not built`);
+        this.error(
+          `Stylesheets ${STYLESHEET} and ${API_STYLESHEET} were not built`,
+        );
       }
 
-      const { module } = await runnerImport<RoutesModule>(resolve(root, "routes.tsx"), {
-        root,
-        configFile: false,
-        logLevel: "warn",
-        oxc: JSX_OPTIONS,
-      });
+      const { module } = await runnerImport<RoutesModule>(
+        resolve(root, "routes.tsx"),
+        {
+          root,
+          configFile: false,
+          logLevel: "warn",
+          oxc: JSX_OPTIONS,
+        },
+      );
       for (const route of [...module.routes, module.notFound]) {
         this.emitFile({
           type: "asset",
@@ -101,8 +110,12 @@ export function ldkitSite(): Plugin {
 
       const broken = await findBrokenLinks(outDir);
       if (broken.length > 0) {
-        const list = broken.map((b) => `  ${b.page} -> ${b.href} (${b.reason})`).join("\n");
-        throw new Error(`Found ${broken.length} broken internal links:\n${list}`);
+        const list = broken
+          .map((b) => `  ${b.page} -> ${b.href} (${b.reason})`)
+          .join("\n");
+        throw new Error(
+          `Found ${broken.length} broken internal links:\n${list}`,
+        );
       }
     },
   };
@@ -113,12 +126,16 @@ async function generateApi(
   out: string,
   chrome: ApiChrome,
 ): Promise<ProjectReflection> {
-  const app = await Application.bootstrapWithPlugins({ options: resolve(root, "typedoc.json") }, [
-    new TypeDocReader(),
-    new TSConfigReader(),
-  ]);
-  app.renderer.hooks.on("body.begin", () => JSX.createElement(JSX.Raw, { html: chrome.header }));
-  app.renderer.hooks.on("footer.begin", () => JSX.createElement(JSX.Raw, { html: chrome.footer }));
+  const app = await Application.bootstrapWithPlugins(
+    { options: resolve(root, "typedoc.json") },
+    [new TypeDocReader(), new TSConfigReader()],
+  );
+  app.renderer.hooks.on("body.begin", () =>
+    JSX.createElement(JSX.Raw, { html: chrome.header }),
+  );
+  app.renderer.hooks.on("footer.begin", () =>
+    JSX.createElement(JSX.Raw, { html: chrome.footer }),
+  );
   const project = await app.convert();
   if (!project) {
     throw new Error("TypeDoc failed to convert the LDkit sources");
@@ -139,12 +156,17 @@ async function generateApi(
 }
 
 /** Exported symbols that have a page, with the members anchored on it. */
-async function apiSymbols(project: ProjectReflection, apiDir: string): Promise<ApiSymbol[]> {
+async function apiSymbols(
+  project: ProjectReflection,
+  apiDir: string,
+): Promise<ApiSymbol[]> {
   const symbols: ApiSymbol[] = [];
   for (const module of project.children ?? []) {
     for (const symbol of module.children ?? []) {
       // A re-export is documented on the page of the symbol it refers to.
-      const target = symbol.isReference() ? symbol.getTargetReflectionDeep() : symbol;
+      const target = symbol.isReference()
+        ? symbol.getTargetReflectionDeep()
+        : symbol;
       if (!target.isDeclaration() || !target.parent) continue;
       const page = `/${target.parent.name}/${target.name}/`;
       if (!resolvesTo(apiDir, page)) continue;
@@ -153,7 +175,12 @@ async function apiSymbols(project: ProjectReflection, apiDir: string): Promise<A
         .map((member: DeclarationReflection) => member.name)
         .filter((name) => name !== "constructor")
         .filter((name) => html.includes(`id="${name.toLowerCase()}"`));
-      symbols.push({ module: module.name, name: symbol.name, page: `/api${page}`, members });
+      symbols.push({
+        module: module.name,
+        name: symbol.name,
+        page: `/api${page}`,
+        members,
+      });
     }
   }
   return symbols;

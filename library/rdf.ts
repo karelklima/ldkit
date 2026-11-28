@@ -198,14 +198,14 @@ export class BindingsFactory implements RDFJSON.BindingsFactory {
   }
 
   fromJson(jsonBindings: RDFJSON.Bindings) {
-    const bindingsEntries = Object.entries(jsonBindings).map((
-      [varName, jsonTerm],
-    ) => {
-      return [
-        this.dataFactory.variable!(varName),
-        this.termFactory.fromJson(jsonTerm),
-      ] as [RDF.Variable, RDF.Term];
-    });
+    const bindingsEntries = Object.entries(jsonBindings).map(
+      ([varName, jsonTerm]) => {
+        return [
+          this.dataFactory.variable!(varName),
+          this.termFactory.fromJson(jsonTerm),
+        ] as [RDF.Variable, RDF.Term];
+      },
+    );
     return new ReadOnlyBindings(new Map(bindingsEntries), this.dataFactory);
   }
 }

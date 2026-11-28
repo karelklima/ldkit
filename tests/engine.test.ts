@@ -20,19 +20,13 @@ test("Engine / Boolean query with FALSE outcome", async () => {
 
 test("Engine / Invalid boolean query", async () => {
   await assertRejects(() => {
-    return engine.queryBoolean(
-      "CONSTRUCT WHERE { ?s ?p ?o } LIMIT 1",
-      context,
-    );
+    return engine.queryBoolean("CONSTRUCT WHERE { ?s ?p ?o } LIMIT 1", context);
   }, "Non-boolean query should fail");
 });
 
 test("Engine / Bindings query", async () => {
   const q = `SELECT ?x ?y WHERE { BIND("x" as ?x) BIND("y" as ?y) }`;
-  const stream = await engine.queryBindings(
-    q,
-    context,
-  );
+  const stream = await engine.queryBindings(q, context);
   const bindings = stream.read();
   assertEquals(bindings?.get("x")?.value, "x");
   assertEquals(bindings?.get("y")?.value, "y");
@@ -42,20 +36,13 @@ test("Engine / Bindings query", async () => {
 
 test("Engine / Invalid bindings query", async () => {
   await assertRejects(() => {
-    return engine.queryBindings(
-      "ASK { ?s ?p ?o }",
-      context,
-    );
+    return engine.queryBindings("ASK { ?s ?p ?o }", context);
   }, "Non-bindings query should fail");
 });
 
 test("Engine / Quads query", async () => {
-  const q =
-    `CONSTRUCT { <https://x/x> <https://x/y> <https://x/z>  } WHERE { ?s ?p ?o } LIMIT 1`;
-  const stream = await engine.queryQuads(
-    q,
-    context,
-  );
+  const q = `CONSTRUCT { <https://x/x> <https://x/y> <https://x/z>  } WHERE { ?s ?p ?o } LIMIT 1`;
+  const stream = await engine.queryQuads(q, context);
   const quad = stream.read();
   assertEquals(quad?.subject.value, "https://x/x");
   assertEquals(quad?.predicate.value, "https://x/y");

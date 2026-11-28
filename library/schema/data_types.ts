@@ -52,9 +52,8 @@ export interface CustomDataTypes {}
  * combines default data types with custom data types.
  * The keys are the IRIs of the data types, and the values are the corresponding JavaScript types.
  */
-export type SupportedDataTypes =
-  & Omit<DefaultDataTypes, keyof CustomDataTypes>
-  & CustomDataTypes;
+export type SupportedDataTypes = Omit<DefaultDataTypes, keyof CustomDataTypes> &
+  CustomDataTypes;
 
 /** List of supported native JavaScript types */
 export type SupportedNativeTypes = SupportedDataTypes[keyof SupportedDataTypes];

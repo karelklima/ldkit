@@ -51,10 +51,8 @@ test("RDF / Bindings Factory", () => {
 
   equalBindings(
     {
-      "var": { type: "literal", value: "v" },
+      var: { type: "literal", value: "v" },
     },
-    [
-      ["var", df.literal("v")],
-    ],
+    [["var", df.literal("v")]],
   );
 });

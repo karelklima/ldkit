@@ -45,11 +45,17 @@ test("Lens / Graph scoping / find() only sees the configured graph", async () =>
 
   const inA = createLens(Item, { ...options, defaultGraph: graphA });
   const resultsA = await inA.find();
-  assertEquals(resultsA.map((r) => r.label), ["in graph A"]);
+  assertEquals(
+    resultsA.map((r) => r.label),
+    ["in graph A"],
+  );
 
   const inB = createLens(Item, { ...options, defaultGraph: graphB });
   const resultsB = await inB.find();
-  assertEquals(resultsB.map((r) => r.label), ["in graph B"]);
+  assertEquals(
+    resultsB.map((r) => r.label),
+    ["in graph B"],
+  );
 });
 
 test("Lens / Graph scoping / find() without a graph option sees neither named graph", async () => {
@@ -70,7 +76,10 @@ test("Lens / Graph scoping / find(where) is scoped to the configured graph", asy
 
   const inB = createLens(Item, { ...options, defaultGraph: graphB });
   const resultsB = await inB.find({ where: { label: "in graph B" } });
-  assertEquals(resultsB.map((r) => r.label), ["in graph B"]);
+  assertEquals(
+    resultsB.map((r) => r.label),
+    ["in graph B"],
+  );
 });
 
 test("Lens / Graph scoping / findByIri is scoped to the configured graph", async () => {

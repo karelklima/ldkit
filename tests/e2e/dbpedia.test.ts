@@ -4,13 +4,11 @@ import { logQuery } from "../test_utils.ts";
 import { createLens, createNamespace } from "ldkit";
 import { rdfs, xsd } from "ldkit/namespaces";
 
-const dbo = createNamespace(
-  {
-    iri: "http://dbpedia.org/ontology/",
-    prefix: "dbo:",
-    terms: ["Person", "abstract", "thumbnail", "birthDate", "birthName"],
-  } as const,
-);
+const dbo = createNamespace({
+  iri: "http://dbpedia.org/ontology/",
+  prefix: "dbo:",
+  terms: ["Person", "abstract", "thumbnail", "birthDate", "birthName"],
+} as const);
 
 const ActorSchema = {
   "@type": dbo.Person,
@@ -46,22 +44,16 @@ test.skip("E2E / DBpedia / Query single remote entity", async () => {
   assert(actor.name === BradName);
 });
 
-test.skip(
-  "E2E / DBpedia / Query multiple specific remote entities",
-  async () => {
-    const actors = await Actors.findByIris(favouriteActors);
-    assert(actors);
-    assert(actors.length === favouriteActors.length);
-  },
-);
+test.skip("E2E / DBpedia / Query multiple specific remote entities", async () => {
+  const actors = await Actors.findByIris(favouriteActors);
+  assert(actors);
+  assert(actors.length === favouriteActors.length);
+});
 
-test.skip(
-  "E2E / DBpedia / Query multiple random remote entities",
-  async () => {
-    const actors = await Actors.find({ take: 7 });
-    assert(actors.length == 7);
-  },
-);
+test.skip("E2E / DBpedia / Query multiple random remote entities", async () => {
+  const actors = await Actors.find({ take: 7 });
+  assert(actors.length == 7);
+});
 
 test.skip("E2E / DBpedia / Query count", async () => {
   const count = await Actors.count({ max: 100 });

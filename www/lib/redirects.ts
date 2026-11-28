@@ -24,7 +24,10 @@ export interface Redirect {
   to: string;
 }
 
-export function legacyApiRedirects(modules: string[], symbols: ApiSymbol[]): Redirect[] {
+export function legacyApiRedirects(
+  modules: string[],
+  symbols: ApiSymbol[],
+): Redirect[] {
   const redirects: Redirect[] = [];
   for (const module of modules) {
     redirects.push({ from: `/api/${module}.ts`, to: `/api/${module}/` });

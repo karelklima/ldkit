@@ -21,10 +21,9 @@ import type { RDF } from "../rdf.ts";
  * await engine.queryBoolean("ASK { ?s ?p ?o }", context);
  * ```
  */
-export type QueryContext =
-  & RDF.QueryStringContext
-  & RDF.QuerySourceContext<QuerySourceUnidentified>
-  & IQueryContextCommon;
+export type QueryContext = RDF.QueryStringContext &
+  RDF.QuerySourceContext<QuerySourceUnidentified> &
+  IQueryContextCommon;
 
 /**
  * Interface of a query engine compatible with LDkit

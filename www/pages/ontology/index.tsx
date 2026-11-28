@@ -13,8 +13,8 @@ export default function Ontology() {
       <div class="max-w-xl m-auto markdown-body">
         <h2>Overview</h2>
         <p>
-          LDkit ontology is a collection of terms that are utilized when working with LDkit library
-          for optimal developer experience.
+          LDkit ontology is a collection of terms that are utilized when working
+          with LDkit library for optimal developer experience.
         </p>
 
         <h2>Namespace</h2>

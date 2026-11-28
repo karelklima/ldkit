@@ -373,9 +373,7 @@ test("Scripts / Schema To Script / Extra namespace bracket access for non-identi
     },
   };
 
-  const extras: ExtraNamespace[] = [
-    { iri: "https://ex.org/", prefix: "ex" },
-  ];
+  const extras: ExtraNamespace[] = [{ iri: "https://ex.org/", prefix: "ex" }];
 
   const script = s`
     import { createNamespace } from "ldkit/namespaces";

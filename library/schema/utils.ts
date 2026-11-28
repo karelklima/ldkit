@@ -27,9 +27,7 @@ export const expandSchema = (schemaPrototype: Schema) => {
     return Array.isArray(stringOrStrings) ? stringOrStrings : [stringOrStrings];
   };
 
-  const expandSchemaProperty = (
-    stringOrProperty: string | Property,
-  ) => {
+  const expandSchemaProperty = (stringOrProperty: string | Property) => {
     if (typeof stringOrProperty === "string") {
       return {
         "@id": expandShortcut(stringOrProperty),

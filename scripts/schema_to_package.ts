@@ -48,11 +48,9 @@ export function schemaToPackage(
   );
 
   const files = new Map<string, string>();
-  for (
-    const [file, fileSchemas] of [...groups.entries()].toSorted(([a], [b]) =>
-      a.localeCompare(b)
-    )
-  ) {
+  for (const [file, fileSchemas] of [...groups.entries()].toSorted(([a], [b]) =>
+    a.localeCompare(b),
+  )) {
     const scopedExtras = filterExtras(extraNamespaces, fileSchemas);
     const contents = schemaToScript(fileSchemas, scopedExtras, {
       schemaLocations,
@@ -76,11 +74,15 @@ function buildNamespacesFile(
   extras: ExtraNamespace[],
   termsByPrefix: Map<string, Set<string>>,
 ): string {
-  const lines: string[] = [`import { createNamespace } from "ldkit/namespaces";`, ""];
+  const lines: string[] = [
+    `import { createNamespace } from "ldkit/namespaces";`,
+    "",
+  ];
   const sorted = [...extras].sort((a, b) => a.prefix.localeCompare(b.prefix));
   for (const ns of sorted) {
-    const terms = [...(termsByPrefix.get(ns.prefix) ?? new Set<string>())]
-      .toSorted();
+    const terms = [
+      ...(termsByPrefix.get(ns.prefix) ?? new Set<string>()),
+    ].toSorted();
     lines.push(`export const ${ns.prefix} = createNamespace(`);
     lines.push(`  {`);
     lines.push(`    iri: ${JSON.stringify(ns.iri)},`);
@@ -104,7 +106,7 @@ function filterExtras(
   if (extras.length === 0) return [];
   const usedIris = collectUsedIris(schemas);
   return extras.filter((ns) =>
-    [...usedIris].some((iri) => iri.startsWith(ns.iri))
+    [...usedIris].some((iri) => iri.startsWith(ns.iri)),
   );
 }
 

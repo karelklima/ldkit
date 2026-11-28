@@ -12,11 +12,7 @@ export const equal = (actual: unknown, expected: unknown): boolean =>
 
 // `toStrictEqual` rather than Chai's `assert.deepStrictEqual`, which does not
 // check that objects are instances of the same class.
-export function assertEquals<T>(
-  actual: T,
-  expected: T,
-  msg?: string,
-): void {
+export function assertEquals<T>(actual: T, expected: T, msg?: string): void {
   expect(actual, msg).toStrictEqual(expected);
 }
 
@@ -40,15 +36,12 @@ const parseErrorArgs = (args: ErrorArgs) =>
   typeof args[0] === "string" || args[0] === undefined
     ? { msg: args[0] as string | undefined }
     : {
-      ErrorClass: args[0],
-      msgIncludes: args[1] as string | undefined,
-      msg: args[2],
-    };
+        ErrorClass: args[0],
+        msgIncludes: args[1] as string | undefined,
+        msg: args[2],
+      };
 
-export function assertThrows(
-  fn: () => unknown,
-  ...args: ErrorArgs
-): void {
+export function assertThrows(fn: () => unknown, ...args: ErrorArgs): void {
   const { ErrorClass, msgIncludes, msg } = parseErrorArgs(args);
   // Chai checks any error class, but its types only allow ErrorConstructor
   assert.throws(

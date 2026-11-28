@@ -320,14 +320,15 @@ test("E2E / Optional / Should not multiply the values of optional properties", a
   let query = "";
   await createLens(NestedSchema, {
     ...options,
-    logQuery: (loggedQuery) => query = loggedQuery,
+    logQuery: (loggedQuery) => (query = loggedQuery),
   }).findByIri(x.Full);
 
   const quadStream = await new Comunica().queryQuads(query, context);
   const quads = await quadStream.toArray();
   const distinctQuads = new Set(
-    quads.map((quad) =>
-      `${quad.subject.value} ${quad.predicate.value} ${quad.object.value}`
+    quads.map(
+      (quad) =>
+        `${quad.subject.value} ${quad.predicate.value} ${quad.object.value}`,
     ),
   );
 

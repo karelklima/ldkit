@@ -34,7 +34,8 @@ function Sidebar() {
   );
 }
 
-const linkBase = "block px-8 py-2 rounded hover:bg-gray-200 dark:hover:bg-gray-800";
+const linkBase =
+  "block px-8 py-2 rounded hover:bg-gray-200 dark:hover:bg-gray-800";
 const link = linkBase;
 const linkActive = `${linkBase} bg-gray-300 dark:bg-gray-800`;
 
@@ -100,7 +101,9 @@ function ForwardBackButtons(props: { slug: string }) {
           <span class={upper}>← Previous</span>
           <span class={lower}>
             <span class={category}>
-              {previous.category ? `${TABLE_OF_CONTENTS[previous.category].title}: ` : ""}
+              {previous.category
+                ? `${TABLE_OF_CONTENTS[previous.category].title}: `
+                : ""}
             </span>
             {previous.title}
           </span>
@@ -111,7 +114,9 @@ function ForwardBackButtons(props: { slug: string }) {
           <span class={upper}>Next →</span>
           <span class={lower}>
             <span class={category}>
-              {next.category ? `${TABLE_OF_CONTENTS[next.category].title}: ` : ""}
+              {next.category
+                ? `${TABLE_OF_CONTENTS[next.category].title}: `
+                : ""}
             </span>
             {next.title}
           </span>

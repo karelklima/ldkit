@@ -22,7 +22,7 @@ const defaultStoreContent = range(0, 99).map((i) =>
     _.namedNode(x.Item + i),
     _.namedNode(x.index),
     _.literal(i.toString(), xsd.integer),
-  )
+  ),
 );
 
 const assertContainsRange = (items: ItemType[], start: number, end: number) => {

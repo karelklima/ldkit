@@ -74,7 +74,7 @@ class ShexConverter {
     }
 
     const isRef = typeof nodeOrRef === "string";
-    const node = isRef ? this.idMapping.get(nodeOrRef) as Node : nodeOrRef;
+    const node = isRef ? (this.idMapping.get(nodeOrRef) as Node) : nodeOrRef;
 
     if (typeof node !== "object" || node === null) {
       return;
@@ -114,7 +114,8 @@ class ShexConverter {
             schema,
           });
         } else {
-          const schema = context.schema ??
+          const schema =
+            context.schema ??
             this.createSchema((node as unknown as ShapeDecl).id);
           this.visit(node.expression, { ...context, schema });
         }
@@ -172,7 +173,7 @@ class ShexConverter {
         if (node.min === 0 || context.optional || context.shapeOr) {
           property.optional = true;
         }
-        if (node.max && node.max > 1 || node.max === -1) {
+        if ((node.max && node.max > 1) || node.max === -1) {
           property.array = true;
         }
         if (node.inverse) {
@@ -190,11 +191,14 @@ class ShexConverter {
           }
         } else if (context.property) {
           const property = context.property;
-          if (node.nodeKind === "iri") { // IRI
+          if (node.nodeKind === "iri") {
+            // IRI
             property.type = ldkit.IRI;
-          } else if (node.datatype) { // literal
+          } else if (node.datatype) {
+            // literal
             property.type = node.datatype;
-          } else if (node.values?.length) { // enumeration
+          } else if (node.values?.length) {
+            // enumeration
             const first = node.values[0];
             if (typeof first === "string") {
               property.type = ldkit.IRI;

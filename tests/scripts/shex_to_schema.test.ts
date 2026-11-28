@@ -3,26 +3,24 @@ import type { SchemaSpec } from "../../scripts/schema_to_script.ts";
 import { shexcToSchema } from "../../scripts/shex_to_schema.ts";
 import { createNamespace, foaf, ldkit, schema, xsd } from "ldkit/namespaces";
 
-const ex = createNamespace(
-  {
-    iri: "http://x/",
-    prefix: "ex:",
-    terms: [
-      "state",
-      "priority",
-      "scale",
-      "resolution",
-      "AType",
-      "BType",
-      "CType",
-      "DType",
-      "aProperty",
-      "bProperty",
-      "cProperty",
-      "dProperty",
-    ],
-  } as const,
-);
+const ex = createNamespace({
+  iri: "http://x/",
+  prefix: "ex:",
+  terms: [
+    "state",
+    "priority",
+    "scale",
+    "resolution",
+    "AType",
+    "BType",
+    "CType",
+    "DType",
+    "aProperty",
+    "bProperty",
+    "cProperty",
+    "dProperty",
+  ],
+} as const);
 
 const check = (shexc: string, schemas: SchemaSpec | SchemaSpec[]) => {
   schemas = Array.isArray(schemas) ? schemas : [schemas];
@@ -65,19 +63,23 @@ test("Scripts / Shex to Schema / Multiple schemas", () => {
     }
   `;
 
-  const schemas = [{
-    name: "ThingShape",
-    type: [],
-    properties: {},
-  }, {
-    name: "ThingShape2",
-    type: [],
-    properties: {},
-  }, {
-    name: "ThingShape3",
-    type: [],
-    properties: {},
-  }];
+  const schemas = [
+    {
+      name: "ThingShape",
+      type: [],
+      properties: {},
+    },
+    {
+      name: "ThingShape2",
+      type: [],
+      properties: {},
+    },
+    {
+      name: "ThingShape3",
+      type: [],
+      properties: {},
+    },
+  ];
 
   check(input, schemas);
 });
@@ -93,15 +95,18 @@ test("Scripts / Shex to Schema / Schema with type", () => {
     }
   `;
 
-  const schema = [{
-    name: "AgentShape",
-    type: [foaf.Agent],
-    properties: {},
-  }, {
-    name: "PersonShape",
-    type: [foaf.Person, foaf.Agent],
-    properties: {},
-  }];
+  const schema = [
+    {
+      name: "AgentShape",
+      type: [foaf.Agent],
+      properties: {},
+    },
+    {
+      name: "PersonShape",
+      type: [foaf.Person, foaf.Agent],
+      properties: {},
+    },
+  ];
 
   check(input, schema);
 });
@@ -277,39 +282,42 @@ test("Scripts / Shex to Schema / Expression reuse", () => {
     }
   `;
 
-  const schemas: SchemaSpec[] = [{
-    name: "UserShape",
-    type: [],
-    properties: {
-      name: {
-        id: foaf.name,
-      },
-      mbox: {
-        id: foaf.mbox,
-        type: ldkit.IRI,
-        array: true,
-      },
-      userID: {
-        id: "userID",
-      },
-    },
-  }, {
-    name: "EmployeeShape",
-    type: [],
-    properties: {
-      name: {
-        id: foaf.name,
-      },
-      mbox: {
-        id: foaf.mbox,
-        type: ldkit.IRI,
-        array: true,
-      },
-      employeeID: {
-        id: "employeeID",
+  const schemas: SchemaSpec[] = [
+    {
+      name: "UserShape",
+      type: [],
+      properties: {
+        name: {
+          id: foaf.name,
+        },
+        mbox: {
+          id: foaf.mbox,
+          type: ldkit.IRI,
+          array: true,
+        },
+        userID: {
+          id: "userID",
+        },
       },
     },
-  }];
+    {
+      name: "EmployeeShape",
+      type: [],
+      properties: {
+        name: {
+          id: foaf.name,
+        },
+        mbox: {
+          id: foaf.mbox,
+          type: ldkit.IRI,
+          array: true,
+        },
+        employeeID: {
+          id: "employeeID",
+        },
+      },
+    },
+  ];
 
   check(input, schemas);
 });
@@ -332,42 +340,45 @@ test("Scripts / Shex to Schema / Expression with choices", () => {
     }
   `;
 
-  const schemas: SchemaSpec[] = [{
-    name: "UserShape",
-    type: [],
-    properties: {
-      name: {
-        id: foaf.name,
-        optional: true,
-      },
-      knows: {
-        id: foaf.knows,
-        schemaRef: "AgentShape",
-        optional: true,
-      },
-      givenName: {
-        id: foaf.givenName,
-        array: true,
-        optional: true,
-      },
-      familyName: {
-        id: foaf.familyName,
-        optional: true,
-      },
-      mbox: {
-        id: foaf.mbox,
-        type: ldkit.IRI,
-      },
-    },
-  }, {
-    name: "AgentShape",
-    type: [],
-    properties: {
-      title: {
-        id: foaf.title,
+  const schemas: SchemaSpec[] = [
+    {
+      name: "UserShape",
+      type: [],
+      properties: {
+        name: {
+          id: foaf.name,
+          optional: true,
+        },
+        knows: {
+          id: foaf.knows,
+          schemaRef: "AgentShape",
+          optional: true,
+        },
+        givenName: {
+          id: foaf.givenName,
+          array: true,
+          optional: true,
+        },
+        familyName: {
+          id: foaf.familyName,
+          optional: true,
+        },
+        mbox: {
+          id: foaf.mbox,
+          type: ldkit.IRI,
+        },
       },
     },
-  }];
+    {
+      name: "AgentShape",
+      type: [],
+      properties: {
+        title: {
+          id: foaf.title,
+        },
+      },
+    },
+  ];
 
   check(input, schemas);
 });
@@ -384,29 +395,33 @@ test("Scripts / Shex to Schema / Nested explicit shapes", () => {
     }
   `;
 
-  const schemas: SchemaSpec[] = [{
-    name: "GroupShape",
-    type: [],
-    properties: {
-      member: {
-        id: foaf.member,
-        schemaRef: "PersonShape",
+  const schemas: SchemaSpec[] = [
+    {
+      name: "GroupShape",
+      type: [],
+      properties: {
+        member: {
+          id: foaf.member,
+          schemaRef: "PersonShape",
+        },
       },
     },
-  }, {
-    name: "PersonShape",
-    type: [],
-    properties: {
-      made: {
-        id: foaf.made,
-        schemaRef: "ThingShape",
+    {
+      name: "PersonShape",
+      type: [],
+      properties: {
+        made: {
+          id: foaf.made,
+          schemaRef: "ThingShape",
+        },
       },
     },
-  }, {
-    name: "ThingShape",
-    type: [],
-    properties: {},
-  }];
+    {
+      name: "ThingShape",
+      type: [],
+      properties: {},
+    },
+  ];
 
   check(input, schemas);
 });
@@ -422,24 +437,26 @@ test("Scripts / Shex to Schema / Nested implicit shapes", () => {
     }
   `;
 
-  const schemas: SchemaSpec[] = [{
-    name: "GroupShape",
-    type: [],
-    properties: {
-      member: {
-        id: foaf.member,
-        schema: {
-          name: "AnonymousSchema",
-          type: [],
-          properties: {
-            made: {
-              id: foaf.made,
-              schema: {
-                name: "AnonymousSchema",
-                type: [],
-                properties: {
-                  title: {
-                    id: foaf.title,
+  const schemas: SchemaSpec[] = [
+    {
+      name: "GroupShape",
+      type: [],
+      properties: {
+        member: {
+          id: foaf.member,
+          schema: {
+            name: "AnonymousSchema",
+            type: [],
+            properties: {
+              made: {
+                id: foaf.made,
+                schema: {
+                  name: "AnonymousSchema",
+                  type: [],
+                  properties: {
+                    title: {
+                      id: foaf.title,
+                    },
                   },
                 },
               },
@@ -448,7 +465,7 @@ test("Scripts / Shex to Schema / Nested implicit shapes", () => {
         },
       },
     },
-  }];
+  ];
 
   check(input, schemas);
 });
@@ -481,57 +498,62 @@ test("Scripts / Shex to Schema / Shape AND", () => {
     }
   `;
 
-  const schemas: SchemaSpec[] = [{
-    name: "TheShape",
-    type: [],
-    properties: {
-      member: {
-        id: foaf.member,
-        schema: {
-          name: "AnonymousSchema",
-          type: [ex.AType, ex.BType, ex.CType, ex.DType],
-          properties: {
-            aProperty: {
-              id: ex.aProperty,
-            },
-            bProperty: {
-              id: ex.bProperty,
-            },
-            cProperty: {
-              id: ex.cProperty,
-            },
-            dProperty: {
-              id: ex.dProperty,
+  const schemas: SchemaSpec[] = [
+    {
+      name: "TheShape",
+      type: [],
+      properties: {
+        member: {
+          id: foaf.member,
+          schema: {
+            name: "AnonymousSchema",
+            type: [ex.AType, ex.BType, ex.CType, ex.DType],
+            properties: {
+              aProperty: {
+                id: ex.aProperty,
+              },
+              bProperty: {
+                id: ex.bProperty,
+              },
+              cProperty: {
+                id: ex.cProperty,
+              },
+              dProperty: {
+                id: ex.dProperty,
+              },
             },
           },
         },
       },
     },
-  }, {
-    name: "AShape",
-    type: [ex.AType],
-    properties: {
-      aProperty: {
-        id: ex.aProperty,
+    {
+      name: "AShape",
+      type: [ex.AType],
+      properties: {
+        aProperty: {
+          id: ex.aProperty,
+        },
       },
     },
-  }, {
-    name: "BShape",
-    type: [ex.BType],
-    properties: {
-      bProperty: {
-        id: ex.bProperty,
+    {
+      name: "BShape",
+      type: [ex.BType],
+      properties: {
+        bProperty: {
+          id: ex.bProperty,
+        },
       },
     },
-  }, {
-    name: "CShape",
-    type: [ex.CType],
-    properties: {
-      cProperty: {
-        id: ex.cProperty,
+    {
+      name: "CShape",
+      type: [ex.CType],
+      properties: {
+        cProperty: {
+          id: ex.cProperty,
+        },
       },
     },
-  }];
+  ];
 
   check(input, schemas);
 });
@@ -564,61 +586,66 @@ test("Scripts / Shex to Schema / Shape OR", () => {
     }
   `;
 
-  const schemas: SchemaSpec[] = [{
-    name: "TheShape",
-    type: [],
-    properties: {
-      member: {
-        id: foaf.member,
-        schema: {
-          name: "AnonymousSchema",
-          type: [],
-          properties: {
-            aProperty: {
-              id: ex.aProperty,
-              optional: true,
-            },
-            bProperty: {
-              id: ex.bProperty,
-              optional: true,
-            },
-            cProperty: {
-              id: ex.cProperty,
-              optional: true,
-            },
-            dProperty: {
-              id: ex.dProperty,
-              optional: true,
+  const schemas: SchemaSpec[] = [
+    {
+      name: "TheShape",
+      type: [],
+      properties: {
+        member: {
+          id: foaf.member,
+          schema: {
+            name: "AnonymousSchema",
+            type: [],
+            properties: {
+              aProperty: {
+                id: ex.aProperty,
+                optional: true,
+              },
+              bProperty: {
+                id: ex.bProperty,
+                optional: true,
+              },
+              cProperty: {
+                id: ex.cProperty,
+                optional: true,
+              },
+              dProperty: {
+                id: ex.dProperty,
+                optional: true,
+              },
             },
           },
         },
       },
     },
-  }, {
-    name: "AShape",
-    type: [ex.AType],
-    properties: {
-      aProperty: {
-        id: ex.aProperty,
+    {
+      name: "AShape",
+      type: [ex.AType],
+      properties: {
+        aProperty: {
+          id: ex.aProperty,
+        },
       },
     },
-  }, {
-    name: "BShape",
-    type: [ex.BType],
-    properties: {
-      bProperty: {
-        id: ex.bProperty,
+    {
+      name: "BShape",
+      type: [ex.BType],
+      properties: {
+        bProperty: {
+          id: ex.bProperty,
+        },
       },
     },
-  }, {
-    name: "CShape",
-    type: [ex.CType],
-    properties: {
-      cProperty: {
-        id: ex.cProperty,
+    {
+      name: "CShape",
+      type: [ex.CType],
+      properties: {
+        cProperty: {
+          id: ex.cProperty,
+        },
       },
     },
-  }];
+  ];
 
   check(input, schemas);
 });

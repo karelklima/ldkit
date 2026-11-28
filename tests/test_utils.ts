@@ -108,13 +108,11 @@ export const createStore = () =>
     factory: DF(),
   });
 
-export const createStoreContext = (
-  store: N3.Store,
-  context?: QueryContext,
-) => ({
-  ...context,
-  sources: [store],
-} as QueryContext);
+export const createStoreContext = (store: N3.Store, context?: QueryContext) =>
+  ({
+    ...context,
+    sources: [store],
+  }) as QueryContext;
 
 export const emptyStore = (store: N3.Store) => {
   const stream = store.removeMatches(null, null, null, null);

@@ -152,10 +152,12 @@ export class Lens<T extends Schema> {
    * @param options Search criteria and maximum number of results to count
    * @returns total number of entities corresponding to the data schema
    */
-  async count(options: {
-    where?: SchemaSearchInterface<T>;
-    max?: number;
-  } = {}): Promise<number> {
+  async count(
+    options: {
+      where?: SchemaSearchInterface<T>;
+      max?: number;
+    } = {},
+  ): Promise<number> {
     const { where, max } = {
       where: {},
       ...options,
@@ -255,8 +257,10 @@ export class Lens<T extends Schema> {
       skip: 0,
       ...options,
     };
-    const isRegularQuery = typeof where === "string" ||
-      typeof where === "undefined" || Array.isArray(where);
+    const isRegularQuery =
+      typeof where === "string" ||
+      typeof where === "undefined" ||
+      Array.isArray(where);
 
     const q = isRegularQuery
       ? this.queryBuilder.getQuery(where, take, skip)

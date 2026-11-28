@@ -13,8 +13,9 @@ export default function OntologyIRI() {
       <div class="max-w-xl m-auto markdown-body">
         <h2>Overview</h2>
         <p>
-          <code>ldkit:IRI</code> is a term that represents an Internationalized Resource Identifier,
-          specially designed to be used with LDkit library in schema definitions.
+          <code>ldkit:IRI</code> is a term that represents an Internationalized
+          Resource Identifier, specially designed to be used with LDkit library
+          in schema definitions.
         </p>
 
         <h2>Identifier</h2>

@@ -113,17 +113,20 @@ test("E2E / Array / Update multiple entities", async () => {
     movies: ["2001: A Space Odyssey", "The Shining"],
   });
 
-  await Directors.update({
-    $id: x.QuentinTarantino,
-    movies: {
-      $remove: ["Reservoir Dogs"],
+  await Directors.update(
+    {
+      $id: x.QuentinTarantino,
+      movies: {
+        $remove: ["Reservoir Dogs"],
+      },
     },
-  }, {
-    $id: x.StanleyKubrick,
-    movies: {
-      $add: ["A Clockwork Orange"],
+    {
+      $id: x.StanleyKubrick,
+      movies: {
+        $add: ["A Clockwork Orange"],
+      },
     },
-  });
+  );
 
   assertStore(`
     x:QuentinTarantino

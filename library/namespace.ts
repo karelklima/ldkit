@@ -6,15 +6,12 @@ export type Namespace = {
 };
 
 /** Resulting type of namespace providing access to all terms, prefix and IRI */
-export type NamespaceInterface<NamespaceSpec extends Namespace> =
-  & {
-    [Term in NamespaceSpec["terms"][number]]:
-      `${NamespaceSpec["prefix"]}${Term}`;
-  }
-  & {
-    $prefix: NamespaceSpec["prefix"];
-    $iri: NamespaceSpec["iri"];
-  };
+export type NamespaceInterface<NamespaceSpec extends Namespace> = {
+  [Term in NamespaceSpec["terms"][number]]: `${NamespaceSpec["prefix"]}${Term}`;
+} & {
+  $prefix: NamespaceSpec["prefix"];
+  $iri: NamespaceSpec["iri"];
+};
 
 /**
  * Creates a strongly typed container for Linked Data vocabulary to provide
@@ -47,10 +44,13 @@ export function createNamespace<N extends Namespace>(
   namespaceSpec: N,
 ): NamespaceInterface<N> {
   return Object.assign(
-    namespaceSpec.terms.reduce((acc, term) => {
-      acc[term] = `${namespaceSpec.iri}${term}`;
-      return acc;
-    }, {} as Record<string, string>),
+    namespaceSpec.terms.reduce(
+      (acc, term) => {
+        acc[term] = `${namespaceSpec.iri}${term}`;
+        return acc;
+      },
+      {} as Record<string, string>,
+    ),
     {
       $prefix: namespaceSpec["prefix"],
       $iri: namespaceSpec["iri"],

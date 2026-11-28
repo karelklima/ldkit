@@ -133,7 +133,7 @@ class SchemaPrinter {
       return {
         schemaName: schema.name,
         dependencies: this.getSchemaDependencies(schema).filter((dep) =>
-          localNames.has(dep)
+          localNames.has(dep),
         ),
       };
     });
@@ -149,7 +149,7 @@ class SchemaPrinter {
         }
 
         const allDepsProcessed = info.dependencies.every((dep) =>
-          processedSchemas.has(dep)
+          processedSchemas.has(dep),
         );
 
         if (allDepsProcessed) {
@@ -245,10 +245,11 @@ class SchemaPrinter {
   private printHeader(): string {
     const lines: string[] = [];
 
-    const usedPrefixes = new Set(this.extraNamespaces.map((ns) => ns.prefix))
-      .intersection(new Set(this.extraNamespaceTerms.keys()));
+    const usedPrefixes = new Set(
+      this.extraNamespaces.map((ns) => ns.prefix),
+    ).intersection(new Set(this.extraNamespaceTerms.keys()));
     const usedExtras = this.extraNamespaces.filter((ns) =>
-      usedPrefixes.has(ns.prefix)
+      usedPrefixes.has(ns.prefix),
     );
 
     const declaredExtras: ExtraNamespace[] = [];
@@ -287,15 +288,17 @@ class SchemaPrinter {
       lines.push(`import { ${namespacesString} } from "ldkit/namespaces";`);
     }
 
-    const crossFileEntries = [...this.crossFileImports.entries()]
-      .toSorted(([a], [b]) => a.localeCompare(b));
+    const crossFileEntries = [...this.crossFileImports.entries()].toSorted(
+      ([a], [b]) => a.localeCompare(b),
+    );
     for (const [file, names] of crossFileEntries) {
       const sortedNames = [...names].toSorted().join(", ");
       lines.push(`import { ${sortedNames} } from "./${file}";`);
     }
 
-    const importedExtraEntries = [...importedByFile.entries()]
-      .toSorted(([a], [b]) => a.localeCompare(b));
+    const importedExtraEntries = [...importedByFile.entries()].toSorted(
+      ([a], [b]) => a.localeCompare(b),
+    );
     for (const [file, prefixes] of importedExtraEntries) {
       const sortedPrefixes = [...prefixes].toSorted().join(", ");
       lines.push(`import { ${sortedPrefixes} } from "./${file}";`);
@@ -306,7 +309,8 @@ class SchemaPrinter {
     }
 
     for (const ns of declaredExtras) {
-      const termSet = this.extraNamespaceTermsOverride?.get(ns.prefix) ??
+      const termSet =
+        this.extraNamespaceTermsOverride?.get(ns.prefix) ??
         this.extraNamespaceTerms.get(ns.prefix)!;
       const terms = Array.from(termSet).toSorted();
       lines.push(`export const ${ns.prefix} = createNamespace(`);
@@ -335,19 +339,18 @@ class SchemaPrinter {
       this.indent(type),
       this.indent(properties),
       `} as const;\n`,
-    ].filter(Boolean).join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
   }
 
   private printSubSchema(schema: SchemaSpec): string {
     const type = this.printType(schema);
     const properties = this.printProperties(schema);
 
-    return [
-      `"@schema": {`,
-      this.indent(type),
-      this.indent(properties),
-      `},`,
-    ].filter(Boolean).join("\n");
+    return [`"@schema": {`, this.indent(type), this.indent(properties), `},`]
+      .filter(Boolean)
+      .join("\n");
   }
 
   private printProperties(schema: SchemaSpec): string | null {
@@ -364,9 +367,12 @@ class SchemaPrinter {
     const enumValues = prop.enumValues?.length ? prop.enumValues : undefined;
 
     if (
-      !prop.schema && !prop.schemaRef &&
-      !prop.optional && !prop.array &&
-      !prop.multilang && !prop.inverse &&
+      !prop.schema &&
+      !prop.schemaRef &&
+      !prop.optional &&
+      !prop.array &&
+      !prop.multilang &&
+      !prop.inverse &&
       !enumValues &&
       (!prop.type || prop.type === xsd.string)
     ) {
@@ -468,7 +474,8 @@ class SchemaPrinter {
       return null as T;
     }
 
-    return text.split("\n")
+    return text
+      .split("\n")
       .map((line) => `${this.space}${line}`)
       .join("\n") as T;
   }

@@ -29,7 +29,10 @@ string.
 
 ```ts
 class Point {
-  constructor(public long: number, public lat: number) {}
+  constructor(
+    public long: number,
+    public lat: number,
+  ) {}
 
   static fromWKT(wkt: string): Point {
     const match = wkt.match(/POINT\(([^ ]+) ([^ ]+)\)/);
@@ -51,17 +54,11 @@ class Point {
 ```ts
 import { createNamespace, type Schema } from "ldkit";
 
-const geo = createNamespace(
-  {
-    iri: "http://www.opengis.net/ont/geosparql#",
-    prefix: "geo:",
-    terms: [
-      "Geometry",
-      "asWKT",
-      "wktLiteral",
-    ],
-  } as const,
-);
+const geo = createNamespace({
+  iri: "http://www.opengis.net/ont/geosparql#",
+  prefix: "geo:",
+  terms: ["Geometry", "asWKT", "wktLiteral"],
+} as const);
 
 const GeometrySchema = {
   "@type": geo.Geometry,

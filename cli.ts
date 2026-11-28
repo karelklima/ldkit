@@ -38,14 +38,11 @@ program
     stripColor: (str) => str,
   });
 
-program.command("context-to-schema")
+program
+  .command("context-to-schema")
   .description("Convert a JSON-LD context from a file or URL to a LDkit schema")
   .addArgument(
-    new Argument("<method>", "type of input").choices([
-      "url",
-      "file",
-      "arg",
-    ]),
+    new Argument("<method>", "type of input").choices(["url", "file", "arg"]),
   )
   .argument("<input>", "input JSON-LD context - file, URL, or string")
   .action(async (method, input) => {
@@ -58,14 +55,11 @@ program.command("context-to-schema")
     }
   });
 
-program.command("shexc-to-schema")
+program
+  .command("shexc-to-schema")
   .description("Convert a ShExC schema from a file or URL to a LDkit schema")
   .addArgument(
-    new Argument("<method>", "type of input").choices([
-      "url",
-      "file",
-      "arg",
-    ]),
+    new Argument("<method>", "type of input").choices(["url", "file", "arg"]),
   )
   .argument("<input>", "input ShExC schema - file, URL, or string")
   .action(async (method, input) => {
@@ -78,14 +72,11 @@ program.command("shexc-to-schema")
     }
   });
 
-program.command("shexj-to-schema")
+program
+  .command("shexj-to-schema")
   .description("Convert a ShExJ schema from a file or URL to a LDkit schema")
   .addArgument(
-    new Argument("<method>", "type of input").choices([
-      "url",
-      "file",
-      "arg",
-    ]),
+    new Argument("<method>", "type of input").choices(["url", "file", "arg"]),
   )
   .argument("<input>", "input ShExJ schema - file, URL, or string")
   .action(async (method, input) => {
@@ -98,16 +89,13 @@ program.command("shexj-to-schema")
     }
   });
 
-program.command("shacl-to-schema")
+program
+  .command("shacl-to-schema")
   .description(
     "Convert a SHACL shapes graph from a file or URL to a LDkit schema",
   )
   .addArgument(
-    new Argument("<method>", "type of input").choices([
-      "url",
-      "file",
-      "arg",
-    ]),
+    new Argument("<method>", "type of input").choices(["url", "file", "arg"]),
   )
   .argument("<input>", "input SHACL Turtle - file, URL, or string")
   .option(
@@ -129,16 +117,13 @@ program.command("shacl-to-schema")
     }
   });
 
-program.command("shacl-to-package")
+program
+  .command("shacl-to-package")
   .description(
     "Convert a SHACL shapes graph into a directory of per-namespace LDkit schema files (one .ts per prefix plus an index.ts barrel)",
   )
   .addArgument(
-    new Argument("<method>", "type of input").choices([
-      "url",
-      "file",
-      "arg",
-    ]),
+    new Argument("<method>", "type of input").choices(["url", "file", "arg"]),
   )
   .argument("<input>", "input SHACL Turtle - file, URL, or string")
   .argument("<outDir>", "output directory for the generated package")
@@ -148,31 +133,26 @@ program.command("shacl-to-package")
     (value: string, previous: string[]) => [...previous, value],
     [] as string[],
   )
-  .action(
-    async (
-      method,
-      input,
-      outDir,
-      opts: { prefixAlias?: string[] },
-    ) => {
-      try {
-        const resolvedInput = await resolve(method, input);
-        const prefixAliases = parsePrefixAliases(opts.prefixAlias);
-        const { schemas, extraNamespaces, schemaSourcePrefixes } =
-          shaclToSchema(resolvedInput, { prefixAliases });
-        const { files } = schemaToPackage(schemas, extraNamespaces, {
-          prefixAliases,
-          schemaSourcePrefixes,
-        });
-        mkdirSync(outDir, { recursive: true });
-        for (const [base, contents] of files) {
-          writeFileSync(join(outDir, `${base}.ts`), contents);
-        }
-      } catch (error: unknown) {
-        console.error(styleText("red", `${(error as Error).message}`));
+  .action(async (method, input, outDir, opts: { prefixAlias?: string[] }) => {
+    try {
+      const resolvedInput = await resolve(method, input);
+      const prefixAliases = parsePrefixAliases(opts.prefixAlias);
+      const { schemas, extraNamespaces, schemaSourcePrefixes } = shaclToSchema(
+        resolvedInput,
+        { prefixAliases },
+      );
+      const { files } = schemaToPackage(schemas, extraNamespaces, {
+        prefixAliases,
+        schemaSourcePrefixes,
+      });
+      mkdirSync(outDir, { recursive: true });
+      for (const [base, contents] of files) {
+        writeFileSync(join(outDir, `${base}.ts`), contents);
       }
-    },
-  );
+    } catch (error: unknown) {
+      console.error(styleText("red", `${(error as Error).message}`));
+    }
+  });
 
 // Check if no arguments were provided
 if (argv.length <= 2) {

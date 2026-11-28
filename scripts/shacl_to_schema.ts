@@ -418,9 +418,10 @@ class ShaclConverter {
         c.inFirstType = this.getLiteralDatatype(first);
 
         if (
-          items.every((i) =>
-            i.termType === "Literal" &&
-            this.getLiteralDatatype(i) === XSD_STRING
+          items.every(
+            (i) =>
+              i.termType === "Literal" &&
+              this.getLiteralDatatype(i) === XSD_STRING,
           )
         ) {
           c.inValues = items.map((i) => i.value);
@@ -449,7 +450,7 @@ class ShaclConverter {
     const orListTerm = this.getObjectTerm(node, SH_OR);
     if (!orListTerm) return [];
     return this.walkList(orListTerm).map((branch) =>
-      this.collectConstraints(branch)
+      this.collectConstraints(branch),
     );
   }
 
@@ -523,8 +524,9 @@ class ShaclConverter {
   }
 
   private getLiteralDatatype(term: Term): string {
-    return (term as { datatype?: { value: string } }).datatype?.value ??
-      XSD_STRING;
+    return (
+      (term as { datatype?: { value: string } }).datatype?.value ?? XSD_STRING
+    );
   }
 
   private getObjectTerm(

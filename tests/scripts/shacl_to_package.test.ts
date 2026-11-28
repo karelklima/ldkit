@@ -27,10 +27,12 @@ gad:GadgetShape a sh:NodeShape ;
     schemaSourcePrefixes,
   });
 
-  assertEquals(
-    [...files.keys()].toSorted(),
-    ["gad", "index", "namespaces", "widget"],
-  );
+  assertEquals([...files.keys()].toSorted(), [
+    "gad",
+    "index",
+    "namespaces",
+    "widget",
+  ]);
 
   const widget = files.get("widget")!;
   const gad = files.get("gad")!;
@@ -45,8 +47,7 @@ gad:GadgetShape a sh:NodeShape ;
   }
   if (!widget.includes(`from "./namespaces"`)) {
     throw new Error(
-      "widget.ts must import its namespace const from ./namespaces:\n" +
-        widget,
+      "widget.ts must import its namespace const from ./namespaces:\n" + widget,
     );
   }
   if (widget.includes('from "./gad"')) {
@@ -77,17 +78,15 @@ test("Scripts / SHACL to Package / Schemas without source prefix land in fallbac
   sh:property [ sh:path <http://untyped.example/label> ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
 `;
 
-  const { schemas, extraNamespaces, schemaSourcePrefixes } = shaclToSchema(
-    input,
-  );
+  const { schemas, extraNamespaces, schemaSourcePrefixes } =
+    shaclToSchema(input);
   const { files } = schemaToPackage(schemas, extraNamespaces, {
     schemaSourcePrefixes,
   });
 
   if (!files.has("_unknown")) {
     throw new Error(
-      "Expected _unknown fallback file. Got: " +
-        [...files.keys()].join(", "),
+      "Expected _unknown fallback file. Got: " + [...files.keys()].join(", "),
     );
   }
 });

@@ -30,7 +30,9 @@ class Renderer extends marked.Renderer {
     // a language of `ts, ignore` should really be `ts`
     language = language?.split(",")?.[0];
     const grammar =
-      language && Object.hasOwn(Prism.languages, language) ? Prism.languages[language] : undefined;
+      language && Object.hasOwn(Prism.languages, language)
+        ? Prism.languages[language]
+        : undefined;
     if (grammar === undefined) {
       return `<pre><code class="notranslate">${he.escape(code)}</code></pre>`;
     }
@@ -62,11 +64,25 @@ export function render(markdown: string, pagePath?: string): string {
   const html = marked(markdown, { gfm: true, renderer: new Renderer(pageUrl) });
 
   return sanitizeHtml(html, {
-    allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "video", "svg", "path"]),
+    allowedTags: sanitizeHtml.defaults.allowedTags.concat([
+      "img",
+      "video",
+      "svg",
+      "path",
+    ]),
     allowedAttributes: {
       ...sanitizeHtml.defaults.allowedAttributes,
       img: ["src", "alt", "height", "width", "align"],
-      video: ["src", "alt", "height", "width", "autoplay", "muted", "loop", "playsinline"],
+      video: [
+        "src",
+        "alt",
+        "height",
+        "width",
+        "autoplay",
+        "muted",
+        "loop",
+        "playsinline",
+      ],
       a: ["id", "aria-hidden", "href", "tabindex", "rel"],
       svg: ["viewbox", "width", "height", "aria-hidden"],
       path: ["fill-rule", "d"],

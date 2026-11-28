@@ -22,14 +22,12 @@ test("SPARQL / Sparql tag basic types", () => {
   );
 
   assertEquals(
-    sparql`${
-      df.quad(
-        df.namedNode("s"),
-        df.namedNode("p"),
-        df.namedNode("o"),
-        df.namedNode("g"),
-      )
-    }`,
+    sparql`${df.quad(
+      df.namedNode("s"),
+      df.namedNode("p"),
+      df.namedNode("o"),
+      df.namedNode("g"),
+    )}`,
     "GRAPH <g> { <s> <p> <o> . }",
   );
 });
@@ -76,10 +74,7 @@ test("SPARQL / Sparql tag literals", () => {
     sparql`${df.literal("true", df.namedNode(xsd.boolean))}`,
     "true",
   );
-  assertEquals(
-    sparql`${true}`,
-    "true",
-  );
+  assertEquals(sparql`${true}`, "true");
   assertEquals(
     sparql`${df.literal("1", df.namedNode(xsd.integer))}`,
     `"1"^^<${xsd.integer}>`,
@@ -99,9 +94,10 @@ test("SPARQL / Sparql tag literals", () => {
 
   // custom type
   assertEquals(
-    sparql`${
-      df.literal("2001-10-26T21:32:52+02:00", df.namedNode(xsd.dateTime))
-    }`,
+    sparql`${df.literal(
+      "2001-10-26T21:32:52+02:00",
+      df.namedNode(xsd.dateTime),
+    )}`,
     `"2001-10-26T21:32:52+02:00"^^<${xsd.dateTime}>`,
   );
 

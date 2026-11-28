@@ -17,18 +17,15 @@ export class QueryEngineProxy {
   }
 
   async queryBindings(query: string) {
-    const bindingsStream = await this.engine.queryBindings(
+    const bindingsStream = (await this.engine.queryBindings(
       query,
       this.context,
-    ) as unknown as AsyncIterator<RDF.Bindings>;
+    )) as unknown as AsyncIterator<RDF.Bindings>;
     return bindingsStream.toArray();
   }
 
   async queryGraph(query: string) {
-    const quadStream = await this.engine.queryQuads(
-      query,
-      this.context,
-    );
+    const quadStream = await this.engine.queryQuads(query, this.context);
     return quadsToGraph(quadStream);
   }
 
