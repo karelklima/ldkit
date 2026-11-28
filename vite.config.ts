@@ -3,9 +3,9 @@ import { defineConfig } from "vite-plus";
 
 const source = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
-// Not checked from the repository root: the website has its own config,
-// the examples and benchmarks are separate projects, npm/ is build output.
-const IGNORE = ["www/**", "examples/**", "performance/**", "npm/**"];
+// Not checked: the examples and benchmarks are separate projects, npm/ and
+// www/dist/ are build output.
+const IGNORE = ["examples/**", "performance/**", "npm/**", "www/dist/**"];
 
 // Deno scripts, excluded in tsconfig.json too
 const DENO_SCRIPTS = [
@@ -33,7 +33,8 @@ export default defineConfig({
     options: { typeAware: true, typeCheck: true },
   },
   fmt: {
-    ignorePatterns: IGNORE,
+    // gfm.css is vendored from deno.land/x/gfm and kept byte-for-byte.
+    ignorePatterns: [...IGNORE, "www/styles/gfm.css"],
     printWidth: 80,
   },
 });

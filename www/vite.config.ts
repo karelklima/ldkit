@@ -13,14 +13,4 @@ export default defineConfig({
   test: {
     include: ["**/*.test.ts"],
   },
-  lint: {
-    ignorePatterns: ["dist/**"],
-    // Type-aware rules plus a full type check (tsrs) as part of `vp check`.
-    options: { typeAware: true, typeCheck: true },
-  },
-  fmt: {
-    // Vendored from deno.land/x/gfm; kept byte-for-byte.
-    ignorePatterns: ["styles/gfm.css"],
-    printWidth: 80,
-  },
 });

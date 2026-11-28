@@ -1,24 +1,8 @@
 {
-  // Used by TypeDoc to read the LDkit sources, with the library config. The
-  // sources are outside www/, so `paths` maps their npm imports to the packages
-  // installed in www/node_modules so that external types resolve.
+  // Used by TypeDoc to read the LDkit sources, with the library config.
   "extends": "../tsconfig.json",
   "compilerOptions": {
-    // Bundler resolution, because Node resolution does not resolve `paths`
-    // that point to package directories.
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "types": [],
-    "paths": {
-      "@rdfjs/types": ["./node_modules/@rdfjs/types"],
-      "n3": ["./node_modules/@types/n3"],
-      "asynciterator": ["./node_modules/asynciterator"],
-      "@comunica/types": ["./node_modules/@comunica/types"],
-      "rdf-literal": ["./node_modules/rdf-literal"],
-      "rdf-string": ["./node_modules/rdf-string"],
-      "rdf-data-factory": ["./node_modules/rdf-data-factory"],
-      "readable-from-web": ["./node_modules/readable-from-web"]
-    }
+    "types": []
   },
   "include": ["../mod.ts", "../namespaces.ts", "../rdf.ts", "../sparql.ts"]
 }

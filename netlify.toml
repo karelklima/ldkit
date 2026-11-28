@@ -1,8 +1,8 @@
 # Netlify builds the website in www/ as a static site (see www/README.md).
+# It runs from the repository root, which installs the npm workspace.
 [build]
-base = "www"
-command = "npm run build"
-publish = "dist"
+command = "npm run build -w www"
+publish = "www/dist"
 
 [build.environment]
 NODE_VERSION = "24"

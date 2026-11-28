@@ -17,6 +17,9 @@
     "type": "git",
     "url": "git+https://github.com/karelklima/ldkit.git"
   },
+  "workspaces": [
+    "www"
+  ],
   "type": "module",
   "scripts": {
     "check": "vp check",

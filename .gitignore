@@ -5,7 +5,6 @@ node_modules
 package-lock.json
 ontologies
 !/package-lock.json
-!www/package-lock.json
 
 # Local Netlify folder
 .netlify
