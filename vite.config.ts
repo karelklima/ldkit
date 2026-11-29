@@ -70,7 +70,8 @@ function writePackageJson() {
     ),
     "./package.json": "./package.json",
   };
-  pkg.bin = { ldkit: "./cli.js" };
+  // Without `./`, which npm would strip when publishing, with a warning
+  pkg.bin = { ldkit: "cli.js" };
   writeFileSync(
     source(`./${OUT_DIR}/package.json`),
     JSON.stringify(pkg, null, 2) + "\n",
