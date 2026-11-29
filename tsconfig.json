@@ -21,6 +21,7 @@
     "cli.ts",
     "library",
     "namespaces",
+    "performance",
     "scripts",
     "tests"
   ],

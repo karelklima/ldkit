@@ -18,7 +18,8 @@
     "url": "git+https://github.com/karelklima/ldkit.git"
   },
   "workspaces": [
-    "www"
+    "www",
+    "performance/*"
   ],
   "type": "module",
   "exports": {

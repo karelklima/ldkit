@@ -1,6 +1,6 @@
-import { stringify } from "jsr:@std/csv";
+import { readFileSync, writeFileSync } from "node:fs";
 
-const results = JSON.parse(Deno.readTextFileSync("results.json"));
+const results = JSON.parse(readFileSync("results.json", "utf8"));
 
 type TestSetup = [number, number, number];
 
@@ -27,14 +27,12 @@ for (let i = 0; i < 10; i++) {
   ]);
 }
 
-Deno.writeTextFileSync("results.csv", stringify(csv));
+// The values are numbers, so no quoting is needed
+writeFileSync("results.csv", csv.map((row) => row.join(",") + "\r\n").join(""));
 console.log("DONE");
 console.log("Results saved to results.csv");
 
-function getResults(
-  initialSetup: TestSetup,
-  increment: TestSetup,
-): number[] {
+function getResults(initialSetup: TestSetup, increment: TestSetup): number[] {
   let setup = initialSetup;
   const output: number[] = [];
   for (let i = 0; i < 10; i++) {

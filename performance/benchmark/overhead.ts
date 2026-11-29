@@ -35,8 +35,8 @@ for (const result of Object.values(results)) {
   overheadsPerTest.push(overheadPercentage);
 }
 
-const averageOverhead = overheadsPerTest.reduce((acc, val) => acc + val, 0) /
-  overheadsPerTest.length;
+const averageOverhead =
+  overheadsPerTest.reduce((acc, val) => acc + val, 0) / overheadsPerTest.length;
 
 console.log(
   `Average overhead per test: ${(averageOverhead * 100).toFixed(2)}%`,

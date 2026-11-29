@@ -7,32 +7,29 @@ most complex.
 Please be aware that the test scenarios may timeout unexpectedly because of rate
 limiting of the public endpoint.
 
-Deno is required to run the test scenarios.
+Node.js 24 or later is required to run the test scenarios. They run the LDkit
+sources from this repository.
 
-## 1) Install Deno
+## 1) Install the dependencies
 
-Windows:
-
-```
-irm https://deno.land/install.ps1 | iex
-```
-
-MacOS/Linux:
+In the repository root:
 
 ```
-curl -fsSL https://deno.land/install.sh | sh
+npm install
 ```
 
 ## 2) Run test scenarios
 
+In this directory:
+
 ```
-deno task scenario1
+npm run scenario1
 ```
 
 ```
-deno task scenario2
+npm run scenario2
 ```
 
 ```
-deno task scenario3
+npm run scenario3
 ```
