@@ -1,8 +1,0 @@
-{
-  "imports": {
-    "ldkit": "../mod.ts",
-    "ldkit/namespaces": "../namespaces.ts",
-    "ldkit/sparql": "../sparql.ts",
-    "ldkit/rdf": "../rdf.ts"
-  }
-}

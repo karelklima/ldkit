@@ -1,0 +1,14 @@
+{
+  "name": "ldkit-example-basic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "main": "node main.ts",
+    "arrays": "node arrays.ts",
+    "inverse": "node inverse.ts"
+  },
+  "dependencies": {
+    "@comunica/query-sparql-rdfjs": "^5",
+    "ldkit": "^2.10.2"
+  }
+}
