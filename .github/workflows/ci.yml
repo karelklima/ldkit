@@ -1,7 +1,8 @@
 # This workflow checks (format, lint, type check) and tests the library and the
 # website in www/ with Vite+ on Node.js, and builds the website. The website
 # build also generates the API reference from the library sources and fails on
-# broken internal links.
+# broken internal links. It also builds the npm package and checks it with
+# publint and Are the Types Wrong.
 
 name: CI
 
@@ -22,9 +23,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx vp check
-      - run: npx vp test run
+      - run: npm run check
+      - run: npm test -- run
       - name: Test the website
         run: npm test -w www -- run
       - name: Build the website
         run: npm run build -w www
+      - name: Build the package
+        run: npm run build
+      - name: Check the package
+        run: npm run check:package
