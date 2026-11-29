@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { argv } from "node:process";
 import { styleText } from "node:util";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
