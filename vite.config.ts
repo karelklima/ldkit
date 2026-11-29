@@ -4,19 +4,12 @@ import { defineConfig } from "vite-plus";
 
 const source = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
-// Not checked: the examples and benchmarks are separate projects, npm/,
-// dist/ and www/dist/ are build output.
-const IGNORE = [
-  "examples/**",
-  "performance/**",
-  "npm/**",
-  "dist/**",
-  "www/dist/**",
-];
+// Not checked: the examples and benchmarks are separate projects, dist/ and
+// www/dist/ are build output.
+const IGNORE = ["examples/**", "performance/**", "dist/**", "www/dist/**"];
 
 // Deno scripts, excluded in tsconfig.json too
 const DENO_SCRIPTS = [
-  "scripts/dnt.ts",
   "scripts/generate_api.ts",
   "scripts/extract_namespace.ts",
 ];
