@@ -29,9 +29,5 @@
     "scripts",
     "tests"
   ],
-  "exclude": [
-    "scripts/dnt.ts",
-    "scripts/generate_api.ts",
-    "scripts/extract_namespace.ts"
-  ]
+  "exclude": ["scripts/generate_api.ts", "scripts/extract_namespace.ts"]
 }

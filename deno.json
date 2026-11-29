@@ -1,7 +1,6 @@
 {
   "importMap": ".vscode/import_map.json",
   "tasks": {
-    "dnt": "deno run -A --importmap ./scripts/dnt_import_map.json ./scripts/dnt.ts",
     "generate_api": "deno run -A ./scripts/generate_api.ts"
   },
   "compilerOptions": {

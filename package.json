@@ -1,6 +1,6 @@
 {
   "name": "ldkit",
-  "version": "2.10.2",
+  "private": true,
   "description": "LDkit, a Linked Data query toolkit for TypeScript developers",
   "keywords": [
     "linked data",
@@ -22,6 +22,8 @@
   ],
   "type": "module",
   "scripts": {
+    "build": "vp pack",
+    "check:package": "publint dist && attw --pack dist --profile esm-only",
     "check": "vp check",
     "test": "vp test",
     "typecheck": "tsc -p tsconfig.json"
@@ -41,8 +43,10 @@
     "readable-from-web": "^1"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@comunica/query-sparql-rdfjs-lite": "^5.5.1",
     "@types/node": "^26.6.11",
+    "publint": "^0.3.25",
     "tsafe": "^1.8.12",
     "typescript": "^6.0.3",
     "vite-plus": "^1.8.0"

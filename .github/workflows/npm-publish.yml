@@ -1,6 +1,10 @@
-# This workflow will run DNT and then publish to NPM when a tag is created
+# This workflow publishes the ldkit package to npm when a tag is pushed. The
+# tag is the version, e.g. `2.11.0` or `v2.11.0`.
+#
+# It publishes with npm trusted publishing (OIDC), which also adds provenance.
+# The trusted publisher on npmjs.com refers to this file name.
 
-name: Publish to NPM
+name: Publish to npm
 
 on:
   push:
@@ -12,19 +16,16 @@ permissions:
   contents: read
 
 jobs:
-  dnt-and-publish:
+  publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
           registry-url: https://registry.npmjs.org/
-
-      - uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
 
       - uses: actions/github-script@v4
         id: version
@@ -35,6 +36,17 @@ jobs:
             core.setOutput('tag', tag)
             core.setOutput('no-v', no_v)
 
-      - run: deno task dnt ${{ steps.version.outputs.no-v }}
-      - run: npm publish --access public
-        working-directory: ./npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test -- run
+
+      - name: Build the package
+        run: npm run build
+        env:
+          LDKIT_VERSION: ${{ steps.version.outputs.no-v }}
+      - name: Check the package
+        run: npm run check:package
+
+      - name: Publish
+        run: npm publish --access public
+        working-directory: ./dist
