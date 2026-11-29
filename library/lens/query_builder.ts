@@ -24,13 +24,15 @@ import { type Entity } from "./types.ts";
 import { UpdateHelper } from "./update_helper.ts";
 import { SearchHelper } from "./search_helper.ts";
 
-enum Flags {
-  None = 0,
-  ExcludeOptional = 1 << 0,
-  UnwrapOptional = 1 << 1,
-  IncludeTypes = 1 << 2,
-  IgnoreInverse = 1 << 3,
-}
+// Bit flags for `getShape`, an object rather than an enum so that Node can
+// run the sources with type stripping
+const Flags = {
+  None: 0,
+  ExcludeOptional: 1 << 0,
+  UnwrapOptional: 1 << 1,
+  IncludeTypes: 1 << 2,
+  IgnoreInverse: 1 << 3,
+} as const;
 
 export class QueryBuilder {
   private readonly schema: ExpandedSchema;
@@ -79,7 +81,7 @@ export class QueryBuilder {
     );
   }
 
-  private getShape(flags: Flags, searchSchema?: SearchSchema) {
+  private getShape(flags: number, searchSchema?: SearchSchema) {
     const includeOptional = (flags & Flags.ExcludeOptional) === 0;
     const wrapOptional = (flags & Flags.UnwrapOptional) === 0;
     const omitRootTypes = (flags & Flags.IncludeTypes) === 0;

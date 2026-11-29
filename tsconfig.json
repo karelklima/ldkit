@@ -11,6 +11,7 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
+    "erasableSyntaxOnly": true,
     "paths": {
       "ldkit": ["./mod.ts"],
       "ldkit/namespaces": ["./namespaces.ts"],

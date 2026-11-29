@@ -16,10 +16,13 @@ const geo = createNamespace({
 } as const);
 
 class Point {
-  constructor(
-    public long: number,
-    public lat: number,
-  ) {}
+  long: number;
+  lat: number;
+
+  constructor(long: number, lat: number) {
+    this.long = long;
+    this.lat = lat;
+  }
 
   static fromWKT(wkt: string): Point {
     const match = wkt.match(/POINT\(([^ ]+) ([^ ]+)\)/);
