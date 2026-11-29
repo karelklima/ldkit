@@ -1,16 +1,14 @@
-import { assert } from "../test_deps.ts";
+import { assert, test } from "../test_deps.ts";
 import { logQuery } from "../test_utils.ts";
 
 import { createLens, createNamespace } from "ldkit";
 import { rdfs, xsd } from "ldkit/namespaces";
 
-const dbo = createNamespace(
-  {
-    iri: "http://dbpedia.org/ontology/",
-    prefix: "dbo:",
-    terms: ["Person", "abstract", "thumbnail", "birthDate", "birthName"],
-  } as const,
-);
+const dbo = createNamespace({
+  iri: "http://dbpedia.org/ontology/",
+  prefix: "dbo:",
+  terms: ["Person", "abstract", "thumbnail", "birthDate", "birthName"],
+} as const);
 
 const ActorSchema = {
   "@type": dbo.Person,
@@ -37,7 +35,7 @@ const favouriteActors = [
   "http://dbpedia.org/resource/Gal_Gadot",
 ];
 
-Deno.test.ignore("E2E / DBpedia / Query single remote entity", async () => {
+test.skip("E2E / DBpedia / Query single remote entity", async () => {
   const BradId = "http://dbpedia.org/resource/Brad_Pitt";
   const BradName = "Brad Pitt";
   const actor = await Actors.findByIri(favouriteActors[0]);
@@ -46,24 +44,18 @@ Deno.test.ignore("E2E / DBpedia / Query single remote entity", async () => {
   assert(actor.name === BradName);
 });
 
-Deno.test.ignore(
-  "E2E / DBpedia / Query multiple specific remote entities",
-  async () => {
-    const actors = await Actors.findByIris(favouriteActors);
-    assert(actors);
-    assert(actors.length === favouriteActors.length);
-  },
-);
+test.skip("E2E / DBpedia / Query multiple specific remote entities", async () => {
+  const actors = await Actors.findByIris(favouriteActors);
+  assert(actors);
+  assert(actors.length === favouriteActors.length);
+});
 
-Deno.test.ignore(
-  "E2E / DBpedia / Query multiple random remote entities",
-  async () => {
-    const actors = await Actors.find({ take: 7 });
-    assert(actors.length == 7);
-  },
-);
+test.skip("E2E / DBpedia / Query multiple random remote entities", async () => {
+  const actors = await Actors.find({ take: 7 });
+  assert(actors.length == 7);
+});
 
-Deno.test.ignore("E2E / DBpedia / Query count", async () => {
+test.skip("E2E / DBpedia / Query count", async () => {
   const count = await Actors.count({ max: 100 });
   assert(count > 0);
 });

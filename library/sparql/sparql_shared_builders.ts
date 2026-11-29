@@ -1,4 +1,4 @@
-import { DataFactory, RDF } from "../rdf.ts";
+import { DataFactory, type RDF } from "../rdf.ts";
 import { sparql, type SparqlValue } from "./sparql_tag.ts";
 
 type Wrap = (keyword: string, value: string) => string;
@@ -18,10 +18,7 @@ export abstract class SparqlBuilder {
     return this.value;
   }
 
-  private sparql(
-    strings: TemplateStringsArray,
-    ...values: SparqlValue[]
-  ) {
+  private sparql(strings: TemplateStringsArray, ...values: SparqlValue[]) {
     return !values || values.length < 1
       ? sparql(strings)
       : sparql(strings, ...values);
@@ -43,19 +40,16 @@ export abstract class SparqlBuilder {
     keyword: string,
     wrap: Wrap = none,
   ) {
-    const namedNode = typeof stringOrNamedNode === "string"
-      ? this.dataFactory.namedNode(stringOrNamedNode)
-      : stringOrNamedNode;
+    const namedNode =
+      typeof stringOrNamedNode === "string"
+        ? this.dataFactory.namedNode(stringOrNamedNode)
+        : stringOrNamedNode;
     const inputSparql = this.sparql`${namedNode}`;
     this.value += wrap(keyword, inputSparql);
     return this;
   }
 
-  protected number(
-    number: number,
-    keyword: string,
-    wrap: Wrap = none,
-  ) {
+  protected number(number: number, keyword: string, wrap: Wrap = none) {
     this.value += wrap(keyword, number.toString());
     return this;
   }

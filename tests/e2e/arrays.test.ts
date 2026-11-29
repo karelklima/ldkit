@@ -1,3 +1,4 @@
+import { test } from "../test_deps.ts";
 import { initStore, ttl, x } from "../test_utils.ts";
 
 import { createLens } from "ldkit";
@@ -23,7 +24,7 @@ const init = () => {
   return { Directors, assertStore, empty };
 };
 
-Deno.test("E2E / Array / Set shortcut", async () => {
+test("E2E / Array / Set shortcut", async () => {
   const { Directors, assertStore } = init();
 
   await Directors.update({
@@ -38,7 +39,7 @@ Deno.test("E2E / Array / Set shortcut", async () => {
   `);
 });
 
-Deno.test("E2E / Array / Set full", async () => {
+test("E2E / Array / Set full", async () => {
   const { Directors, assertStore } = init();
 
   await Directors.update({
@@ -55,7 +56,7 @@ Deno.test("E2E / Array / Set full", async () => {
   `);
 });
 
-Deno.test("E2E / Array / Set empty array", async () => {
+test("E2E / Array / Set empty array", async () => {
   const { Directors, assertStore } = init();
 
   await Directors.update({
@@ -69,7 +70,7 @@ Deno.test("E2E / Array / Set empty array", async () => {
   `);
 });
 
-Deno.test("E2E / Array / Add", async () => {
+test("E2E / Array / Add", async () => {
   const { Directors, assertStore } = init();
 
   await Directors.update({
@@ -86,7 +87,7 @@ Deno.test("E2E / Array / Add", async () => {
   `);
 });
 
-Deno.test("E2E / Array / Remove", async () => {
+test("E2E / Array / Remove", async () => {
   const { Directors, assertStore } = init();
 
   await Directors.update({
@@ -103,7 +104,7 @@ Deno.test("E2E / Array / Remove", async () => {
   `);
 });
 
-Deno.test("E2E / Array / Update multiple entities", async () => {
+test("E2E / Array / Update multiple entities", async () => {
   const { Directors, assertStore } = init();
 
   await Directors.insert({
@@ -112,17 +113,20 @@ Deno.test("E2E / Array / Update multiple entities", async () => {
     movies: ["2001: A Space Odyssey", "The Shining"],
   });
 
-  await Directors.update({
-    $id: x.QuentinTarantino,
-    movies: {
-      $remove: ["Reservoir Dogs"],
+  await Directors.update(
+    {
+      $id: x.QuentinTarantino,
+      movies: {
+        $remove: ["Reservoir Dogs"],
+      },
     },
-  }, {
-    $id: x.StanleyKubrick,
-    movies: {
-      $add: ["A Clockwork Orange"],
+    {
+      $id: x.StanleyKubrick,
+      movies: {
+        $add: ["A Clockwork Orange"],
+      },
     },
-  });
+  );
 
   assertStore(`
     x:QuentinTarantino

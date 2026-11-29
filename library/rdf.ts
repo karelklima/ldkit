@@ -1,16 +1,15 @@
-import type * as RDF from "npm:@rdfjs/types@^2";
+import type * as RDF from "@rdfjs/types";
 
 export type { RDF };
 
-export { fromRdf, toRdf } from "npm:rdf-literal@^2";
+export { fromRdf, toRdf } from "rdf-literal";
 
-import { quadToStringQuad } from "npm:rdf-string@^2";
+import { quadToStringQuad } from "rdf-string";
 
-import { DataFactory, DefaultGraph } from "npm:rdf-data-factory@^2";
+import { DataFactory, DefaultGraph } from "rdf-data-factory";
 export { DataFactory, DefaultGraph };
 
-// @deno-types="npm:@types/n3@^1"
-export * as N3 from "npm:n3@^1";
+export * as N3 from "n3";
 
 export type IRI = string;
 
@@ -199,14 +198,14 @@ export class BindingsFactory implements RDFJSON.BindingsFactory {
   }
 
   fromJson(jsonBindings: RDFJSON.Bindings) {
-    const bindingsEntries = Object.entries(jsonBindings).map((
-      [varName, jsonTerm],
-    ) => {
-      return [
-        this.dataFactory.variable!(varName),
-        this.termFactory.fromJson(jsonTerm),
-      ] as [RDF.Variable, RDF.Term];
-    });
+    const bindingsEntries = Object.entries(jsonBindings).map(
+      ([varName, jsonTerm]) => {
+        return [
+          this.dataFactory.variable!(varName),
+          this.termFactory.fromJson(jsonTerm),
+        ] as [RDF.Variable, RDF.Term];
+      },
+    );
     return new ReadOnlyBindings(new Map(bindingsEntries), this.dataFactory);
   }
 }

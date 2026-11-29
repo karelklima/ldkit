@@ -1,4 +1,4 @@
-import { assertEquals } from "./test_deps.ts";
+import { assertEquals, test } from "./test_deps.ts";
 import { ttl, x } from "./test_utils.ts";
 
 import { encodeEntity, type Options, setGlobalOptions } from "ldkit";
@@ -14,7 +14,7 @@ const evaluate = (
   options: Options = {},
 ) => assertEquals(encode(node, schema, options), ttl(turtle));
 
-Deno.test("Encoder / Minimal resource", () => {
+test("Encoder / Minimal resource", () => {
   const input = {
     $id: x.A,
   };
@@ -28,7 +28,7 @@ Deno.test("Encoder / Minimal resource", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Encoder / Resource types", () => {
+test("Encoder / Resource types", () => {
   const inputOneType = {
     $id: x.A,
     $type: x.Item,
@@ -59,7 +59,7 @@ Deno.test("Encoder / Resource types", () => {
   evaluate(inputExtraTypes, schema, outputExtraTypes);
 });
 
-Deno.test("Encoder / Basic types", () => {
+test("Encoder / Basic types", () => {
   const input = {
     $id: x.A,
     $type: [x.Item],
@@ -113,7 +113,7 @@ Deno.test("Encoder / Basic types", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Encoder / Array simple property", () => {
+test("Encoder / Array simple property", () => {
   const input = {
     $id: x.A,
     $type: [x.Item],
@@ -138,7 +138,7 @@ Deno.test("Encoder / Array simple property", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Encoder / Array subschema property", () => {
+test("Encoder / Array subschema property", () => {
   const input = {
     $id: x.A,
     $type: [x.Item],
@@ -185,7 +185,7 @@ Deno.test("Encoder / Array subschema property", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Encoder / Anonymous subschema property", () => {
+test("Encoder / Anonymous subschema property", () => {
   const input = {
     $id: x.A,
     $type: [x.Item],
@@ -220,7 +220,7 @@ Deno.test("Encoder / Anonymous subschema property", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Encoder / Anonymous subschema array property", () => {
+test("Encoder / Anonymous subschema array property", () => {
   const input = {
     $id: x.A,
     $type: [x.Item],
@@ -267,7 +267,7 @@ Deno.test("Encoder / Anonymous subschema array property", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Encoder / Multilang property", () => {
+test("Encoder / Multilang property", () => {
   const input = {
     $id: x.A,
     $type: [x.Item],
@@ -295,7 +295,7 @@ Deno.test("Encoder / Multilang property", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Encoder / Multilang array property", () => {
+test("Encoder / Multilang array property", () => {
   const input = {
     $id: x.A,
     $type: [x.Item],
@@ -324,7 +324,7 @@ Deno.test("Encoder / Multilang array property", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Encoder / Localized property using a language set in context", () => {
+test("Encoder / Localized property using a language set in context", () => {
   const input = {
     $id: x.A,
     $type: [x.Item],
@@ -347,7 +347,7 @@ Deno.test("Encoder / Localized property using a language set in context", () => 
   evaluate(input, schema, output, { language: "cs", sources: ["dummy"] });
 });
 
-Deno.test("Encoder / One resource multiple schemas", () => {
+test("Encoder / One resource multiple schemas", () => {
   const input = {
     $id: x.A,
     $type: [x.Item],
@@ -387,7 +387,7 @@ Deno.test("Encoder / One resource multiple schemas", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Encoder / Resource with null values", () => {
+test("Encoder / Resource with null values", () => {
   const input = {
     $id: x.A,
     $type: [x.Item],
@@ -439,7 +439,7 @@ Deno.test("Encoder / Resource with null values", () => {
   evaluate(input, schema, output);
 });
 
-Deno.test("Encoder / Entity with a plain schema", () => {
+test("Encoder / Entity with a plain schema", () => {
   const input = {
     $id: x.A,
     string: "LDKit",
@@ -462,7 +462,7 @@ Deno.test("Encoder / Entity with a plain schema", () => {
   assertEquals(encodeEntity(schema, input), ttl(output));
 });
 
-Deno.test("Encoder / Entity with a language set in global options", () => {
+test("Encoder / Entity with a language set in global options", () => {
   const input = {
     $id: x.A,
     language: "CS",

@@ -1,4 +1,4 @@
-import { assert, assertEquals, Comunica } from "../test_deps.ts";
+import { assert, assertEquals, Comunica, test } from "../test_deps.ts";
 
 import { initStore, x } from "../test_utils.ts";
 
@@ -26,7 +26,7 @@ const init = () => {
   return { Entities, assertStore };
 };
 
-Deno.test("E2E / Optional / Insert without optional properties", async () => {
+test("E2E / Optional / Insert without optional properties", async () => {
   const { Entities, assertStore } = init();
 
   await Entities.insert({
@@ -41,7 +41,7 @@ Deno.test("E2E / Optional / Insert without optional properties", async () => {
   `);
 });
 
-Deno.test("E2E / Optional / Insert with optional properties", async () => {
+test("E2E / Optional / Insert with optional properties", async () => {
   const { Entities, assertStore } = init();
 
   await Entities.insert({
@@ -60,7 +60,7 @@ Deno.test("E2E / Optional / Insert with optional properties", async () => {
   `);
 });
 
-Deno.test("E2E / Optional / Set to empty optional array property", async () => {
+test("E2E / Optional / Set to empty optional array property", async () => {
   const { Entities, assertStore } = init();
 
   await Entities.insert({
@@ -88,7 +88,7 @@ Deno.test("E2E / Optional / Set to empty optional array property", async () => {
   `);
 });
 
-Deno.test("E2E / Optional / Add to empty optional array property", async () => {
+test("E2E / Optional / Add to empty optional array property", async () => {
   const { Entities, assertStore } = init();
 
   await Entities.insert({
@@ -116,7 +116,7 @@ Deno.test("E2E / Optional / Add to empty optional array property", async () => {
   `);
 });
 
-Deno.test("E2E / Optional / Unset optional existing property", async () => {
+test("E2E / Optional / Unset optional existing property", async () => {
   const { Entities, assertStore } = init();
 
   await Entities.insert({
@@ -145,7 +145,7 @@ Deno.test("E2E / Optional / Unset optional existing property", async () => {
   `);
 });
 
-Deno.test("E2E / Optional / Unset optional existing array property", async () => {
+test("E2E / Optional / Unset optional existing array property", async () => {
   const { Entities, assertStore } = init();
 
   await Entities.insert({
@@ -174,7 +174,7 @@ Deno.test("E2E / Optional / Unset optional existing array property", async () =>
   `);
 });
 
-Deno.test("E2E / Optional / Unset optional non-existing property", async () => {
+test("E2E / Optional / Unset optional non-existing property", async () => {
   const { Entities, assertStore } = init();
 
   await Entities.insert({
@@ -201,7 +201,7 @@ Deno.test("E2E / Optional / Unset optional non-existing property", async () => {
   `);
 });
 
-Deno.test("E2E / Optional / Should return null for optional property without value", async () => {
+test("E2E / Optional / Should return null for optional property without value", async () => {
   const { Entities, assertStore } = init();
 
   await Entities.insert({
@@ -221,7 +221,7 @@ Deno.test("E2E / Optional / Should return null for optional property without val
   assert(entity.optionalString === null);
 });
 
-Deno.test("E2E / Optional / Should return empty array for optional array property without value", async () => {
+test("E2E / Optional / Should return empty array for optional array property without value", async () => {
   const { Entities, assertStore } = init();
 
   await Entities.insert({
@@ -291,7 +291,7 @@ const nestedStoreContent = `
     x:requiredString "empty" .
 `;
 
-Deno.test("E2E / Optional / Should return entities with any combination of optional properties", async () => {
+test("E2E / Optional / Should return entities with any combination of optional properties", async () => {
   const { options, setStore } = initStore();
   await setStore(nestedStoreContent);
 
@@ -313,21 +313,22 @@ Deno.test("E2E / Optional / Should return entities with any combination of optio
   assertEquals(byId[x.Empty].optionalChild, null);
 });
 
-Deno.test("E2E / Optional / Should not multiply the values of optional properties", async () => {
+test("E2E / Optional / Should not multiply the values of optional properties", async () => {
   const { options, context, setStore } = initStore();
   await setStore(nestedStoreContent);
 
   let query = "";
   await createLens(NestedSchema, {
     ...options,
-    logQuery: (loggedQuery) => query = loggedQuery,
+    logQuery: (loggedQuery) => (query = loggedQuery),
   }).findByIri(x.Full);
 
   const quadStream = await new Comunica().queryQuads(query, context);
   const quads = await quadStream.toArray();
   const distinctQuads = new Set(
-    quads.map((quad) =>
-      `${quad.subject.value} ${quad.predicate.value} ${quad.object.value}`
+    quads.map(
+      (quad) =>
+        `${quad.subject.value} ${quad.predicate.value} ${quad.object.value}`,
     ),
   );
 

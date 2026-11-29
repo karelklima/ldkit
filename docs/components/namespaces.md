@@ -7,17 +7,11 @@ for the best developer experience.
 ```ts
 import { createNamespace } from "ldkit";
 
-const onto = createNamespace(
-  {
-    iri: "http://www.example.com/ontology#",
-    prefix: "onto:",
-    terms: [
-      "object",
-      "predicate",
-      "subject",
-    ],
-  } as const,
-);
+const onto = createNamespace({
+  iri: "http://www.example.com/ontology#",
+  prefix: "onto:",
+  terms: ["object", "predicate", "subject"],
+} as const);
 
 console.log(onto.subject); // prints http://www.example.com/ontology#subject
 console.log(onto.unknown); // TypeScript error! This term does not exist
@@ -45,7 +39,10 @@ console.log(schema.Person); // prints http://schema.org/Person
 > namespaces like this:
 >
 > ```ts
-> import { rdf, schema } from "https://deno.land/x/ldkit@$VERSION/namespaces.ts";
+> import {
+>   rdf,
+>   schema,
+> } from "https://deno.land/x/ldkit@$VERSION/namespaces.ts";
 > ```
 >
 > or directly like:

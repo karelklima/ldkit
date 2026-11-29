@@ -1,13 +1,14 @@
 import { assertEquals, Comunica } from "./test_deps.ts";
 
-const NOLOG = Deno.args.includes("--nolog");
-export const logQuery = NOLOG ? () => {} : console.log;
+// Set LDKIT_TEST_LOG=1 to print the SPARQL queries the tests generate.
+const LOG = Boolean(process.env.LDKIT_TEST_LOG);
+export const logQuery = LOG ? console.log : () => {};
 
 import { DataFactory, N3, type RDF } from "ldkit/rdf";
 import { ldkit, schema, xsd } from "ldkit/namespaces";
-import { Options, type QueryContext } from "ldkit";
+import { type Options, type QueryContext } from "ldkit";
 
-import { Graph } from "../library/rdf.ts";
+import type { Graph } from "../library/rdf.ts";
 
 export type Equals<A, B> = A extends B ? (B extends A ? true : false) : false;
 
@@ -107,13 +108,11 @@ export const createStore = () =>
     factory: DF(),
   });
 
-export const createStoreContext = (
-  store: N3.Store,
-  context?: QueryContext,
-) => ({
-  ...context,
-  sources: [store],
-} as QueryContext);
+export const createStoreContext = (store: N3.Store, context?: QueryContext) =>
+  ({
+    ...context,
+    sources: [store],
+  }) as QueryContext;
 
 export const emptyStore = (store: N3.Store) => {
   const stream = store.removeMatches(null, null, null, null);

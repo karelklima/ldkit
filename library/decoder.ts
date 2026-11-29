@@ -1,5 +1,5 @@
 import type { Options } from "./options.ts";
-import { Graph, IRI, Node, type RDF } from "./rdf.ts";
+import { type Graph, type IRI, type Node, type RDF } from "./rdf.ts";
 import type { ExpandedProperty, ExpandedSchema } from "./schema/mod.ts";
 import { ldkit } from "../namespaces/ldkit.ts";
 import { rdf } from "../namespaces/rdf.ts";
@@ -116,9 +116,10 @@ class Decoder {
     property: ExpandedProperty,
   ) {
     const allTerms = node.get(property["@id"]);
-    const terms = property["@id"] !== rdf.type
-      ? allTerms
-      : allTerms?.filter((term) => term.value !== ldkit.Resource);
+    const terms =
+      property["@id"] !== rdf.type
+        ? allTerms
+        : allTerms?.filter((term) => term.value !== ldkit.Resource);
 
     if (!terms) {
       if (!property["@optional"]) {
@@ -136,33 +137,39 @@ class Decoder {
 
     if (property["@multilang"]) {
       if (property["@array"]) {
-        return terms.reduce((acc, term) => {
-          if (term.termType !== "Literal") {
-            throw new Error(
-              `Property "${propertyKey}" data type mismatch - expected a literal, but received ${term.termType} instead on resource <${nodeIri}>`,
-            );
-          }
-          const language = term.language;
-          if (!acc[language]) {
-            acc[language] = [];
-          }
-          acc[language].push(this.decodeTerm(term));
-          return acc;
-        }, {} as Record<string, string[]>);
+        return terms.reduce(
+          (acc, term) => {
+            if (term.termType !== "Literal") {
+              throw new Error(
+                `Property "${propertyKey}" data type mismatch - expected a literal, but received ${term.termType} instead on resource <${nodeIri}>`,
+              );
+            }
+            const language = term.language;
+            if (!acc[language]) {
+              acc[language] = [];
+            }
+            acc[language].push(this.decodeTerm(term));
+            return acc;
+          },
+          {} as Record<string, string[]>,
+        );
       } else {
-        return terms.reduce((acc, term) => {
-          if (term.termType !== "Literal") {
-            throw new Error(
-              `Property "${propertyKey}" data type mismatch - expected a literal, but received ${term.termType} instead on resource <${nodeIri}>`,
-            );
-          }
-          const language = term.language;
-          if (!acc[language]) {
-            // If there are multiple strings with the same language detected, selecting only the first one
-            acc[language] = this.decodeTerm(term);
-          }
-          return acc;
-        }, {} as Record<string, string>);
+        return terms.reduce(
+          (acc, term) => {
+            if (term.termType !== "Literal") {
+              throw new Error(
+                `Property "${propertyKey}" data type mismatch - expected a literal, but received ${term.termType} instead on resource <${nodeIri}>`,
+              );
+            }
+            const language = term.language;
+            if (!acc[language]) {
+              // If there are multiple strings with the same language detected, selecting only the first one
+              acc[language] = this.decodeTerm(term);
+            }
+            return acc;
+          },
+          {} as Record<string, string>,
+        );
       }
     }
 

@@ -3,6 +3,7 @@ import {
   assertThrows,
   assertTypeSafe,
   type Equals,
+  test,
 } from "./test_deps.ts";
 import { x } from "./test_utils.ts";
 
@@ -17,21 +18,17 @@ import { rdf, xsd } from "ldkit/namespaces";
 import { type SparqlValue } from "ldkit/sparql";
 
 import {
-  ExpandedProperty,
+  type ExpandedProperty,
   type ExpandedSchema,
   expandSchema,
 } from "../library/schema/mod.ts";
-import { IRI } from "../library/rdf.ts";
+import type { IRI } from "../library/rdf.ts";
 
-const ex = createNamespace(
-  {
-    iri: "http://example.org/",
-    prefix: "ex:",
-    terms: [
-      "bigint",
-    ],
-  } as const,
-);
+const ex = createNamespace({
+  iri: "http://example.org/",
+  prefix: "ex:",
+  terms: ["bigint"],
+} as const);
 
 declare module "ldkit" {
   interface CustomDataTypes {
@@ -39,30 +36,34 @@ declare module "ldkit" {
   }
 }
 
-type ArrayUpdate<T> = {
-  $set?: T[];
-  $add?: T[];
-  $remove?: T[];
-} | T[];
+type ArrayUpdate<T> =
+  | {
+      $set?: T[];
+      $add?: T[];
+      $remove?: T[];
+    }
+  | T[];
 
-type PropertySearch<T> = T | {
-  $equals?: T;
-  $not?: T;
-  $contains?: T;
-  $strStarts?: T;
-  $strEnds?: T;
-  $gt?: T;
-  $gte?: T;
-  $lt?: T;
-  $lte?: T;
-  $regex?: string;
-  $langMatches?: string;
-  $in?: T[];
-  $notIn?: T[];
-  $filter?: SparqlValue;
-};
+type PropertySearch<T> =
+  | T
+  | {
+      $equals?: T;
+      $not?: T;
+      $contains?: T;
+      $strStarts?: T;
+      $strEnds?: T;
+      $gt?: T;
+      $gte?: T;
+      $lt?: T;
+      $lte?: T;
+      $regex?: string;
+      $langMatches?: string;
+      $in?: T[];
+      $notIn?: T[];
+      $filter?: SparqlValue;
+    };
 
-Deno.test("Schema / Full schema", () => {
+test("Schema / Full schema", () => {
   type ThingType = {
     $id: string;
     required: string;
@@ -214,7 +215,7 @@ Deno.test("Schema / Full schema", () => {
   assertEquals(expandedSchema, ThingSchema);
 });
 
-Deno.test("Schema / Basic datatypes", () => {
+test("Schema / Basic datatypes", () => {
   const Prototype = {
     default: x.default,
     string: {
@@ -297,7 +298,7 @@ Deno.test("Schema / Basic datatypes", () => {
   assertEquals(expandSchema(Prototype), PrototypeSchema);
 });
 
-Deno.test("Schema / Custom datatypes", () => {
+test("Schema / Custom datatypes", () => {
   const Prototype = {
     bigint: {
       "@id": x.bigint,
@@ -339,7 +340,7 @@ Deno.test("Schema / Custom datatypes", () => {
   assertEquals(expandSchema(Prototype), PrototypeSchema);
 });
 
-Deno.test("Schema / Optional", () => {
+test("Schema / Optional", () => {
   const Prototype = {
     optional: {
       "@id": x.optional,
@@ -382,7 +383,7 @@ Deno.test("Schema / Optional", () => {
   assertEquals(expandSchema(Prototype), PrototypeSchema);
 });
 
-Deno.test("Schema / Array", () => {
+test("Schema / Array", () => {
   const Prototype = {
     array: {
       "@id": x.array,
@@ -439,7 +440,7 @@ Deno.test("Schema / Array", () => {
   assertEquals(expandSchema(Prototype), PrototypeSchema);
 });
 
-Deno.test("Schema / Multilang", () => {
+test("Schema / Multilang", () => {
   const Prototype = {
     multilang: {
       "@id": x.multilang,
@@ -496,7 +497,7 @@ Deno.test("Schema / Multilang", () => {
   assertEquals(expandSchema(Prototype), PrototypeSchema);
 });
 
-Deno.test("Schema / Inverse", () => {
+test("Schema / Inverse", () => {
   const Prototype = {
     isPropertyOf: {
       "@id": x.property,
@@ -538,7 +539,7 @@ Deno.test("Schema / Inverse", () => {
   assertEquals(expandSchema(Prototype), PrototypeSchema);
 });
 
-Deno.test("Schema / Nested schema", () => {
+test("Schema / Nested schema", () => {
   const Prototype = {
     nested: {
       "@id": x.nested,
@@ -597,7 +598,7 @@ Deno.test("Schema / Nested schema", () => {
   assertEquals(expandSchema(Prototype), PrototypeSchema);
 });
 
-Deno.test("Schema / should have at least one property or @type restriction", () => {
+test("Schema / should have at least one property or @type restriction", () => {
   assertThrows(() => {
     expandSchema(undefined as unknown as Schema);
   });
@@ -606,7 +607,7 @@ Deno.test("Schema / should have at least one property or @type restriction", () 
   });
 });
 
-Deno.test("Schema / should expand @type shortcut definition", () => {
+test("Schema / should expand @type shortcut definition", () => {
   const schema = {
     type: "@type",
   } as const;
@@ -614,15 +615,15 @@ Deno.test("Schema / should expand @type shortcut definition", () => {
   assertEquals((expandedSchema["type"] as ExpandedProperty)["@id"], rdf.type);
 });
 
-Deno.test("Schema / should expand @type property definition", () => {
+test("Schema / should expand @type property definition", () => {
   const schema = {
-    "type": { "@id": "@type" },
+    type: { "@id": "@type" },
   } as const;
   const expandedSchema = expandSchema(schema);
   assertEquals((expandedSchema["type"] as ExpandedProperty)["@id"], rdf.type);
 });
 
-Deno.test("Schema / should throw if @inverse @multilang is defined", () => {
+test("Schema / should throw if @inverse @multilang is defined", () => {
   const schema = {
     property: {
       "@id": x.property,
@@ -635,7 +636,7 @@ Deno.test("Schema / should throw if @inverse @multilang is defined", () => {
   });
 });
 
-Deno.test("Schema / should throw if two properties with the same @id are defined", () => {
+test("Schema / should throw if two properties with the same @id are defined", () => {
   const schema = {
     property: {
       "@id": x.property,
@@ -649,7 +650,7 @@ Deno.test("Schema / should throw if two properties with the same @id are defined
   });
 });
 
-Deno.test("Schema / Enum narrows string to literal union", () => {
+test("Schema / Enum narrows string to literal union", () => {
   const Prototype = {
     status: {
       "@id": x.status,
@@ -692,7 +693,7 @@ Deno.test("Schema / Enum narrows string to literal union", () => {
   assertEquals(expandSchema(Prototype), PrototypeSchema);
 });
 
-Deno.test("Schema / Enum with optional and array", () => {
+test("Schema / Enum with optional and array", () => {
   const Prototype = {
     optionalStatus: {
       "@id": x.optionalStatus,
@@ -716,7 +717,7 @@ Deno.test("Schema / Enum with optional and array", () => {
   assertTypeSafe<Equals<I, PrototypeInterface>>();
 });
 
-Deno.test("Schema / Enum is ignored when @type is not a string", () => {
+test("Schema / Enum is ignored when @type is not a string", () => {
   const Prototype = {
     name: {
       "@id": x.name,
@@ -740,7 +741,7 @@ Deno.test("Schema / Enum is ignored when @type is not a string", () => {
   assertTypeSafe<Equals<I, PrototypeInterface>>();
 });
 
-Deno.test("Schema / Enum is ignored when @multilang is set", () => {
+test("Schema / Enum is ignored when @multilang is set", () => {
   const Prototype = {
     label: {
       "@id": x.label,

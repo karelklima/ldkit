@@ -7,21 +7,14 @@ import {
 import { type RDF } from "../rdf.ts";
 import { type SparqlValue } from "./sparql_tag.ts";
 
-type Builders<T extends keyof SparqlQueryBuilder> = Pick<
-  SparqlQueryBuilder,
-  T
->;
+type Builders<T extends keyof SparqlQueryBuilder> = Pick<SparqlQueryBuilder, T>;
 
 class SparqlQueryBuilder extends SparqlBuilder {
-  public OFFSET(
-    number: number,
-  ): Builders<"build"> {
+  public OFFSET(number: number): Builders<"build"> {
     return this.number(number, "OFFSET");
   }
 
-  public LIMIT(
-    number: number,
-  ): Builders<"build" | "OFFSET"> {
+  public LIMIT(number: number): Builders<"build" | "OFFSET"> {
     return this.number(number, "LIMIT");
   }
 
@@ -155,22 +148,19 @@ class SparqlQueryBuilder extends SparqlBuilder {
  * // SELECT DISTINCT ?s WHERE { ?s ?p ?o }
  * ```
  */
-export const SELECT = Object.assign((
-  strings: TemplateStringsArray,
-  ...values: SparqlValue[]
-) => new SparqlQueryBuilder().SELECT(strings, ...values), {
-  DISTINCT: (
-    strings: TemplateStringsArray,
-    ...values: SparqlValue[]
-  ) => new SparqlQueryBuilder().SELECT_DISTINCT(strings, ...values),
-  REDUCED: (
-    strings: TemplateStringsArray,
-    ...values: SparqlValue[]
-  ) => new SparqlQueryBuilder().SELECT_REDUCED(strings, ...values),
-  get ALL() {
-    return new SparqlQueryBuilder().SELECT`*`;
+export const SELECT = Object.assign(
+  (strings: TemplateStringsArray, ...values: SparqlValue[]) =>
+    new SparqlQueryBuilder().SELECT(strings, ...values),
+  {
+    DISTINCT: (strings: TemplateStringsArray, ...values: SparqlValue[]) =>
+      new SparqlQueryBuilder().SELECT_DISTINCT(strings, ...values),
+    REDUCED: (strings: TemplateStringsArray, ...values: SparqlValue[]) =>
+      new SparqlQueryBuilder().SELECT_REDUCED(strings, ...values),
+    get ALL() {
+      return new SparqlQueryBuilder().SELECT`*`;
+    },
   },
-});
+);
 
 /**
  * SPARQL CONSTRUCT query fluent interface
@@ -190,15 +180,14 @@ export const SELECT = Object.assign((
  * // WHERE { ?s ?p ?o }
  * ```
  */
-export const CONSTRUCT = Object.assign((
-  strings: TemplateStringsArray,
-  ...values: SparqlValue[]
-) => new SparqlQueryBuilder().CONSTRUCT(strings, ...values), {
-  WHERE: (
-    strings: TemplateStringsArray,
-    ...values: SparqlValue[]
-  ) => new SparqlQueryBuilder().CONSTRUCT_WHERE(strings, ...values),
-});
+export const CONSTRUCT = Object.assign(
+  (strings: TemplateStringsArray, ...values: SparqlValue[]) =>
+    new SparqlQueryBuilder().CONSTRUCT(strings, ...values),
+  {
+    WHERE: (strings: TemplateStringsArray, ...values: SparqlValue[]) =>
+      new SparqlQueryBuilder().CONSTRUCT_WHERE(strings, ...values),
+  },
+);
 
 /**
  * SPARQL ASK query fluent interface
@@ -211,21 +200,18 @@ export const CONSTRUCT = Object.assign((
  * console.log(query); // ASK { ?s ?p ?o }
  * ```
  */
-export const ASK = Object.assign((
-  strings: TemplateStringsArray,
-  ...values: SparqlValue[]
-) => new SparqlQueryBuilder().ASK(strings, ...values), {
-  FROM: (
-    stringOrNamedNode: string | RDF.NamedNode<string>,
-  ) => new SparqlQueryBuilder().ASK_FROM(stringOrNamedNode),
-  FROM_NAMED: (
-    stringOrNamedNode: string | RDF.NamedNode<string>,
-  ) => new SparqlQueryBuilder().ASK_FROM_NAMED(stringOrNamedNode),
-  WHERE: (
-    strings: TemplateStringsArray,
-    ...values: SparqlValue[]
-  ) => new SparqlQueryBuilder().ASK_WHERE(strings, ...values),
-});
+export const ASK = Object.assign(
+  (strings: TemplateStringsArray, ...values: SparqlValue[]) =>
+    new SparqlQueryBuilder().ASK(strings, ...values),
+  {
+    FROM: (stringOrNamedNode: string | RDF.NamedNode<string>) =>
+      new SparqlQueryBuilder().ASK_FROM(stringOrNamedNode),
+    FROM_NAMED: (stringOrNamedNode: string | RDF.NamedNode<string>) =>
+      new SparqlQueryBuilder().ASK_FROM_NAMED(stringOrNamedNode),
+    WHERE: (strings: TemplateStringsArray, ...values: SparqlValue[]) =>
+      new SparqlQueryBuilder().ASK_WHERE(strings, ...values),
+  },
+);
 
 /**
  * SPARQL DESCRIBE query fluent interface

@@ -90,15 +90,14 @@ class SparqlUpdateBuilder extends SparqlBuilder {
  * // WHERE { ?person <http://xmlns.com/foaf/0.1/firstName> "Jean" }
  * ```
  */
-export const INSERT = Object.assign((
-  strings: TemplateStringsArray,
-  ...values: SparqlValue[]
-) => new SparqlUpdateBuilder().INSERT(strings, ...values), {
-  DATA: (
-    strings: TemplateStringsArray,
-    ...values: SparqlValue[]
-  ) => new SparqlUpdateBuilder().INSERT_DATA(strings, ...values),
-});
+export const INSERT = Object.assign(
+  (strings: TemplateStringsArray, ...values: SparqlValue[]) =>
+    new SparqlUpdateBuilder().INSERT(strings, ...values),
+  {
+    DATA: (strings: TemplateStringsArray, ...values: SparqlValue[]) =>
+      new SparqlUpdateBuilder().INSERT_DATA(strings, ...values),
+  },
+);
 
 /**
  * SPARQL DELETE query fluent interface
@@ -122,19 +121,16 @@ export const INSERT = Object.assign((
  * // WHERE { ?person <http://xmlns.com/foaf/0.1/firstName> "Jean" }
  * ```
  */
-export const DELETE = Object.assign((
-  strings: TemplateStringsArray,
-  ...values: SparqlValue[]
-) => new SparqlUpdateBuilder().DELETE(strings, ...values), {
-  DATA: (
-    strings: TemplateStringsArray,
-    ...values: SparqlValue[]
-  ) => new SparqlUpdateBuilder().DELETE_DATA(strings, ...values),
-  WHERE: (
-    strings: TemplateStringsArray,
-    ...values: SparqlValue[]
-  ) => new SparqlUpdateBuilder().DELETE_WHERE(strings, ...values),
-});
+export const DELETE = Object.assign(
+  (strings: TemplateStringsArray, ...values: SparqlValue[]) =>
+    new SparqlUpdateBuilder().DELETE(strings, ...values),
+  {
+    DATA: (strings: TemplateStringsArray, ...values: SparqlValue[]) =>
+      new SparqlUpdateBuilder().DELETE_DATA(strings, ...values),
+    WHERE: (strings: TemplateStringsArray, ...values: SparqlValue[]) =>
+      new SparqlUpdateBuilder().DELETE_WHERE(strings, ...values),
+  },
+);
 
 /**
  * SPARQL WITH query fluent interface
@@ -160,6 +156,5 @@ export const DELETE = Object.assign((
  * // WHERE { ?person <http://xmlns.com/foaf/0.1/firstName> "Jean" }
  * ```
  */
-export const WITH = (
-  stringOrNamedNode: string | RDF.NamedNode<string>,
-) => new SparqlUpdateBuilder().WITH(stringOrNamedNode);
+export const WITH = (stringOrNamedNode: string | RDF.NamedNode<string>) =>
+  new SparqlUpdateBuilder().WITH(stringOrNamedNode);

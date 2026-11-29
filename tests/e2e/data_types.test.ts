@@ -1,11 +1,11 @@
-import { assert, assertTypeSafe, Equals } from "../test_deps.ts";
+import { assert, assertTypeSafe, type Equals, test } from "../test_deps.ts";
 
 import { initStore, x } from "../test_utils.ts";
 
 import { createLens, type Schema } from "ldkit";
 import { ldkit, rdf, xsd } from "ldkit/namespaces";
 
-Deno.test("Data Type / Boolean / xsd:boolean", async () => {
+test("Data Type / Boolean / xsd:boolean", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -34,7 +34,7 @@ Deno.test("Data Type / Boolean / xsd:boolean", async () => {
   assert(record.property === true);
 });
 
-Deno.test("Data Type / Integer / xsd:integer", async () => {
+test("Data Type / Integer / xsd:integer", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -63,7 +63,7 @@ Deno.test("Data Type / Integer / xsd:integer", async () => {
   assert(record.property === 100);
 });
 
-Deno.test("Data Type / Integer / xsd:long", async () => {
+test("Data Type / Integer / xsd:long", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -92,7 +92,7 @@ Deno.test("Data Type / Integer / xsd:long", async () => {
   assert(record.property === 1000000000000);
 });
 
-Deno.test("Data Type / Integer / xsd:int", async () => {
+test("Data Type / Integer / xsd:int", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -121,7 +121,7 @@ Deno.test("Data Type / Integer / xsd:int", async () => {
   assert(record.property === 1000);
 });
 
-Deno.test("Data Type / Integer / xsd:byte", async () => {
+test("Data Type / Integer / xsd:byte", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -150,7 +150,7 @@ Deno.test("Data Type / Integer / xsd:byte", async () => {
   assert(record.property === 10);
 });
 
-Deno.test("Data Type / Integer / xsd:short", async () => {
+test("Data Type / Integer / xsd:short", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -179,7 +179,7 @@ Deno.test("Data Type / Integer / xsd:short", async () => {
   assert(record.property === 100);
 });
 
-Deno.test("Data Type / Integer / xsd:negativeInteger", async () => {
+test("Data Type / Integer / xsd:negativeInteger", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -208,7 +208,7 @@ Deno.test("Data Type / Integer / xsd:negativeInteger", async () => {
   assert(record.property === -100);
 });
 
-Deno.test("Data Type / Integer / xsd:nonNegativeInteger", async () => {
+test("Data Type / Integer / xsd:nonNegativeInteger", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -237,7 +237,7 @@ Deno.test("Data Type / Integer / xsd:nonNegativeInteger", async () => {
   assert(record.property === 100);
 });
 
-Deno.test("Data Type / Integer / xsd:nonPositiveInteger", async () => {
+test("Data Type / Integer / xsd:nonPositiveInteger", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -266,7 +266,7 @@ Deno.test("Data Type / Integer / xsd:nonPositiveInteger", async () => {
   assert(record.property === -100);
 });
 
-Deno.test("Data Type / Integer / xsd:positiveInteger", async () => {
+test("Data Type / Integer / xsd:positiveInteger", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -295,7 +295,7 @@ Deno.test("Data Type / Integer / xsd:positiveInteger", async () => {
   assert(record.property === 100);
 });
 
-Deno.test("Data Type / Integer / xsd:unsignedByte", async () => {
+test("Data Type / Integer / xsd:unsignedByte", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -324,7 +324,7 @@ Deno.test("Data Type / Integer / xsd:unsignedByte", async () => {
   assert(record.property === 100);
 });
 
-Deno.test("Data Type / Integer / xsd:unsignedInt", async () => {
+test("Data Type / Integer / xsd:unsignedInt", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -353,7 +353,7 @@ Deno.test("Data Type / Integer / xsd:unsignedInt", async () => {
   assert(record.property === 100);
 });
 
-Deno.test("Data Type / Integer / xsd:unsignedLong", async () => {
+test("Data Type / Integer / xsd:unsignedLong", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -382,7 +382,7 @@ Deno.test("Data Type / Integer / xsd:unsignedLong", async () => {
   assert(record.property === 100);
 });
 
-Deno.test("Data Type / Integer / xsd:unsignedShort", async () => {
+test("Data Type / Integer / xsd:unsignedShort", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -411,7 +411,7 @@ Deno.test("Data Type / Integer / xsd:unsignedShort", async () => {
   assert(record.property === 100);
 });
 
-Deno.test("Data Type / Double / xsd:double", async () => {
+test("Data Type / Double / xsd:double", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -440,7 +440,7 @@ Deno.test("Data Type / Double / xsd:double", async () => {
   assert(record.property === 10.5);
 });
 
-Deno.test("Data Type / Double / xsd:decimal", async () => {
+test("Data Type / Double / xsd:decimal", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -469,7 +469,7 @@ Deno.test("Data Type / Double / xsd:decimal", async () => {
   assert(record.property === 10.5);
 });
 
-Deno.test("Data Type / Double / xsd:float", async () => {
+test("Data Type / Double / xsd:float", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -498,7 +498,7 @@ Deno.test("Data Type / Double / xsd:float", async () => {
   assert(record.property === 10.5);
 });
 
-Deno.test("Data Type / String / xsd:string", async () => {
+test("Data Type / String / xsd:string", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -527,7 +527,7 @@ Deno.test("Data Type / String / xsd:string", async () => {
   assert(record.property === "abc");
 });
 
-Deno.test("Data Type / String / xsd:normalizedString", async () => {
+test("Data Type / String / xsd:normalizedString", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -556,7 +556,7 @@ Deno.test("Data Type / String / xsd:normalizedString", async () => {
   assert(record.property === "abc");
 });
 
-Deno.test("Data Type / String / xsd:anyURI", async () => {
+test("Data Type / String / xsd:anyURI", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -585,7 +585,7 @@ Deno.test("Data Type / String / xsd:anyURI", async () => {
   assert(record.property === "http://example.com");
 });
 
-Deno.test("Data Type / String / xsd:base64Binary", async () => {
+test("Data Type / String / xsd:base64Binary", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -614,7 +614,7 @@ Deno.test("Data Type / String / xsd:base64Binary", async () => {
   assert(record.property === "SGVsbG8gd29ybGQ=");
 });
 
-Deno.test("Data Type / String / xsd:language", async () => {
+test("Data Type / String / xsd:language", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -643,7 +643,7 @@ Deno.test("Data Type / String / xsd:language", async () => {
   assert(record.property === "en");
 });
 
-Deno.test("Data Type / String / xsd:Name", async () => {
+test("Data Type / String / xsd:Name", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -672,7 +672,7 @@ Deno.test("Data Type / String / xsd:Name", async () => {
   assert(record.property === "name");
 });
 
-Deno.test("Data Type / String / xsd:NCName", async () => {
+test("Data Type / String / xsd:NCName", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -701,7 +701,7 @@ Deno.test("Data Type / String / xsd:NCName", async () => {
   assert(record.property === "ncname");
 });
 
-Deno.test("Data Type / String / xsd:NMTOKEN", async () => {
+test("Data Type / String / xsd:NMTOKEN", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -730,7 +730,7 @@ Deno.test("Data Type / String / xsd:NMTOKEN", async () => {
   assert(record.property === "nmtoken");
 });
 
-Deno.test("Data Type / String / xsd:token", async () => {
+test("Data Type / String / xsd:token", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -759,7 +759,7 @@ Deno.test("Data Type / String / xsd:token", async () => {
   assert(record.property === "token");
 });
 
-Deno.test("Data Type / String / xsd:hexBinary", async () => {
+test("Data Type / String / xsd:hexBinary", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -788,7 +788,7 @@ Deno.test("Data Type / String / xsd:hexBinary", async () => {
   assert(record.property === "48656C6C6F");
 });
 
-Deno.test("Data Type / String / xsd:time", async () => {
+test("Data Type / String / xsd:time", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -817,7 +817,7 @@ Deno.test("Data Type / String / xsd:time", async () => {
   assert(record.property === "00:00:00");
 });
 
-Deno.test("Data Type / String / xsd:duration", async () => {
+test("Data Type / String / xsd:duration", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -846,7 +846,7 @@ Deno.test("Data Type / String / xsd:duration", async () => {
   assert(record.property === "P2Y6M5DT12H35M30S");
 });
 
-Deno.test("Data Type / Date / xsd:dateTime", async () => {
+test("Data Type / Date / xsd:dateTime", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -878,7 +878,7 @@ Deno.test("Data Type / Date / xsd:dateTime", async () => {
   );
 });
 
-Deno.test("Data Type / Date / xsd:date", async () => {
+test("Data Type / Date / xsd:date", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -910,7 +910,7 @@ Deno.test("Data Type / Date / xsd:date", async () => {
   );
 });
 
-Deno.test("Data Type / Date / xsd:gDay", async () => {
+test("Data Type / Date / xsd:gDay", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -939,7 +939,7 @@ Deno.test("Data Type / Date / xsd:gDay", async () => {
   assert(record.property.getTime() === new Date(0, 0, 17).getTime());
 });
 
-Deno.test("Data Type / Date / xsd:gMonthDay", async () => {
+test("Data Type / Date / xsd:gMonthDay", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -968,7 +968,7 @@ Deno.test("Data Type / Date / xsd:gMonthDay", async () => {
   assert(record.property.getTime() === new Date(0, 2, 17).getTime());
 });
 
-Deno.test("Data Type / Date / xsd:gYear", async () => {
+test("Data Type / Date / xsd:gYear", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -997,7 +997,7 @@ Deno.test("Data Type / Date / xsd:gYear", async () => {
   assert(record.property.getTime() === Date.UTC(2012, 0, 1));
 });
 
-Deno.test("Data Type / Date / xsd:gYearMonth", async () => {
+test("Data Type / Date / xsd:gYearMonth", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     property: {
@@ -1026,7 +1026,7 @@ Deno.test("Data Type / Date / xsd:gYearMonth", async () => {
   assert(record.property.getTime() === new Date(2012, 2, 1).getTime());
 });
 
-Deno.test("Data Type / Iri / ldkit:IRI", async () => {
+test("Data Type / Iri / ldkit:IRI", async () => {
   const { options, assertStore } = initStore();
   const ResourceSchema = {
     type: {

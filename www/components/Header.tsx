@@ -17,7 +17,10 @@ export function Header() {
 function Logo() {
   return (
     <h1 class="text-2xl flex shrink-0 items-center font-black">
-      <a href="/" class="flex items-center hover:text-gray-700 dark:hover:text-white pr-4">
+      <a
+        href="/"
+        class="flex items-center hover:text-gray-700 dark:hover:text-white pr-4"
+      >
         <IconLDkit />
         <span class="pb-1 pl-2">LDkit</span>
       </a>
@@ -61,7 +64,12 @@ function Link({
   const active = section ? path.startsWith(section) : path === url;
   return (
     <li>
-      <a href={url} class={linkClass} aria-label={label} data-active={active || undefined}>
+      <a
+        href={url}
+        class={linkClass}
+        aria-label={label}
+        data-active={active || undefined}
+      >
         {children}
       </a>
     </li>

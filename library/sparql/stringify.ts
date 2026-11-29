@@ -34,9 +34,9 @@ export const literal = (term: RDF.Literal) => {
 };
 
 const quad = (term: RDF.BaseQuad) => {
-  const triple = `${stringify(term.subject)} ${stringify(term.predicate)} ${
-    stringify(term.object)
-  } .`;
+  const triple = `${stringify(term.subject)} ${stringify(term.predicate)} ${stringify(
+    term.object,
+  )} .`;
 
   if (term.graph.equals(DefaultGraph.INSTANCE)) {
     return triple;

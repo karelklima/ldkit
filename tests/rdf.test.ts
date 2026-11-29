@@ -1,10 +1,10 @@
-import { assert, assertEquals } from "./test_deps.ts";
+import { assert, assertEquals, test } from "./test_deps.ts";
 
 import { DataFactory, type RDF } from "ldkit/rdf";
 
-import { BindingsFactory, QuadFactory, RDFJSON } from "../library/rdf.ts";
+import { BindingsFactory, QuadFactory, type RDFJSON } from "../library/rdf.ts";
 
-Deno.test("RDF / Quad Factory", () => {
+test("RDF / Quad Factory", () => {
   const df = new DataFactory();
   const quadFactory = new QuadFactory(df);
 
@@ -28,7 +28,7 @@ Deno.test("RDF / Quad Factory", () => {
   );
 });
 
-Deno.test("RDF / Bindings Factory", () => {
+test("RDF / Bindings Factory", () => {
   const df = new DataFactory();
   const bindingsFactory = new BindingsFactory(df);
 
@@ -51,10 +51,8 @@ Deno.test("RDF / Bindings Factory", () => {
 
   equalBindings(
     {
-      "var": { type: "literal", value: "v" },
+      var: { type: "literal", value: "v" },
     },
-    [
-      ["var", df.literal("v")],
-    ],
+    [["var", df.literal("v")]],
   );
 });

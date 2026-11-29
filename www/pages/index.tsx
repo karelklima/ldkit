@@ -14,8 +14,13 @@ export default function Home() {
           for <span class="text-red-800">TypeScript</span> developers
         </p>
         <div class="flex flex-row">
-          <pre class="py-4 md:py-6 px-6 bg-gray-800 text-white rounded-l-lg">npm i ldkit</pre>
-          <a href="/docs/about-ldkit/" class="block bg-red-800 rounded-r-lg text-white p-4 md:p-6">
+          <pre class="py-4 md:py-6 px-6 bg-gray-800 text-white rounded-l-lg">
+            npm i ldkit
+          </pre>
+          <a
+            href="/docs/about-ldkit/"
+            class="block bg-red-800 rounded-r-lg text-white p-4 md:p-6"
+          >
             <IconArrowRight />
           </a>
         </div>
@@ -75,17 +80,22 @@ function Steps() {
   return (
     <div class="mt-10 md:mt-20 grid md:grid-cols-2 gap-2 md:gap-0">
       <div>
-        <h2 class="pb-5 text-2xl md:text-4xl font-black">1. Create data schema</h2>
+        <h2 class="pb-5 text-2xl md:text-4xl font-black">
+          1. Create data schema
+        </h2>
         <p class="md:mx-10 md:text-xl">
-          Specify entities to retrieve and their properties. Various data types, optional
-          properties, arrays and language annotated literals are supported.
+          Specify entities to retrieve and their properties. Various data types,
+          optional properties, arrays and language annotated literals are
+          supported.
         </p>
       </div>
       <div class="pb-4">
         <Code source={step2Markdown} />
       </div>
       <div>
-        <h2 class="pb-5 text-2xl md:text-4xl font-black">2. Set up data source</h2>
+        <h2 class="pb-5 text-2xl md:text-4xl font-black">
+          2. Set up data source
+        </h2>
         <p class="md:mx-10 md:text-xl">
           Use a SPARQL query endpoint, or any other RDF data source.
         </p>
@@ -96,8 +106,8 @@ function Steps() {
       <div>
         <h2 class="pb-5 text-2xl md:text-4xl font-black">3. Fetch data!</h2>
         <p class="md:mx-10 md:text-xl">
-          Convert data Schema to a Lens and fetch data with one line of code. Data gets transformed
-          from RDF to native TypeScript automatically.
+          Convert data Schema to a Lens and fetch data with one line of code.
+          Data gets transformed from RDF to native TypeScript automatically.
         </p>
       </div>
       <div class="pb-4">

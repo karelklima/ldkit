@@ -43,7 +43,9 @@ function internalUrl(href: string, page: string): URL | undefined {
 }
 
 export async function findBrokenLinks(dir: string): Promise<BrokenLink[]> {
-  const files = (await readdir(dir, { recursive: true })).filter((f) => f.endsWith(".html"));
+  const files = (await readdir(dir, { recursive: true })).filter((f) =>
+    f.endsWith(".html"),
+  );
 
   const idCache = new Map<string, Set<string>>();
   const idsOf = async (file: string) => {
@@ -60,13 +62,17 @@ export async function findBrokenLinks(dir: string): Promise<BrokenLink[]> {
   for (const file of files) {
     const page = pageUrl(relative(dir, join(dir, file)));
     const html = await readFile(join(dir, file), "utf8");
-    for (const [, tag, attributes] of html.matchAll(/<([a-zA-Z][\w-]*)\b([^>]*)>/g)) {
+    for (const [, tag, attributes] of html.matchAll(
+      /<([a-zA-Z][\w-]*)\b([^>]*)>/g,
+    )) {
       for (const [, , href] of attributes.matchAll(/\s(href|src)="([^"]*)"/g)) {
         if (!href || href === "#") continue;
         const url = internalUrl(href, page);
         if (!url) continue;
 
-        const target = href.startsWith("#") ? join(dir, file) : resolveFile(dir, url.pathname);
+        const target = href.startsWith("#")
+          ? join(dir, file)
+          : resolveFile(dir, url.pathname);
         if (!target) {
           broken.push({ page, href, reason: "missing file" });
           continue;

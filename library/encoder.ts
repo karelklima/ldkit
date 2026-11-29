@@ -122,11 +122,7 @@ class Encoder {
     return this.output;
   }
 
-  push(
-    s: RDF.Quad_Subject,
-    p: RDF.Quad_Predicate,
-    o: RDF.Quad_Object,
-  ) {
+  push(s: RDF.Quad_Subject, p: RDF.Quad_Predicate, o: RDF.Quad_Object) {
     this.output.push(this.df.quad(s, p, o));
   }
 
@@ -194,8 +190,8 @@ class Encoder {
       const multiValue = value as unknown as Record<string, unknown>;
       Object.keys(multiValue).forEach((language) => {
         const languageValue: string[] = Array.isArray(multiValue[language])
-          ? multiValue[language] as string[]
-          : [multiValue[language]] as string[];
+          ? (multiValue[language] as string[])
+          : ([multiValue[language]] as string[]);
         languageValue.forEach((singleValue) => {
           this.push(
             nodeId,

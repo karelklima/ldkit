@@ -1,10 +1,10 @@
-import { assertEquals, Comunica } from "../test_deps.ts";
+import { assertEquals, Comunica, test } from "../test_deps.ts";
 
 import { createStore } from "../test_utils.ts";
 
 import { sparql } from "ldkit/sparql";
 
-Deno.test("E2E / SPARQL numbers / Interpolated numbers are valid literals", async () => {
+test("E2E / SPARQL numbers / Interpolated numbers are valid literals", async () => {
   const engine = new Comunica();
   const context = { sources: [createStore()] };
 

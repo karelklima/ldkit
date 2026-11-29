@@ -1,9 +1,9 @@
 import type {
   IQueryContextCommon,
   QuerySourceUnidentified,
-} from "npm:@comunica/types@^5";
+} from "@comunica/types";
 
-import { RDF } from "../rdf.ts";
+import type { RDF } from "../rdf.ts";
 
 /**
  * A set of context entries that can be passed to a query engine,
@@ -21,10 +21,9 @@ import { RDF } from "../rdf.ts";
  * await engine.queryBoolean("ASK { ?s ?p ?o }", context);
  * ```
  */
-export type QueryContext =
-  & RDF.QueryStringContext
-  & RDF.QuerySourceContext<QuerySourceUnidentified>
-  & IQueryContextCommon;
+export type QueryContext = RDF.QueryStringContext &
+  RDF.QuerySourceContext<QuerySourceUnidentified> &
+  IQueryContextCommon;
 
 /**
  * Interface of a query engine compatible with LDkit

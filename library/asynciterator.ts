@@ -1,10 +1,10 @@
-import { AsyncIterator } from "npm:asynciterator@^3";
+import { AsyncIterator } from "asynciterator";
 
 export {
   ArrayIterator,
   type AsyncIterator,
   MappingIterator,
-} from "npm:asynciterator@^3";
+} from "asynciterator";
 
 type TreeNode<T> = {
   [property: string]: T[] | TreeNode<T>;
@@ -12,20 +12,22 @@ type TreeNode<T> = {
 
 export type Tree<T> = T[] | TreeNode<T>;
 
-type Subtree<T> = {
-  type: "node";
-  tree: TreeNode<T>;
-  parent?: Subtree<T>;
-  items: string[];
-  path: string[];
-  index: number;
-} | {
-  type: "leaf";
-  parent?: Subtree<T>;
-  items: T[];
-  path: string[];
-  index: number;
-};
+type Subtree<T> =
+  | {
+      type: "node";
+      tree: TreeNode<T>;
+      parent?: Subtree<T>;
+      items: string[];
+      path: string[];
+      index: number;
+    }
+  | {
+      type: "leaf";
+      parent?: Subtree<T>;
+      items: T[];
+      path: string[];
+      index: number;
+    };
 
 export class TreeIterator<T> extends AsyncIterator<[...string[], T]> {
   private _tree: Tree<T>;

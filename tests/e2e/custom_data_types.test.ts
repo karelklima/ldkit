@@ -1,4 +1,4 @@
-import { assert, assertTypeSafe, Equals } from "../test_deps.ts";
+import { assert, assertTypeSafe, type Equals, test } from "../test_deps.ts";
 
 import { initStore, x } from "../test_utils.ts";
 
@@ -9,20 +9,17 @@ import {
   type Schema,
 } from "ldkit";
 
-const geo = createNamespace(
-  {
-    iri: "http://www.opengis.net/ont/geosparql#",
-    prefix: "geo:",
-    terms: [
-      "Geometry",
-      "asWKT",
-      "wktLiteral",
-    ],
-  } as const,
-);
+const geo = createNamespace({
+  iri: "http://www.opengis.net/ont/geosparql#",
+  prefix: "geo:",
+  terms: ["Geometry", "asWKT", "wktLiteral"],
+} as const);
 
 class Point {
-  constructor(public long: number, public lat: number) {}
+  constructor(
+    public long: number,
+    public lat: number,
+  ) {}
 
   static fromWKT(wkt: string): Point {
     const match = wkt.match(/POINT\(([^ ]+) ([^ ]+)\)/);
@@ -44,7 +41,7 @@ declare module "ldkit" {
   }
 }
 
-Deno.test("Custom Data Type / Point / geo:wktLiteral", async () => {
+test("Custom Data Type / Point / geo:wktLiteral", async () => {
   registerDataHandler(
     geo.wktLiteral,
     (literalValue: string) => Point.fromWKT(literalValue),

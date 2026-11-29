@@ -14,16 +14,11 @@ a list of movies:
 import { type Context, createLens, createNamespace } from "ldkit";
 
 // Create a custom namespace
-const ns = createNamespace(
-  {
-    "iri": "http://ns/",
-    "prefix": "ns",
-    "terms": [
-      "name",
-      "movie",
-    ],
-  } as const,
-);
+const ns = createNamespace({
+  iri: "http://ns/",
+  prefix: "ns",
+  terms: ["name", "movie"],
+} as const);
 
 // Create a schema
 const DirectorSchema = {
@@ -105,15 +100,18 @@ await Directors.insert({
   movies: ["Fight Club", "The Social Network"],
 });
 
-await Directors.update({
-  $id: "https://Quentin_Tarantino",
-  movies: {
-    $set: ["Inglorious Basterds"],
+await Directors.update(
+  {
+    $id: "https://Quentin_Tarantino",
+    movies: {
+      $set: ["Inglorious Basterds"],
+    },
   },
-}, {
-  $id: "https://David_Fincher",
-  movies: {
-    $add: ["The Curious Case of Benjamin Button"],
+  {
+    $id: "https://David_Fincher",
+    movies: {
+      $add: ["The Curious Case of Benjamin Button"],
+    },
   },
-});
+);
 ```

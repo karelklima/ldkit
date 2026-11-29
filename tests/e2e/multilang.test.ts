@@ -1,4 +1,4 @@
-import { assert, assertEquals } from "../test_deps.ts";
+import { assert, assertEquals, test } from "../test_deps.ts";
 
 import { initStore, ttl, x } from "../test_utils.ts";
 
@@ -20,7 +20,7 @@ const init = () => {
   return { assertStore, options };
 };
 
-Deno.test("E2E / Multilang / Read multilang strings", async () => {
+test("E2E / Multilang / Read multilang strings", async () => {
   const { options } = init();
 
   const DirectorSchema = {
@@ -41,7 +41,7 @@ Deno.test("E2E / Multilang / Read multilang strings", async () => {
   assertEquals(result.name.zh, "昆汀·塔伦蒂诺");
 });
 
-Deno.test("E2E / Multilang / Write multilang strings", async () => {
+test("E2E / Multilang / Write multilang strings", async () => {
   const { options } = init();
 
   const DirectorSchema = {
@@ -70,7 +70,7 @@ Deno.test("E2E / Multilang / Write multilang strings", async () => {
   assertEquals(result.name.zh, undefined);
 });
 
-Deno.test("E2E / Multilang / Read multilang array strings", async () => {
+test("E2E / Multilang / Read multilang array strings", async () => {
   const { options } = init();
 
   const DirectorSchema = {

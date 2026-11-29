@@ -1,0 +1,57 @@
+{
+  "name": "ldkit",
+  "version": "2.10.2",
+  "description": "LDkit, a Linked Data query toolkit for TypeScript developers",
+  "keywords": [
+    "linked data",
+    "rdf",
+    "sparql"
+  ],
+  "homepage": "https://ldkit.io",
+  "bugs": {
+    "url": "https://github.com/karelklima/ldkit/issues"
+  },
+  "license": "MIT",
+  "author": "Karel Klima <karelklima@gmail.com> (https://karelklima.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karelklima/ldkit.git"
+  },
+  "workspaces": [
+    "www"
+  ],
+  "type": "module",
+  "scripts": {
+    "check": "vp check",
+    "test": "vp test",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@comunica/types": "^5",
+    "@rdfjs/types": "^2",
+    "@shexjs/parser": "1.0.0-alpha.28",
+    "@types/n3": "^1",
+    "asynciterator": "^3",
+    "commander": "^13.1.0",
+    "jsonld-context-parser": "^3",
+    "n3": "^1",
+    "rdf-data-factory": "^2",
+    "rdf-literal": "^2",
+    "rdf-string": "^2",
+    "readable-from-web": "^1"
+  },
+  "devDependencies": {
+    "@comunica/query-sparql-rdfjs-lite": "^5.5.1",
+    "@types/node": "^26.6.11",
+    "tsafe": "^1.8.12",
+    "typescript": "^6.0.3",
+    "vite-plus": "^1.8.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vitest": "5.1.1"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

@@ -12,16 +12,12 @@ console.log("Reading file", inputFile);
 
 const fileText = Deno.readTextFileSync(inputFile);
 
-const escapedNamespace = namespace.replaceAll("/", "\\/").replaceAll(
-  ".",
-  "\\.",
-);
+const escapedNamespace = namespace
+  .replaceAll("/", "\\/")
+  .replaceAll(".", "\\.");
 const pattern = `(<|")(${escapedNamespace})([a-zA-Z0-9_]+)(>|")`;
 console.log(pattern);
-const extractRegex = new RegExp(
-  pattern,
-  "g",
-);
+const extractRegex = new RegExp(pattern, "g");
 
 const terms = new Set<string>();
 

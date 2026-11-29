@@ -1,4 +1,4 @@
-import { assertEquals } from "./test_deps.ts";
+import { assertEquals, test } from "./test_deps.ts";
 
 import { initStore, x } from "./test_utils.ts";
 
@@ -40,19 +40,25 @@ const init = () => {
   return { store, options };
 };
 
-Deno.test("Lens / Graph scoping / find() only sees the configured graph", async () => {
+test("Lens / Graph scoping / find() only sees the configured graph", async () => {
   const { options } = init();
 
   const inA = createLens(Item, { ...options, defaultGraph: graphA });
   const resultsA = await inA.find();
-  assertEquals(resultsA.map((r) => r.label), ["in graph A"]);
+  assertEquals(
+    resultsA.map((r) => r.label),
+    ["in graph A"],
+  );
 
   const inB = createLens(Item, { ...options, defaultGraph: graphB });
   const resultsB = await inB.find();
-  assertEquals(resultsB.map((r) => r.label), ["in graph B"]);
+  assertEquals(
+    resultsB.map((r) => r.label),
+    ["in graph B"],
+  );
 });
 
-Deno.test("Lens / Graph scoping / find() without a graph option sees neither named graph", async () => {
+test("Lens / Graph scoping / find() without a graph option sees neither named graph", async () => {
   const { options } = init();
 
   const unscoped = createLens(Item, options);
@@ -61,7 +67,7 @@ Deno.test("Lens / Graph scoping / find() without a graph option sees neither nam
   assertEquals(results, []);
 });
 
-Deno.test("Lens / Graph scoping / find(where) is scoped to the configured graph", async () => {
+test("Lens / Graph scoping / find(where) is scoped to the configured graph", async () => {
   const { options } = init();
 
   const inA = createLens(Item, { ...options, defaultGraph: graphA });
@@ -70,10 +76,13 @@ Deno.test("Lens / Graph scoping / find(where) is scoped to the configured graph"
 
   const inB = createLens(Item, { ...options, defaultGraph: graphB });
   const resultsB = await inB.find({ where: { label: "in graph B" } });
-  assertEquals(resultsB.map((r) => r.label), ["in graph B"]);
+  assertEquals(
+    resultsB.map((r) => r.label),
+    ["in graph B"],
+  );
 });
 
-Deno.test("Lens / Graph scoping / findByIri is scoped to the configured graph", async () => {
+test("Lens / Graph scoping / findByIri is scoped to the configured graph", async () => {
   const { options } = init();
 
   const inA = createLens(Item, { ...options, defaultGraph: graphA });
@@ -84,7 +93,7 @@ Deno.test("Lens / Graph scoping / findByIri is scoped to the configured graph", 
   assertEquals((await inB.findByIri(x.ItemB))?.label, "in graph B");
 });
 
-Deno.test("Lens / Graph scoping / count() is scoped to the configured graph", async () => {
+test("Lens / Graph scoping / count() is scoped to the configured graph", async () => {
   const { options } = init();
 
   const inA = createLens(Item, { ...options, defaultGraph: graphA });
@@ -101,7 +110,7 @@ Deno.test("Lens / Graph scoping / count() is scoped to the configured graph", as
   assertEquals(await unscoped.count(), 0);
 });
 
-Deno.test("Lens / Graph scoping / update() only matches entities in the configured graph", async () => {
+test("Lens / Graph scoping / update() only matches entities in the configured graph", async () => {
   const { options } = init();
 
   const inA = createLens(Item, { ...options, defaultGraph: graphA });
@@ -119,7 +128,7 @@ Deno.test("Lens / Graph scoping / update() only matches entities in the configur
   assertEquals(renamed?.label, "renamed via graph B");
 });
 
-Deno.test("Lens / Graph scoping / delete() only matches entities in the configured graph", async () => {
+test("Lens / Graph scoping / delete() only matches entities in the configured graph", async () => {
   const { options } = init();
 
   const inA = createLens(Item, { ...options, defaultGraph: graphA });
@@ -133,7 +142,7 @@ Deno.test("Lens / Graph scoping / delete() only matches entities in the configur
   assertEquals(await inB.findByIri(x.ItemB), null);
 });
 
-Deno.test("Lens / Graph scoping / insert() writes into the configured graph", async () => {
+test("Lens / Graph scoping / insert() writes into the configured graph", async () => {
   const { options } = init();
 
   const inA = createLens(Item, { ...options, defaultGraph: graphA });
@@ -147,7 +156,7 @@ Deno.test("Lens / Graph scoping / insert() writes into the configured graph", as
   assertEquals(await inB.findByIri(x.ItemC), null);
 });
 
-Deno.test("Lens / Graph scoping / insertData()/deleteData() target the configured graph", async () => {
+test("Lens / Graph scoping / insertData()/deleteData() target the configured graph", async () => {
   const { options } = init();
 
   const inA = createLens(Item, { ...options, defaultGraph: graphA });
@@ -173,7 +182,7 @@ Deno.test("Lens / Graph scoping / insertData()/deleteData() target the configure
   assertEquals(await inA.findByIri(x.ItemC), null);
 });
 
-Deno.test("Lens / Graph scoping / insertData() only fills in a graph for quads that don't already have one", async () => {
+test("Lens / Graph scoping / insertData() only fills in a graph for quads that don't already have one", async () => {
   const { store, options } = init();
 
   const inA = createLens(Item, { ...options, defaultGraph: graphA });

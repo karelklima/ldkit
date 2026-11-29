@@ -69,7 +69,7 @@ export class QueryEngine implements IQueryEngine {
     return fetchFn(endpoint, {
       method: "POST",
       headers: {
-        "accept": responseType,
+        accept: responseType,
         "content-type": `${requestType}; charset=UTF-8`,
       },
       body,
@@ -120,10 +120,7 @@ export class QueryEngine implements IQueryEngine {
    * @param context Engine context
    * @returns Boolean result
    */
-  public queryBoolean(
-    query: string,
-    context?: QueryContext,
-  ): Promise<boolean> {
+  public queryBoolean(query: string, context?: QueryContext): Promise<boolean> {
     return this.queryAndResolve("boolean", query, context);
   }
 
@@ -148,10 +145,7 @@ export class QueryEngine implements IQueryEngine {
    * @param context Engine context
    * @returns Nothing
    */
-  async queryVoid(
-    query: string,
-    context?: QueryContext,
-  ): Promise<void> {
+  async queryVoid(query: string, context?: QueryContext): Promise<void> {
     await this.query(
       query,
       "application/sparql-update",

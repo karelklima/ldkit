@@ -21,7 +21,8 @@ import { schema } from "ldkit/namespaces";
 const PersonSchema = {
   "@type": schema.Person, // setting `@type` is required
   name: schema.name, // retrieve property `schema.name` and alias it as `name`
-  birthDate: { // retrieve property `schema.birthDate` and alias it as `birthDate`
+  birthDate: {
+    // retrieve property `schema.birthDate` and alias it as `birthDate`
     "@id": schema.birthDate,
     "@type": xsd.date,
   },
