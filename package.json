@@ -18,9 +18,16 @@
     "url": "git+https://github.com/karelklima/ldkit.git"
   },
   "workspaces": [
-    "www"
+    "www",
+    "performance/*"
   ],
   "type": "module",
+  "exports": {
+    ".": "./mod.ts",
+    "./namespaces": "./namespaces.ts",
+    "./rdf": "./rdf.ts",
+    "./sparql": "./sparql.ts"
+  },
   "scripts": {
     "build": "vp pack",
     "check:package": "publint dist && attw --pack dist --profile esm-only",

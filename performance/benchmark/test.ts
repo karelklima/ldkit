@@ -1,6 +1,8 @@
+import { writeFileSync } from "node:fs";
+
 import { createLens, type Schema } from "ldkit";
 
-import { directQuery, QUERY_SOURCE } from "./common.ts";
+import { confirm, directQuery, QUERY_SOURCE } from "./common.ts";
 import { createSchema } from "./mocks.ts";
 
 console.log(
@@ -12,13 +14,11 @@ console.log(
 
 console.log(`Repository URL: ${QUERY_SOURCE}`);
 
-const shouldProceed = confirm(
-  "Do you want to proceed?",
-);
+const shouldProceed = await confirm("Do you want to proceed?");
 
 if (!shouldProceed) {
   console.log("Aborted.");
-  Deno.exit(0);
+  process.exit(0);
 }
 
 type TestSetup = [number, number, number];
@@ -47,7 +47,7 @@ console.log("Running simple and object and array mixed properties test...");
 await test([1, 1, 1], [1, 1, 1]);
 
 console.log("RESULTS", results);
-Deno.writeTextFileSync("results.json", JSON.stringify(results, null, 2));
+writeFileSync("results.json", JSON.stringify(results, null, 2));
 console.log("DONE");
 console.log("Results saved to results.json");
 

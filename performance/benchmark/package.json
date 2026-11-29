@@ -1,0 +1,15 @@
+{
+  "name": "ldkit-performance-benchmark",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "populate": "node populate.ts",
+    "benchmark": "node test.ts",
+    "csv": "node csv.ts",
+    "csv:overhead": "node csv_overhead.ts",
+    "overhead": "node overhead.ts"
+  },
+  "dependencies": {
+    "ldkit": "file:../.."
+  }
+}

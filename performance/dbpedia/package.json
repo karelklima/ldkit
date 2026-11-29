@@ -1,0 +1,13 @@
+{
+  "name": "ldkit-performance-dbpedia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scenario1": "node scenario1.ts",
+    "scenario2": "node scenario2.ts",
+    "scenario3": "node scenario3.ts"
+  },
+  "dependencies": {
+    "ldkit": "file:../.."
+  }
+}

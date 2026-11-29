@@ -4,9 +4,9 @@ import { defineConfig } from "vite-plus";
 
 const source = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
-// Not checked: the examples and benchmarks are separate projects, dist/ and
-// www/dist/ are build output.
-const IGNORE = ["examples/**", "performance/**", "dist/**", "www/dist/**"];
+// Not checked: the examples are standalone projects, dist/ and www/dist/ are
+// build output.
+const IGNORE = ["examples/**", "dist/**", "www/dist/**"];
 
 // Deno scripts, excluded in tsconfig.json too
 const DENO_SCRIPTS = [
@@ -14,13 +14,16 @@ const DENO_SCRIPTS = [
   "scripts/extract_namespace.ts",
 ];
 
-// Public entry points of the package: sub-path → source file name
-const ENTRY_POINTS = {
-  ".": "mod",
-  "./namespaces": "namespaces",
-  "./rdf": "rdf",
-  "./sparql": "sparql",
-};
+const ROOT_PACKAGE = JSON.parse(readFileSync(source("./package.json"), "utf8"));
+
+// Public entry points of the package: sub-path → name of the source file and
+// of the built file. They come from the `exports` of the root package.json,
+// which point at the sources, e.g. "./namespaces": "./namespaces.ts".
+const ENTRY_POINTS = Object.fromEntries(
+  Object.entries(ROOT_PACKAGE.exports as Record<string, string>).map(
+    ([path, file]) => [path, file.replace(/^\.\/(.*)\.ts$/, "$1")],
+  ),
+);
 
 const OUT_DIR = "dist";
 
@@ -44,11 +47,10 @@ const PUBLISHED_FIELDS = [
  * The version comes from `LDKIT_VERSION`, set from the git tag when publishing.
  */
 function writePackageJson() {
-  const root = JSON.parse(readFileSync(source("./package.json"), "utf8"));
   const pkg: Record<string, unknown> = {};
   for (const field of PUBLISHED_FIELDS) {
-    if (field in root) {
-      pkg[field] = root[field];
+    if (field in ROOT_PACKAGE) {
+      pkg[field] = ROOT_PACKAGE[field];
     }
     if (field === "name") {
       pkg.version = process.env.LDKIT_VERSION || "0.0.0-development";
@@ -72,13 +74,6 @@ function writePackageJson() {
 }
 
 export default defineConfig({
-  resolve: {
-    // Tests import the library by its package name, as its users do.
-    alias: Object.entries(ENTRY_POINTS).map(([path, name]) => ({
-      find: new RegExp(`^${path.replace(".", "ldkit")}$`),
-      replacement: source(`./${name}.ts`),
-    })),
-  },
   test: {
     include: ["tests/**/*.test.ts"],
   },

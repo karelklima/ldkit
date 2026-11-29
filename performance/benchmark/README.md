@@ -25,21 +25,16 @@ version 11.0 was used as the triplestore.
 
 ## Running the benchmark
 
-Deno and GraphDB are required to run the test scenarios. Instead of GraphDB,
-another triplestore may be used.
+Node.js 24 or later and GraphDB are required to run the test scenarios.
+Instead of GraphDB, another triplestore may be used. The benchmark runs the
+LDkit sources from this repository.
 
-### 1) Install Deno
+### 1) Install the dependencies
 
-Windows:
-
-```
-irm https://deno.land/install.ps1 | iex
-```
-
-MacOS/Linux:
+In the repository root:
 
 ```
-curl -fsSL https://deno.land/install.sh | sh
+npm install
 ```
 
 ### 2) Install GraphDB
@@ -48,8 +43,10 @@ curl -fsSL https://deno.land/install.sh | sh
 
 ### 3) Populate the triplestore with data
 
+In this directory:
+
 ```
-deno task populate
+npm run populate
 ```
 
 The script will create 10000 entities that will be used for the performance
@@ -58,7 +55,8 @@ test.
 ### 4) Run the performance tests
 
 ```
-deno task test
+npm run benchmark
 ```
 
-The results of the test are saved into `results.json` file.
+The results of the test are saved into `results.json` file. `npm run csv`,
+`npm run csv:overhead` and `npm run overhead` summarize them.

@@ -1,6 +1,6 @@
 import { createLens } from "ldkit";
-import { UPDATE_SOURCE } from "./common.ts";
-import { createEntity, createSchema, Entity } from "./mocks.ts";
+import { confirm, UPDATE_SOURCE } from "./common.ts";
+import { createEntity, createSchema, type Entity } from "./mocks.ts";
 
 console.log(
   "This script will generate performance test data in the repository.",
@@ -11,13 +11,11 @@ console.log(
 
 console.log(`Repository URL: ${UPDATE_SOURCE}`);
 
-const shouldProceed = confirm(
-  "Do you want to proceed?",
-);
+const shouldProceed = await confirm("Do you want to proceed?");
 
 if (!shouldProceed) {
   console.log("Aborted.");
-  Deno.exit(0);
+  process.exit(0);
 }
 
 console.log("Should proceed:", shouldProceed);
@@ -37,8 +35,7 @@ for (let x = 1; x <= iterations; x++) {
     entities.push(createEntity(10, 10, 10));
   }
   console.log("Inserting entities...");
-  // deno-lint-ignore no-explicit-any
-  await UpdateEntities.insert(...entities as any);
+  await UpdateEntities.insert(...(entities as any));
 }
 
 console.log("DONE");

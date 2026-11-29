@@ -1,4 +1,4 @@
-import { Schema } from "ldkit";
+import { type Schema } from "ldkit";
 
 const x = (value: string) => `https://x/${value}`;
 

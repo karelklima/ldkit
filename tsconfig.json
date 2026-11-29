@@ -11,12 +11,7 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
-    "paths": {
-      "ldkit": ["./mod.ts"],
-      "ldkit/namespaces": ["./namespaces.ts"],
-      "ldkit/rdf": ["./rdf.ts"],
-      "ldkit/sparql": ["./sparql.ts"]
-    }
+    "erasableSyntaxOnly": true
   },
   "include": [
     "mod.ts",
@@ -26,6 +21,7 @@
     "cli.ts",
     "library",
     "namespaces",
+    "performance",
     "scripts",
     "tests"
   ],

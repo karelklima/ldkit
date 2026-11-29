@@ -1,0 +1,11 @@
+{
+  "name": "ldkit-example-custom-query",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "main": "node main.ts"
+  },
+  "dependencies": {
+    "ldkit": "^2.10.2"
+  }
+}

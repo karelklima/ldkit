@@ -4,25 +4,16 @@ import { createNamespace } from "ldkit/namespaces";
 export { createLens } from "ldkit";
 export { dbo } from "ldkit/namespaces";
 
-export const dbp = createNamespace(
-  {
-    iri: "http://dbpedia.org/property/",
-    prefix: "dbp:",
-    terms: [
-      "title",
-      "author",
-      "country",
-      "language",
-      "genre",
-    ],
-  } as const,
-);
+export const dbp = createNamespace({
+  iri: "http://dbpedia.org/property/",
+  prefix: "dbp:",
+  terms: ["title", "author", "country", "language", "genre"],
+} as const);
 
 class LoggingQueryEngine extends QueryEngine {
   override async query(
     body: string,
     requestType: "application/sparql-query" | "application/sparql-update",
-    // deno-lint-ignore no-explicit-any
     responseType: any,
     context?: QueryContext,
   ) {
