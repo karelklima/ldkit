@@ -35,22 +35,6 @@ console.log(rdf.type); // prints http://www.w3.org/1999/02/22-rdf-syntax-ns#type
 console.log(schema.Person); // prints http://schema.org/Person
 ```
 
-> If you are using Deno without the recommended import map, you can import
-> namespaces like this:
->
-> ```ts
-> import {
->   rdf,
->   schema,
-> } from "https://deno.land/x/ldkit@$VERSION/namespaces.ts";
-> ```
->
-> or directly like:
->
-> ```ts
-> import { rdf } from "https://deno.land/x/ldkit@$VERSION/namespaces/rdf.ts";
-> ```
-
 ### List of included namespaces
 
 | Shortcut    | Name                                        | Namespace                                   |
@@ -102,12 +86,11 @@ Using namespaces in schema is optional, but recommended. You can use namespace
 terms as keys, or you can use even shorter aliases.
 
 ```ts
-import { dbo, rdfs } from "ldkit/namespaces";
+import { dbo, rdfs, xsd } from "ldkit/namespaces";
 // Create a schema
 const PersonSchema = {
   "@type": dbo.Person,
   name: rdfs.label,
-  abstract: dbo.abstract,
   birthDate: {
     "@id": dbo.birthDate,
     "@type": xsd.date,

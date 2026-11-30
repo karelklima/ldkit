@@ -9,9 +9,6 @@ export function Footer() {
           >
             GitHub
           </a>
-          <a href="https://deno.land/x/ldkit" class="m-2 inline-block">
-            deno.land/x/ldkit
-          </a>
           <a
             href="https://www.npmjs.com/package/ldkit"
             class="m-2 inline-block"

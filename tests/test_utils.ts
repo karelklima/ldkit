@@ -10,8 +10,6 @@ import { type Options, type QueryContext } from "ldkit";
 
 import type { Graph } from "../library/rdf.ts";
 
-export type Equals<A, B> = A extends B ? (B extends A ? true : false) : false;
-
 const X_NAMESPACE = "http://x/";
 
 const dataFactory = new DataFactory();

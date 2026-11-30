@@ -1,7 +1,4 @@
 {
-  "deno.enable": true,
-  "deno.importMap": ".vscode/import_map.json",
-  "deno.documentPreloadLimit": 0,
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "[javascript]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
@@ -26,10 +23,5 @@
   "editor.tabSize": 2,
   "editor.formatOnSave": true,
   "editor.formatOnSaveMode": "file",
-  "deno.disablePaths": [
-    "examples/react-bulletin-boards",
-    "examples/react-dbpedia-actors",
-    "examples/react-query-todo-app"
-  ],
   "files.eol": "\n"
 }

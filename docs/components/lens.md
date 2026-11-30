@@ -26,7 +26,7 @@ const MyLens = createLens(MySchema, options); // will use default query engine
 ## Lens usage
 
 The examples below show a simple `Persons` Lens on top of DBpedia - a collection
-of entities of type _dbo:Person_ that have a name, an abstract and a birth date.
+of entities of type _dbo:Person_ that have a name and a birth date.
 
 ### Create a Lens instance to query persons
 
@@ -42,7 +42,6 @@ const options = {
 const PersonSchema = {
   "@type": dbo.Person,
   name: rdfs.label,
-  abstract: dbo.abstract,
   birthDate: { "@id": dbo.birthDate, "@type": xsd.date },
 } as const;
 

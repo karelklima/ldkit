@@ -8,12 +8,6 @@ const source = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 // build output.
 const IGNORE = ["examples/**", "dist/**", "www/dist/**"];
 
-// Deno scripts, excluded in tsconfig.json too
-const DENO_SCRIPTS = [
-  "scripts/generate_api.ts",
-  "scripts/extract_namespace.ts",
-];
-
 const ROOT_PACKAGE = JSON.parse(readFileSync(source("./package.json"), "utf8"));
 
 // Public entry points of the package: sub-path → name of the source file and
@@ -96,7 +90,7 @@ export default defineConfig({
     hooks: { "build:done": writePackageJson },
   },
   lint: {
-    ignorePatterns: [...IGNORE, ...DENO_SCRIPTS],
+    ignorePatterns: IGNORE,
     // Type-aware rules plus a full type check (tsrs) as part of `vp check`.
     options: { typeAware: true, typeCheck: true },
   },

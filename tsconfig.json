@@ -24,6 +24,5 @@
     "performance",
     "scripts",
     "tests"
-  ],
-  "exclude": ["scripts/generate_api.ts", "scripts/extract_namespace.ts"]
+  ]
 }
