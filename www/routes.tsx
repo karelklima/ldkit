@@ -6,7 +6,11 @@ import { renderToString } from "preact-render-to-string";
 
 import { Footer } from "./components/Footer.tsx";
 import { Header } from "./components/Header.tsx";
-import { type PageInfo, PageContext } from "./components/Page.ts";
+import {
+  NOT_FOUND_PATH,
+  type PageInfo,
+  PageContext,
+} from "./components/Page.ts";
 import { SLUGS } from "./lib/docs.ts";
 import DocsPage from "./pages/docs.tsx";
 import Home from "./pages/index.tsx";
@@ -44,7 +48,7 @@ export const routes: Route[] = [
 ];
 
 export const notFound: Route = {
-  path: "/404",
+  path: NOT_FOUND_PATH,
   file: "404.html",
   page: NotFound,
 };

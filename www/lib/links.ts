@@ -7,7 +7,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 
 /** Origin of the deployed site; absolute links to it are checked too. */
-const SITE = "https://ldkit.io";
+export const SITE = "https://ldkit.io";
 
 export interface BrokenLink {
   /** URL path of the page containing the link. */
