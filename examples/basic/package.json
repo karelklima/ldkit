@@ -9,6 +9,6 @@
   },
   "dependencies": {
     "@comunica/query-sparql-rdfjs": "^5",
-    "ldkit": "^2.10.2"
+    "ldkit": "^3"
   }
 }

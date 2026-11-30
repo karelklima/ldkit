@@ -6,6 +6,6 @@
     "main": "node main.ts"
   },
   "dependencies": {
-    "ldkit": "^2.10.2"
+    "ldkit": "^3"
   }
 }
