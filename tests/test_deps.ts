@@ -4,7 +4,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { assert, expect } from "vite-plus/test";
 
-export { assert, test } from "vite-plus/test";
+export { afterAll, assert, beforeAll, test } from "vite-plus/test";
 
 /** Deep equality with the same semantics as `assertEquals`. */
 export const equal = (actual: unknown, expected: unknown): boolean =>

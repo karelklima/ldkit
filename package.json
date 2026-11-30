@@ -53,6 +53,7 @@
     "@arethetypeswrong/cli": "^0.18.5",
     "@comunica/query-sparql-rdfjs-lite": "^5.5.1",
     "@types/node": "^26.6.11",
+    "oxigraph": "^0.5.13",
     "publint": "^0.3.25",
     "tsafe": "^1.8.12",
     "typescript": "^6.0.3",
