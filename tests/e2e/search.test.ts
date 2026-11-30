@@ -36,7 +36,7 @@ const init = () => {
   const { store, options, assertStore, empty } = initStore();
   store.addQuads(defaultStoreContent);
   const Directors = createLens(Director, options);
-  return { Directors, assertStore, empty, store };
+  return { Directors, assertStore, empty, store, options };
 };
 
 test("E2E / Search / $equals", async () => {
@@ -168,7 +168,7 @@ test("E2E / Search / $regex", async () => {
 });
 
 test("E2E / Search / $langMatches", async () => {
-  const { Directors, store, empty } = init();
+  const { Directors, store, empty, options } = init();
 
   await empty();
 
@@ -182,7 +182,7 @@ test("E2E / Search / $langMatches", async () => {
     x:birthDate "1928-07-26"^^xsd:date ;
     x:movie "The Shining", "A Clockwork Orange" .
   x:StevenSpielberg
-    x:name "Steven Spielberg"@en, "スティーヴン・スピルバーグ"@jp, "史蒂文·斯皮尔伯格"@zh ;
+    x:name "Steven Spielberg"@en, "史蒂文·斯皮尔伯格"@zh ;
     x:birthDate "1946-12-18"^^xsd:date ;
     x:movie "Jurassic Park", "Jaws", "Schindler's List" .
   `);
@@ -197,10 +197,28 @@ test("E2E / Search / $langMatches", async () => {
     },
   });
 
-  assertEquals(results.length, 3);
-  assertEquals(results[0].name, "クエンティン・タランティーノ");
-  assertEquals(results[1].name, "スタンリー・キューブリック");
-  assertEquals(results[2].name, "スティーヴン・スピルバーグ");
+  // Steven Spielberg has no name in Japanese
+  assertEquals(results.length, 2);
+  assertEquals(results[0].$id, x.QuentinTarantino);
+  assertEquals(results[1].$id, x.StanleyKubrick);
+
+  // The search selects the entities; the `language` option selects the
+  // language of their values
+  const JapaneseDirectors = createLens(Director, {
+    ...options,
+    language: "jp",
+  });
+  const japaneseResults = await JapaneseDirectors.find({
+    where: {
+      name: {
+        $langMatches: "jp",
+      },
+    },
+  });
+
+  assertEquals(japaneseResults.length, 2);
+  assertEquals(japaneseResults[0].name, "クエンティン・タランティーノ");
+  assertEquals(japaneseResults[1].name, "スタンリー・キューブリック");
 });
 
 test("E2E / Search / $filter", async () => {
@@ -274,10 +292,33 @@ test("E2E / Search / $id and property", async () => {
     },
   });
 
+  // The search selects the entity, which has all its movies
   assertEquals(results.length, 1);
   assertEquals(results[0].name, "Stanley Kubrick");
-  assertEquals(results[0].movies.length, 1);
-  assertEquals(results[0].movies[0], "The Shining");
+  assertEquals([...results[0].movies].sort(), [
+    "A Clockwork Orange",
+    "The Shining",
+  ]);
+});
+
+test("E2E / Search / Array property returns all values", async () => {
+  const { Directors } = init();
+
+  const results = await Directors.find({
+    where: {
+      movies: {
+        $in: ["Jaws"],
+      },
+    },
+  });
+
+  assertEquals(results.length, 1);
+  assertEquals(results[0].name, "Steven Spielberg");
+  assertEquals([...results[0].movies].sort(), [
+    "Jaws",
+    "Jurassic Park",
+    "Schindler's List",
+  ]);
 });
 
 // Regression tests for issue #170: a search filter on an @optional property

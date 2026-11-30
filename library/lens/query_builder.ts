@@ -273,20 +273,30 @@ export class QueryBuilder {
     return query;
   }
 
+  /**
+   * The search criteria select which entities match, in a subquery; the
+   * matching entities are then returned with all their values, so that they
+   * are the same as when queried by their IRIs.
+   */
   getSearchQuery(where: SearchSchema, limit: number, offset: number) {
-    if (where.$id) {
+    const hasCriteria = Object.keys(where).some(
+      (key) => key !== "$id" && where[key] !== undefined,
+    );
+    if (where.$id !== undefined && !hasCriteria) {
       const ids = Array.isArray(where.$id) ? where.$id : [where.$id];
-      return this.getByIrisQuery(ids, where);
+      return this.getByIrisQuery(ids);
     }
 
-    const selectSubQuery = SELECT.DISTINCT`
+    const select = SELECT.DISTINCT`
       ${this.df.variable!("iri")}
     `.WHERE`
-      ${this.getShape(Flags.ExcludeOptional | Flags.IncludeTypes, where)}
-    `
-      .LIMIT(limit)
-      .OFFSET(offset)
-      .build();
+      ${this.getSelectionPatterns(where)}
+    `;
+    // Entities requested by their IRIs are not paginated
+    const selectSubQuery =
+      where.$id === undefined
+        ? select.LIMIT(limit).OFFSET(offset).build()
+        : select.build();
 
     const query = CONSTRUCT`
       ${this.getResourceSignature()}
@@ -294,21 +304,21 @@ export class QueryBuilder {
     `.WHERE`
       ${this.inDefaultGraph(
         $`{\n${selectSubQuery}\n}`,
-        this.getShape(Flags.None, where),
+        this.getShape(Flags.None),
       )}
     `.build();
 
     return query;
   }
 
-  getByIrisQuery(iris: IRI[], where?: SearchSchema) {
+  getByIrisQuery(iris: IRI[]) {
     const query = CONSTRUCT`
       ${this.getResourceSignature()}
       ${this.getShape(Flags.UnwrapOptional | Flags.IgnoreInverse)}
     `.WHERE`
       ${this.inDefaultGraph(
         $`VALUES ?iri {\n${iris.map(this.df.namedNode)}\n}`,
-        this.getShape(Flags.IncludeTypes, where),
+        this.getShape(Flags.IncludeTypes),
       )}
     `.build();
 
