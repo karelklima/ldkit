@@ -47,11 +47,11 @@ class Renderer extends marked.Renderer {
     if (href.startsWith("#")) {
       return `<a href="${href}" title="${title}">${text}</a>`;
     }
-    // Docs use relative links written for URLs without a trailing slash; doc
-    // pages are served with one, so resolve them to absolute paths.
+    // Resolve relative links against the page to absolute paths, so that
+    // they work wherever the HTML ends up.
     if (this.pageUrl && /^\.\.?\//.test(href)) {
       const url = new URL(href, this.pageUrl);
-      href = url.pathname.replace(/\/?$/, "/") + url.hash;
+      href = url.pathname + url.hash;
     }
     return `<a href="${href}" title="${title}" rel="noopener noreferrer">${text}</a>`;
   }

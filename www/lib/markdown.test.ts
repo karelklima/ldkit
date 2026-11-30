@@ -3,13 +3,13 @@ import { describe, expect, test } from "vite-plus/test";
 import { render } from "./markdown.ts";
 
 describe("render", () => {
-  test("resolves relative links against the page and adds a trailing slash", () => {
+  test("resolves relative links against the page", () => {
     const html = render(
       "[Schema](./schema) [Filtering](../features/filtering#simple-example)",
       "/docs/components/lens",
     );
-    expect(html).toContain('href="/docs/components/schema/"');
-    expect(html).toContain('href="/docs/features/filtering/#simple-example"');
+    expect(html).toContain('href="/docs/components/schema"');
+    expect(html).toContain('href="/docs/features/filtering#simple-example"');
   });
 
   test("leaves absolute, external and fragment links alone", () => {

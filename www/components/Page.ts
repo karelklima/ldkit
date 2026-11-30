@@ -8,6 +8,9 @@ export interface PageInfo {
   stylesheet: string;
 }
 
+/** URL path of the 404 page, which has no canonical URL. */
+export const NOT_FOUND_PATH = "/404";
+
 export const PageContext = createContext<PageInfo>({
   path: "/",
   stylesheet: "/styles/site.css",

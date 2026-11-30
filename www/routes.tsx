@@ -6,7 +6,11 @@ import { renderToString } from "preact-render-to-string";
 
 import { Footer } from "./components/Footer.tsx";
 import { Header } from "./components/Header.tsx";
-import { type PageInfo, PageContext } from "./components/Page.ts";
+import {
+  NOT_FOUND_PATH,
+  type PageInfo,
+  PageContext,
+} from "./components/Page.ts";
 import { SLUGS } from "./lib/docs.ts";
 import DocsPage from "./pages/docs.tsx";
 import Home from "./pages/index.tsx";
@@ -34,15 +38,17 @@ export const routes: Route[] = [
     file: "ontology/Resource.html",
     page: OntologyResource,
   },
+  // Docs pages are served without a trailing slash, as on the original site
+  // (Netlify serves `/docs/components/lens` from `docs/components/lens.html`).
   ...SLUGS.map((slug) => ({
-    path: `/docs/${slug}/`,
-    file: `docs/${slug}/index.html`,
+    path: `/docs/${slug}`,
+    file: `docs/${slug}.html`,
     page: () => <DocsPage slug={slug} />,
   })),
 ];
 
 export const notFound: Route = {
-  path: "/404",
+  path: NOT_FOUND_PATH,
   file: "404.html",
   page: NotFound,
 };

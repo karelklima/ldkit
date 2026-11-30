@@ -1,6 +1,10 @@
 import { describe, expect, test } from "vite-plus/test";
 
-import { formatRedirects, legacyApiRedirects } from "./redirects.ts";
+import {
+  caseRewrites,
+  formatRedirects,
+  legacyApiRedirects,
+} from "./redirects.ts";
 
 describe("legacyApiRedirects", () => {
   const redirects = legacyApiRedirects(
@@ -40,8 +44,30 @@ describe("legacyApiRedirects", () => {
   });
 });
 
+test("caseRewrites serves pages with uppercase letters at their URL", () => {
+  expect(
+    caseRewrites([
+      "/api/mod/",
+      "/api/mod/Lens/",
+      "/ontology/IRI",
+      "/docs/lens",
+    ]),
+  ).toEqual([
+    {
+      from: "/api/mod/Lens/",
+      to: "/api/mod/Lens/index.html",
+      status: "200!",
+    },
+    { from: "/ontology/IRI", to: "/ontology/IRI.html", status: "200!" },
+  ]);
+});
+
 test("formatRedirects writes Netlify _redirects lines", () => {
-  const text = formatRedirects([{ from: "/api/mod.ts", to: "/api/mod/" }]);
+  const text = formatRedirects([
+    { from: "/ontology/IRI", to: "/ontology/IRI.html", status: "200!" },
+    { from: "/api/mod.ts", to: "/api/mod/" },
+  ]);
   expect(text).toMatch(/^#/);
-  expect(text).toContain("/api/mod.ts  /api/mod/  301\n");
+  expect(text).toContain("/ontology/IRI  /ontology/IRI.html  200!\n");
+  expect(text).toContain("/api/mod.ts    /api/mod/  301\n");
 });
