@@ -17,7 +17,7 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-error-boundary": "^4.0.11",
-    "react-router-dom": "^6.19.0"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@types/react": "^18.2.37",
