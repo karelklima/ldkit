@@ -10,6 +10,13 @@ LDkit allows various search and filtering operations like `$equals`, `$not`,
 `$langMatches`, `$in`, `$notIn`, `$filter`, and `$id`. Each is illustrated below
 with examples.
 
+The search criteria select which entities match, not which of their values are
+fetched. The matching entities are returned the same as when they are queried by
+their IRIs: an array property contains all its elements, not only those that
+match, and a property is fetched in all its languages, while the schema and the
+`language` option determine which value is returned (see
+[Selecting the language of values](#selecting-the-language-of-values)).
+
 ### Simple example
 
 ```ts
@@ -103,17 +110,29 @@ await Persons.find({
 
 ### Restricting the results to specific entities
 
-Sometimes it is useful to query for specific entities by their IRI, and also
-restrict the results further by filtering out some properties. For example,
-query for an entity, but match only its label with a specific language.
+Search criteria can be combined with `$id` to query for specific entities by
+their IRI that also match the criteria. For example, query for an entity only
+if it has a name in English.
 
 ```typescript
 await Persons.find({
   where: {
-    $id: "https://example.org/Ada_Lovelace", // the only entity matched
+    $id: "https://example.org/Ada_Lovelace", // the only entity considered
     name: {
       $langMatches: "en", // FILTER LANGMATCHES(LANG(?value), "en")
     },
   },
 });
+```
+
+### Selecting the language of values
+
+The search criteria do not select which values of an entity are returned. To
+get the values of a property in a specific language, set the preferred language
+with the `language` option of the lens.
+
+```typescript
+const EnglishPersons = createLens(PersonSchema, { language: "en" });
+
+await EnglishPersons.find(); // names in English, where available
 ```
