@@ -13,11 +13,11 @@ export function Header() {
             type="text"
             name="query"
             placeholder="Search for Movies or Actors"
-            className="border border-gray-300 px-4 py-2 w-72 rounded-l focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+            className="border border-gray-300 bg-white text-black placeholder:text-gray-400 px-4 py-2 w-72 rounded-l focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           />
           <button
             type="submit"
-            className="border border-yellow-500 bg-yellow-500 hover:bg-blue-600 font-semibold p-2 rounded-r focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+            className="border border-yellow-500 bg-yellow-500 hover:bg-blue-600 font-semibold p-2 rounded-r cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           >
             <MagnifyingGlassIcon width={24} />
           </button>
