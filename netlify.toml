@@ -9,12 +9,12 @@ NODE_VERSION = "24"
 
 [[redirects]]
 from = "/docs"
-to = "/docs/about-ldkit/"
+to = "/docs/about-ldkit"
 status = 301
 
 [[redirects]]
 from = "/docs/how-to/query-with-comunica"
-to = "/docs/features/query-with-comunica/"
+to = "/docs/features/query-with-comunica"
 status = 301
 
 # Old API URLs such as /api/mod.ts~Lens are redirected to their TypeDoc pages

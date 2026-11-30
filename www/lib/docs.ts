@@ -37,7 +37,7 @@ export const TABLE_OF_CONTENTS: Record<string, TableOfContentsEntry> = {};
 export const CATEGORIES: TableOfContentsCategory[] = [];
 
 for (const [parent, rawEntry] of Object.entries(RAW_TOC)) {
-  const href = `/docs/${parent}/`;
+  const href = `/docs/${parent}`;
   TABLE_OF_CONTENTS[parent] = {
     slug: parent,
     title: rawEntry.title,
@@ -52,7 +52,7 @@ for (const [parent, rawEntry] of Object.entries(RAW_TOC)) {
   CATEGORIES.push(category);
   for (const [id, title] of rawEntry.pages ?? []) {
     const slug = `${parent}/${id}`;
-    const href = `/docs/${slug}/`;
+    const href = `/docs/${slug}`;
     TABLE_OF_CONTENTS[slug] = {
       slug,
       title,

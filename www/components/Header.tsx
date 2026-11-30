@@ -32,7 +32,7 @@ function Menu() {
   return (
     <ul class="flex overflow-x-auto">
       <Link url="/">Home</Link>
-      <Link url="/docs/about-ldkit/" section="/docs/">
+      <Link url="/docs/about-ldkit" section="/docs/">
         Documentation
       </Link>
       <Link url="/api/" section="/api/">

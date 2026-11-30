@@ -34,9 +34,11 @@ export const routes: Route[] = [
     file: "ontology/Resource.html",
     page: OntologyResource,
   },
+  // Docs pages are served without a trailing slash, as on the original site
+  // (Netlify serves `/docs/components/lens` from `docs/components/lens.html`).
   ...SLUGS.map((slug) => ({
-    path: `/docs/${slug}/`,
-    file: `docs/${slug}/index.html`,
+    path: `/docs/${slug}`,
+    file: `docs/${slug}.html`,
     page: () => <DocsPage slug={slug} />,
   })),
 ];

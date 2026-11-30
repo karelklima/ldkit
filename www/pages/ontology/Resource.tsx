@@ -33,7 +33,7 @@ export default function OntologyResource() {
         <h2>Links</h2>
         <ul>
           <li>
-            <a href="/ontology">LDkit ontology</a>
+            <a href="/ontology/">LDkit ontology</a>
           </li>
           <li>
             <a href="/ontology/IRI">ldkit:IRI</a>

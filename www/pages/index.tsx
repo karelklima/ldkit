@@ -18,7 +18,7 @@ export default function Home() {
             npm i ldkit
           </pre>
           <a
-            href="/docs/about-ldkit/"
+            href="/docs/about-ldkit"
             class="block bg-red-800 rounded-r-lg text-white p-4 md:p-6"
           >
             <IconArrowRight />
@@ -28,7 +28,7 @@ export default function Home() {
         <Steps />
         <p class="text-center pt-4 md:pt-8 pb-5 md:pb-10">
           <a
-            href="/docs/about-ldkit/"
+            href="/docs/about-ldkit"
             class="md:text-xl flex flex-row gap-4 bg-red-800 rounded text-white p-4 md:p-6"
           >
             <span>Read the documentation</span> <IconArrowRight />
