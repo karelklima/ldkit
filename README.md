@@ -14,7 +14,7 @@ converts them to TypeScript native types.
   write your own!).
 - 10+ popular ontologies included.
 - First class TypeScript support, best in class developer experience.
-- Runs in browser, [Deno](https://deno.land) and [Node](nodejs.org).
+- Runs in browser, [Deno](https://deno.land) and [Node](https://nodejs.org).
 - ...and more!
 
 ## 📖 Documentation
@@ -31,10 +31,10 @@ manager.
 npm i ldkit
 ```
 
-For Deno environment, you can import LDkit like this:
+In Deno, import LDkit from npm:
 
 ```ts
-import * as ldkit from "https://deno.land/x/ldkit/mod.ts";
+import * as ldkit from "npm:ldkit";
 ```
 
 ### Create data schema and set up RDF source
@@ -114,7 +114,7 @@ More complex examples can be found in [documentation](https://ldkit.io/docs).
 
 - TypeScript v5.5 or newer
 - Node.js v20.19.3 or newer
-- Deno v2.1 or newer
+- Deno v2.1 or newer, using `npm:ldkit`
 
 ## Specification Compliance
 

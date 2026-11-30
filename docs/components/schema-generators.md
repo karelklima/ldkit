@@ -147,16 +147,8 @@ npx ldkit context-to-schema url https://example.com/context.jsonld > schema.ts
 
 While the LDkit CLI may be called with `npx` command, it can also be installed.
 
-Node:
-
 ```bash
 npm install -g ldkit
-```
-
-Deno:
-
-```bash
-deno install -g -n ldkit https://deno.land/x/ldkit/cli.ts
 ```
 
 After the script is installed, it can be called directly, for example:

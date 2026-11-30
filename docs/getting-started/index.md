@@ -7,10 +7,10 @@ manager.
 npm i ldkit
 ```
 
-For Deno environment, you can import LDkit like this:
+In Deno, import LDkit from npm:
 
 ```ts
-import * as ldkit from "https://deno.land/x/ldkit/mod.ts";
+import * as ldkit from "npm:ldkit";
 ```
 
 ### Create data schema and set up RDF source
