@@ -7,6 +7,21 @@ publish = "www/dist"
 [build.environment]
 NODE_VERSION = "24"
 
+# Netlify redirects paths of static files with uppercase letters to lowercase.
+# The ontology terms are IRIs, so their pages are served at the exact IRI with
+# a rewrite instead.
+[[redirects]]
+from = "/ontology/IRI"
+to = "/ontology/IRI.html"
+status = 200
+force = true
+
+[[redirects]]
+from = "/ontology/Resource"
+to = "/ontology/Resource.html"
+status = 200
+force = true
+
 [[redirects]]
 from = "/docs"
 to = "/docs/about-ldkit"
