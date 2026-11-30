@@ -6,7 +6,7 @@ import { useSearchParams } from "react-router-dom";
 
 export const Form: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const inputRef = useRef<HTMLInputElement>();
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!searchParams.get("iri")) {

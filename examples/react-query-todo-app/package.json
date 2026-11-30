@@ -13,12 +13,12 @@
     "@emotion/styled": "^11.11.0",
     "@tanstack/react-query": "^5.8.4",
     "ldkit": "^2.1.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/react": "^18.2.37",
-    "@types/react-dom": "^18.2.15",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "typescript": "^5.5.0",
     "vite": "^8.4.0"

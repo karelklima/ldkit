@@ -53,7 +53,9 @@ export const Add: React.FC = () => {
         }).then(() => {
           queryClient.invalidateQueries({ queryKey: ["todos"] });
         });
-        inputRef.current.value = "";
+        if (inputRef.current) {
+          inputRef.current.value = "";
+        }
       }
     },
     [inputRef, setOpen, queryClient],
