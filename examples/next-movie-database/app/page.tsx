@@ -1,7 +1,6 @@
 import { Loading } from "@/components/Loading";
 import { Search, SearchInterface } from "@/data/lens";
-import { yago } from "@/data/namespaces";
-import { schema } from "ldkit/namespaces";
+import { dbo, schema } from "ldkit/namespaces";
 import { Suspense } from "react";
 
 export default function Home() {
@@ -68,7 +67,7 @@ async function TopActors() {
       "http://dbpedia.org/resource/Tom_Cruise",
       "http://dbpedia.org/resource/Sigourney_Weaver",
     ],
-    yago.Actor109765278
+    dbo.Person
   );
   return <SearchResults items={movies} />;
 }
@@ -87,7 +86,7 @@ async function TopDirectors() {
       "http://dbpedia.org/resource/Tim_Burton",
       "http://dbpedia.org/resource/Guillermo_del_Toro",
     ],
-    yago.Director110014939
+    dbo.Person
   );
   return <SearchResults items={movies} />;
 }

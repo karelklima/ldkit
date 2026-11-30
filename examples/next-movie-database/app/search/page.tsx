@@ -2,22 +2,16 @@ import { Suspense } from "react";
 
 import { sparql as $ } from "ldkit/sparql";
 import { DataFactory } from "ldkit/rdf";
-import { schema } from "ldkit/namespaces";
+import { dbo, schema } from "ldkit/namespaces";
 
 import { Search, type SearchInterface } from "@/data/lens";
-import { yago } from "@/data/namespaces";
 import { Loading } from "@/components/Loading";
 import { TypesView } from "@/components/TypesView";
 
 const df = new DataFactory();
 
-const typeIRIs = [
-  yago.Actor109765278,
-  yago.Director110014939,
-  yago.Writer110794014,
-  yago.Composer109947232,
-  schema.Movie,
-];
+// DBpedia types people only as persons, not by their profession
+const typeIRIs = [dbo.Person, schema.Movie];
 
 export default async function SearchPage({
   searchParams,
