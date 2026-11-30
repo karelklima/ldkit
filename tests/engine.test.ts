@@ -1,9 +1,27 @@
-import { assertEquals, assertRejects, test } from "./test_deps.ts";
+import {
+  afterAll,
+  assertEquals,
+  assertRejects,
+  beforeAll,
+  test,
+} from "./test_deps.ts";
+import { type SparqlEndpoint, startSparqlEndpoint } from "./sparql_endpoint.ts";
 
 import { type QueryContext, QueryEngine } from "ldkit";
+import type { RDF } from "ldkit/rdf";
 
 const engine = new QueryEngine();
-const context: QueryContext = { sources: ["https://dbpedia.org/sparql"] };
+let endpoint: SparqlEndpoint;
+let context: QueryContext;
+
+beforeAll(async () => {
+  endpoint = await startSparqlEndpoint(
+    "<https://x/a> <https://x/b> <https://x/c> .",
+  );
+  context = { sources: [endpoint.url] };
+});
+
+afterAll(() => endpoint.close());
 
 test("Engine / Boolean query with TRUE outcome", async () => {
   const response = await engine.queryBoolean("ASK { ?s ?p ?o }", context);
@@ -43,9 +61,27 @@ test("Engine / Invalid bindings query", async () => {
 test("Engine / Quads query", async () => {
   const q = `CONSTRUCT { <https://x/x> <https://x/y> <https://x/z>  } WHERE { ?s ?p ?o } LIMIT 1`;
   const stream = await engine.queryQuads(q, context);
-  const quad = stream.read();
-  assertEquals(quad?.subject.value, "https://x/x");
-  assertEquals(quad?.predicate.value, "https://x/y");
-  assertEquals(quad?.object.value, "https://x/z");
-  assertEquals(stream.read(), null);
+  // The quads are parsed as they arrive, so read the stream to its end
+  const quads = await new Promise<RDF.Quad[]>((resolve, reject) => {
+    const result: RDF.Quad[] = [];
+    stream.on("data", (quad: RDF.Quad) => result.push(quad));
+    stream.on("end", () => resolve(result));
+    stream.on("error", reject);
+  });
+  assertEquals(quads.length, 1);
+  assertEquals(quads[0].subject.value, "https://x/x");
+  assertEquals(quads[0].predicate.value, "https://x/y");
+  assertEquals(quads[0].object.value, "https://x/z");
+});
+
+test("Engine / Update query", async () => {
+  await engine.queryVoid(
+    "INSERT DATA { <https://x/d> <https://x/e> <https://x/f> }",
+    context,
+  );
+  const response = await engine.queryBoolean(
+    "ASK { <https://x/d> <https://x/e> <https://x/f> }",
+    context,
+  );
+  assertEquals(response, true);
 });
