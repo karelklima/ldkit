@@ -5,7 +5,7 @@ export function Header() {
   return (
     <header className="bg-black">
       <div className="max-w-6xl mx-auto py-6 px-4 sm:px-6 lg:px-8 flex flex-row justify-between">
-        <h1 className="text-3xl font-black leading-tight bg-yellow-500 px-2.5 pt-0.5 rounded">
+        <h1 className="text-3xl font-black leading-tight bg-yellow-500 px-2.5 pt-0.5 rounded-sm">
           <Link href="/">LDMDb</Link>
         </h1>
         <form action="/search" method="GET" className="flex items-center">
@@ -13,11 +13,11 @@ export function Header() {
             type="text"
             name="query"
             placeholder="Search for Movies or Actors"
-            className="border border-gray-300 px-4 py-2 w-72 rounded-l focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-gray-300 px-4 py-2 w-72 rounded-l focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           />
           <button
             type="submit"
-            className="border border-yellow-500 bg-yellow-500 hover:bg-blue-600 font-semibold p-2 rounded-r focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-yellow-500 bg-yellow-500 hover:bg-blue-600 font-semibold p-2 rounded-r focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           >
             <MagnifyingGlassIcon width={24} />
           </button>
