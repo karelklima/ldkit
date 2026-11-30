@@ -14,9 +14,9 @@ import { Loading } from "@/components/Loading";
 export default async function MoviePage({
   searchParams,
 }: {
-  searchParams: Record<string, string>;
+  searchParams: Promise<Record<string, string>>;
 }) {
-  const { iri } = searchParams;
+  const { iri } = await searchParams;
 
   if (!iri || iri.length < 1) {
     return <h1>No IRI found!</h1>;

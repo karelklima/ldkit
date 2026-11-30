@@ -16,9 +16,9 @@ import { Links } from "@/components/Links";
 export default async function PersonPage({
   searchParams,
 }: {
-  searchParams: Record<string, string>;
+  searchParams: Promise<Record<string, string>>;
 }) {
-  const { iri } = searchParams;
+  const { iri } = await searchParams;
 
   if (!iri || iri.length < 1) {
     return <h1>No IRI found!</h1>;

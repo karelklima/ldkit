@@ -19,9 +19,9 @@ const MAX_RESULTS = 25;
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: Record<string, string>;
+  searchParams: Promise<Record<string, string>>;
 }) {
-  const { query } = searchParams;
+  const { query } = await searchParams;
 
   if (!query || query.length < 1) {
     return <h1>Search for something!</h1>;

@@ -1,11 +1,12 @@
 import { MagnifyingGlassIcon } from "@heroicons/react/16/solid";
+import Link from "next/link";
 
 export function Header() {
   return (
     <header className="bg-black">
       <div className="max-w-6xl mx-auto py-6 px-4 sm:px-6 lg:px-8 flex flex-row justify-between">
         <h1 className="text-3xl font-black leading-tight bg-yellow-500 px-2.5 pt-0.5 rounded">
-          <a href="/">LDMDb</a>
+          <Link href="/">LDMDb</Link>
         </h1>
         <form action="/search" method="GET" className="flex items-center">
           <input
