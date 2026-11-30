@@ -87,11 +87,10 @@ test("E2E / RDF types / Query types using search", async () => {
     },
   });
 
+  // The search selects the entities, which have all their types
   assertEquals(results.length, 2);
-  assertEquals(results[0], {
-    $id: x.B,
-    types: [x.TypeB],
-  });
+  assertEquals(results[0].$id, x.B);
+  assertEquals([...results[0].types].sort(), [x.TypeAOrB, x.TypeB]);
   assertEquals(results[1], {
     $id: x.C,
     types: [x.TypeC],
