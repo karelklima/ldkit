@@ -86,12 +86,11 @@ Using namespaces in schema is optional, but recommended. You can use namespace
 terms as keys, or you can use even shorter aliases.
 
 ```ts
-import { dbo, rdfs } from "ldkit/namespaces";
+import { dbo, rdfs, xsd } from "ldkit/namespaces";
 // Create a schema
 const PersonSchema = {
   "@type": dbo.Person,
   name: rdfs.label,
-  abstract: dbo.abstract,
   birthDate: {
     "@id": dbo.birthDate,
     "@type": xsd.date,

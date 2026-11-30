@@ -23,7 +23,6 @@ import { dbo, rdfs, xsd } from "ldkit/namespaces";
 const PersonSchema = {
   "@type": dbo.Person,
   name: rdfs.label,
-  abstract: dbo.abstract,
   birthDate: {
     "@id": dbo.birthDate,
     "@type": xsd.date,

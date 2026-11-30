@@ -11,7 +11,6 @@ const options: Options = {
 const PersonSchema = {
   "@type": dbo.Person,
   name: rdfs.label,
-  abstract: dbo.abstract,
   birthDate: {
     "@id": dbo.birthDate,
     "@type": xsd.date,
