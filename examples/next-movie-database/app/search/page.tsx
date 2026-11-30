@@ -13,6 +13,9 @@ const df = new DataFactory();
 // DBpedia types people only as persons, not by their profession
 const typeIRIs = [dbo.Person, schema.Movie];
 
+// Maximum number of results; fewer results make the search on DBpedia faster
+const MAX_RESULTS = 25;
+
 export default async function SearchPage({
   searchParams,
 }: {
@@ -45,13 +48,14 @@ async function search(query: string) {
         $in: typeIRIs,
       },
     },
-    take: 100,
+    take: MAX_RESULTS,
   });
 }
 
 async function SearchResults({ query }: { query: string }) {
   const data = await search(query);
-  const count = data.length < 100 ? data.length : "100+";
+  const count =
+    data.length < MAX_RESULTS ? data.length : `${MAX_RESULTS}+`;
   return (
     <div>
       <h2>Found {count} results</h2>
