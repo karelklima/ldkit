@@ -2,29 +2,26 @@ import { Suspense } from "react";
 
 import { sparql as $ } from "ldkit/sparql";
 import { DataFactory } from "ldkit/rdf";
-import { schema } from "ldkit/namespaces";
+import { dbo, schema } from "ldkit/namespaces";
 
 import { Search, type SearchInterface } from "@/data/lens";
-import { yago } from "@/data/namespaces";
 import { Loading } from "@/components/Loading";
 import { TypesView } from "@/components/TypesView";
 
 const df = new DataFactory();
 
-const typeIRIs = [
-  yago.Actor109765278,
-  yago.Director110014939,
-  yago.Writer110794014,
-  yago.Composer109947232,
-  schema.Movie,
-];
+// DBpedia types people only as persons, not by their profession
+const typeIRIs = [dbo.Person, schema.Movie];
+
+// Maximum number of results; fewer results make the search on DBpedia faster
+const MAX_RESULTS = 25;
 
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: Record<string, string>;
+  searchParams: Promise<Record<string, string>>;
 }) {
-  const { query } = searchParams;
+  const { query } = await searchParams;
 
   if (!query || query.length < 1) {
     return <h1>Search for something!</h1>;
@@ -51,13 +48,14 @@ async function search(query: string) {
         $in: typeIRIs,
       },
     },
-    take: 100,
+    take: MAX_RESULTS,
   });
 }
 
 async function SearchResults({ query }: { query: string }) {
   const data = await search(query);
-  const count = data.length < 100 ? data.length : "100+";
+  const count =
+    data.length < MAX_RESULTS ? data.length : `${MAX_RESULTS}+`;
   return (
     <div>
       <h2>Found {count} results</h2>

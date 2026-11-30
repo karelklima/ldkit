@@ -1,6 +1,6 @@
 import { Types } from "@/data/lens";
 import { yago } from "@/data/namespaces";
-import { schema } from "ldkit/namespaces";
+import { dbo, schema } from "ldkit/namespaces";
 
 async function getTypes(iri: string) {
   const entity = await Types.findByIri(iri);
@@ -35,6 +35,8 @@ function typeToLabel(type: string) {
       return "Composer";
     case schema.Movie:
       return "Movie";
+    case dbo.Person:
+      return "Person";
     default:
       return undefined;
   }
