@@ -139,12 +139,19 @@ async function generateApi(
     { options: resolve(root, "typedoc.json") },
     [new TypeDocReader(), new TSConfigReader()],
   );
-  app.renderer.hooks.on("head.begin", (context) =>
-    JSX.createElement("link", {
-      rel: "canonical",
-      href: canonicalUrl(pageUrl(join("api", context.page.url))),
-    }),
-  );
+  app.renderer.hooks.on("head.begin", (context) => {
+    const path = pageUrl(join("api", context.page.url));
+    return JSX.createElement(
+      JSX.Fragment,
+      null,
+      // The page's links are relative to its URL with the trailing slash. The
+      // rewrites of pages with uppercase letters in their URL also serve them
+      // without it (Netlify ignores trailing slashes in rules), so `<base>`
+      // keeps the links working there.
+      JSX.createElement("base", { href: path }),
+      JSX.createElement("link", { rel: "canonical", href: canonicalUrl(path) }),
+    );
+  });
   app.renderer.hooks.on("body.begin", () =>
     JSX.createElement(JSX.Raw, { html: chrome.header }),
   );
