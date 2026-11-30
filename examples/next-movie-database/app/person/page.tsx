@@ -37,7 +37,7 @@ export default async function PersonPage({
         <Suspense fallback={<Loading />}>
           <TypesList iri={iri} />
         </Suspense>
-        <p>{person.abstract}</p>
+        <p>{person.description}</p>
         <h2>Filmography</h2>
         <Suspense fallback={<Loading />}>
           <Filmography iri={iri} />

@@ -22,15 +22,8 @@ export default async function MoviePage({
     return <h1>No IRI found!</h1>;
   }
 
-  const movie = await Movies.findOne({
-    $id: iri,
-    name: {
-      $langMatches: "en",
-    },
-    abstract: {
-      $langMatches: "en",
-    },
-  });
+  // The `language` option of the lens selects the English values
+  const movie = await Movies.findByIri(iri);
 
   if (movie == null) {
     return <h1>No movie found!</h1>;
@@ -40,7 +33,7 @@ export default async function MoviePage({
     <div className="grid grid-cols-4 gap-4">
       <article className="prose max-w-full pr-8 col-span-3">
         <h1>{movie.name}</h1>
-        <p>{movie.abstract}</p>
+        <p>{movie.description}</p>
         <h2>Director</h2>
 
         <Suspense fallback={<Loading />}>

@@ -20,7 +20,10 @@ export const SearchSchema = {
 
 export const PersonSchema = {
   name: rdfs.label,
-  abstract: dbo.abstract,
+  description: {
+    "@id": dbo.description,
+    "@optional": true,
+  },
   birthDate: {
     "@id": dbo.birthDate,
     "@type": "xsd:date",
@@ -79,7 +82,10 @@ export const ComposerMoviesSchema = {
 
 export const MovieSchema = {
   name: rdfs.label,
-  abstract: dbo.abstract,
+  description: {
+    "@id": dbo.description,
+    "@optional": true,
+  },
   director: {
     "@id": dbo.director,
     "@schema": LabelSchema,

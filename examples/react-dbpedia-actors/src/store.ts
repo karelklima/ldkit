@@ -4,13 +4,19 @@ import { dbo, rdfs, xsd } from "ldkit/namespaces";
 const ActorSchema = {
   "@type": dbo.Person,
   name: rdfs.label,
-  abstract: dbo.abstract,
+  description: {
+    "@id": dbo.description,
+    "@optional": true,
+  },
   thumbnail: dbo.thumbnail,
   birthDate: {
     "@id": dbo.birthDate,
     "@type": xsd.date,
   },
-  birthName: dbo.birthName,
+  birthName: {
+    "@id": dbo.birthName,
+    "@optional": true,
+  },
 } as const;
 
 export const createLanguageContext = (language: string) => ({

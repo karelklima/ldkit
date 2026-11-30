@@ -31,11 +31,12 @@ export const Actor: React.FC<ActorProps> = ({ actorIri, language }) => {
       <Grid item xs={12}>
         <Typography variant="h2">{actor.name}</Typography>
         <Typography>
-          Born {actor.birthDate.toLocaleDateString()} as {actor.birthName}
+          Born {actor.birthDate.toLocaleDateString()}
+          {actor.birthName && ` as ${actor.birthName}`}
         </Typography>
       </Grid>
       <Grid item xs={8}>
-        <Typography>{actor.abstract}</Typography>
+        <Typography>{actor.description}</Typography>
       </Grid>
       <Grid item xs={4}>
         <img src={actor.thumbnail} />
