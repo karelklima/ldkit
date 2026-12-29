@@ -266,7 +266,9 @@ class ShaclConverter {
       null,
       null,
     );
-    const properties: SchemaSpec["properties"] = {};
+    // Property shapes are conjoined only when they share a path, so they are
+    // grouped by predicate and direction, not by the local part of the IRI.
+    const specsByPath = new Map<string, PropertySpec>();
 
     for (const q of propertyNodes) {
       if (
@@ -278,19 +280,72 @@ class ShaclConverter {
         );
         continue;
       }
-      const { name, spec } = this.buildProperty(q.object, shapeIri);
-      if (properties[name]) {
-        properties[name] = this.mergePropertySpecs(properties[name], spec);
-      } else {
-        properties[name] = spec;
+      const spec = this.buildProperty(q.object, shapeIri);
+      const path = `${spec.inverse ? "^" : ""}${spec.id}`;
+      const existing = specsByPath.get(path);
+      specsByPath.set(
+        path,
+        existing ? this.mergePropertySpecs(existing, spec) : spec,
+      );
+    }
+
+    // An LDkit schema can use a predicate only once, so it cannot hold both
+    // directions of the same predicate.
+    for (const [path, spec] of specsByPath) {
+      if (spec.inverse && specsByPath.has(spec.id)) {
+        console.error(
+          `[shacl-to-schema] warning: skipping sh:inversePath <${spec.id}> on shape <${shapeIri}> (the shape also uses the forward path)`,
+        );
+        specsByPath.delete(path);
       }
     }
 
     // Sort by key so re-runs against the same SHACL produce diff-free output.
     // n3 Store quad iteration order is not guaranteed stable across parses.
     return Object.fromEntries(
-      Object.entries(properties).toSorted(([a], [b]) => a.localeCompare(b)),
+      this.nameProperties([...specsByPath.values()]).toSorted(([a], [b]) =>
+        a.localeCompare(b),
+      ),
     );
+  }
+
+  // The key is the local part of the predicate. When different predicates of
+  // one shape share it (schema:status and meta:status), each gets its prefix:
+  // schemaStatus and metaStatus.
+  private nameProperties(specs: PropertySpec[]): [string, PropertySpec][] {
+    const irisByLocal = new Map<string, Set<string>>();
+    for (const { id } of specs) {
+      const local = this.getSuffix(id);
+      irisByLocal.set(local, (irisByLocal.get(local) ?? new Set()).add(id));
+    }
+
+    const named = specs.map((spec): [string, PropertySpec] => {
+      const local = this.getSuffix(spec.id);
+      const isShared = irisByLocal.get(local)!.size > 1;
+      return [
+        isShared ? this.qualifyPropertyName(spec.id, local) : local,
+        spec,
+      ];
+    });
+
+    const usedNames = new Set<string>();
+    for (const [name, spec] of named) {
+      if (usedNames.has(name)) {
+        throw new Error(
+          `Could not derive a unique property name for <${spec.id}>: "${name}" is already used on the same shape. Declare a distinct @prefix for its namespace.`,
+        );
+      }
+      usedNames.add(name);
+    }
+    return named;
+  }
+
+  private qualifyPropertyName(iri: string, local: string): string {
+    const prefix = this.findNamespacePrefix(iri);
+    if (!prefix) return local;
+    const qualifier = this.prefixAliases[prefix] ?? prefix;
+    const cleaned = this.sanitizeIdentifier(qualifier);
+    return `${cleaned.charAt(0).toLowerCase()}${cleaned.slice(1)}${this.capitalize(local)}`;
   }
 
   // SHACL conjoins multiple property shapes on the same path (AND). LDkit's
@@ -316,12 +371,11 @@ class ShaclConverter {
   private buildProperty(
     propertyNode: Term,
     enclosingShapeIri?: string,
-  ): { name: string; spec: PropertySpec } {
+  ): PropertySpec {
     const { iri: pathIri, inverse } = this.resolvePath(
       propertyNode,
       enclosingShapeIri,
     );
-    const name = this.getSuffix(pathIri);
 
     const spec: PropertySpec = { id: pathIri };
     if (inverse) {
@@ -373,7 +427,7 @@ class ShaclConverter {
       spec.array = true;
     }
 
-    return { name, spec };
+    return spec;
   }
 
   private resolvePath(

@@ -1044,3 +1044,65 @@ ex:ThingShape a sh:NodeShape ;
 
   assertEquals(keys, ["alpha", "beta", "mu", "zeta"]);
 });
+
+test("Scripts / SHACL to Schema / Predicates sharing a local name in different namespaces are kept apart", () => {
+  const input = `${PREFIXES}
+@prefix schema: <https://schema.org/> .
+ex:CampaignShape a sh:NodeShape ;
+  sh:targetClass ex:Campaign ;
+  sh:property [ sh:path schema:status ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:status ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:budget ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:maxCount 1 ] .
+`;
+
+  testSchema(input, {
+    name: "ExCampaignSchema",
+    type: ["http://example.org/Campaign"],
+    properties: {
+      budget: {
+        id: "http://example.org/budget",
+        type: "http://www.w3.org/2001/XMLSchema#integer",
+      },
+      exStatus: {
+        id: "http://example.org/status",
+        type: "http://www.w3.org/2001/XMLSchema#integer",
+      },
+      schemaStatus: { id: "https://schema.org/status" },
+    },
+  });
+
+  const aliased = shaclToSchema(input, { prefixAliases: { ex: "Shop" } });
+  assertEquals(Object.keys(aliased.schemas[0].properties), [
+    "budget",
+    "schemaStatus",
+    "shopStatus",
+  ]);
+});
+
+test("Scripts / SHACL to Schema / The forward path wins over sh:inversePath of the same predicate", () => {
+  const input = `${PREFIXES}
+ex:PersonShape a sh:NodeShape ;
+  sh:targetClass ex:Person ;
+  sh:property [ sh:path ex:parent ; sh:nodeKind sh:IRI ; sh:maxCount 1 ] ;
+  sh:property [ sh:path [ sh:inversePath ex:parent ] ; sh:nodeKind sh:IRI ] .
+`;
+
+  testSchema(input, {
+    name: "ExPersonSchema",
+    type: ["http://example.org/Person"],
+    properties: {
+      parent: { id: "http://example.org/parent", type: "@id", optional: true },
+    },
+  });
+});
+
+test("Scripts / SHACL to Schema / An unresolvable property name collision throws", () => {
+  const input = `${PREFIXES}
+ex:CampaignShape a sh:NodeShape ;
+  sh:targetClass ex:Campaign ;
+  sh:property [ sh:path <http://one.example/status> ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path <http://two.example/status> ; sh:datatype xsd:string ] .
+`;
+
+  assertThrows(() => shaclToSchema(input), Error, "unique property name");
+});
